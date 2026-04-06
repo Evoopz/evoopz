@@ -4,13 +4,20 @@
     "type": "project",
     "require": {
         "league/plates": "^3.4",
-        "filp/whoops": "^2.14"
+        "filp/whoops": "^2.14",
+        "phpmailer/phpmailer": "^6.8",
+        "guzzlehttp/guzzle": "^7.0"
     },
     "autoload": {
         "psr-4": {
-            "Xoops\\": "class/",
-            "Xoops\\Plates\\": "class/plates/",
-            "Xoops\\Theme\\": "class/theme/"
+            "Evoopz\\": "class/",
+            "Evoopz\\Mail\\": "class/mail/",
+            "Evoopz\\Http\\": "class/http/",
+            "Evoopz\\Archive\\": "class/archive/",
+            "Evoopz\\Database\\": "class/database/",
+            "Evoopz\\Input\\": "class/input/",
+            "Evoopz\\Plates\\": "class/plates/",
+            "Evoopz\\Theme\\": "class/theme/"
         }
     },
     "minimum-stability": "stable",

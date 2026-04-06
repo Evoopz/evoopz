@@ -1,4 +1,4 @@
-// XOOPS Default Theme JavaScript
+// Evoopz Default Theme JavaScript
 (function() {
     'use strict';
     
@@ -132,7 +132,7 @@
     }
     
     /**
-     * AJAX helper for XOOPS
+     * AJAX helper for Evoopz
      */
     window.XoopsAjax = {
         post: function(url, data, callback) {

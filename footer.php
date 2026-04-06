@@ -1,9 +1,9 @@
 <?php
 // $Id: footer.php,v 1.13 2003/09/28 01:06:44 okazu Exp $
 //  ------------------------------------------------------------------------ //
-//                XOOPS - PHP Content Management System                      //
-//                    Copyright (c) 2000 XOOPS.org                           //
-//                       <http://www.xoops.org/>                             //
+//                Evoopz - PHP Content Management System                      //
+//                    Copyright (c) 2026 Evoopz.org                          //
+//                       <http://www.evoopz.org/>                            //
 //  ------------------------------------------------------------------------ //
 //  This program is free software; you can redistribute it and/or modify     //
 //  it under the terms of the GNU General Public License as published by     //
@@ -30,7 +30,7 @@ if ( !defined("XOOPS_FOOTER_INCLUDED") ) {
 	$xoopsLogger->stopTime();
 	if ($xoopsOption['theme_use_smarty'] == 0) {
 		// the old way
-		$footer = $xoopsConfigMetaFooter['footer'].'<br /><div style="text-align:center">Powered by XOOPS &copy; 2002 <a href="http://www.xoops.org/" target="_blank">The XOOPS Project</a></div>';
+		$footer = $xoopsConfigMetaFooter['footer'].'<br /><div style="text-align:center">Powered by Evoopz &copy; 2026 <a href="http://www.evoopz.org/" target="_blank">The Evoopz Project</a></div>';
 		if (isset($xoopsOption['template_main'])) {
 			$xoopsTpl->xoops_setCaching(0);
 			$xoopsTpl->display('db:'.$xoopsOption['template_main']);

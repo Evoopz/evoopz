@@ -1,9 +1,9 @@
 <?php
 // $Id: header.php,v 1.34 2003/09/28 01:06:44 okazu Exp $
 //  ------------------------------------------------------------------------ //
-//                XOOPS - PHP Content Management System                      //
-//                    Copyright (c) 2000 XOOPS.org                           //
-//                       <http://www.xoops.org/>                             //
+//                Evoopz - PHP Content Management System                      //
+//                    Copyright (c) 2026 Evoopz.org                          //
+//                       <http://www.evoopz.org/>                            //
 //  ------------------------------------------------------------------------ //
 //  This program is free software; you can redistribute it and/or modify     //
 //  it under the terms of the GNU General Public License as published by     //

@@ -116,7 +116,7 @@ define('_FAILSAVEIMG', 'Failed storing image %s into the database');
 define('_NOCACHE', 'No Cache');
 define('_CLONE', 'Clone');
 
-//%%%%%	File Name class/xoopsform/formmatchoption.php 	%%%%%
+//%%%%%	File Name class/evoopzform/formmatchoption.php 	%%%%%
 define("_STARTSWITH", "Starts with");
 define("_ENDSWITH", "Ends with");
 define("_MATCHES", "Matches");
@@ -125,7 +125,7 @@ define("_CONTAINS", "Contains");
 //%%%%%%	File Name commentform.php 	%%%%%
 define("_REGISTER","Register");
 
-//%%%%%%	File Name xoopscodes.php 	%%%%%
+//%%%%%%	File Name evoopzscodes.php 	%%%%%
 define("_SIZE","SIZE");  // font size
 define("_FONT","FONT");  // font family
 define("_COLOR","COLOR");  // font color
@@ -196,5 +196,5 @@ define('_CHARSET', 'ISO-8859-1');
 define('_LANGCODE', 'en');
 
 // change 0 to 1 if this language is a multi-bytes language
-define("XOOPS_USE_MULTIBYTES", "0");
+define("EVOOPZ_USE_MULTIBYTES", "0");
 ?>

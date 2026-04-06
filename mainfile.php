@@ -1,9 +1,9 @@
 <?php
 // $Id: mainfile.php,v 1.6 2003/02/12 03:37:37 okazu Exp $
 //  ------------------------------------------------------------------------ //
-//                XOOPS - PHP Content Management System                      //
-//                    Copyright (c) 2000 XOOPS.org                           //
-//                       <http://www.xoops.org/>                             //
+//                Evoopz - PHP Content Management System                      //
+//                    Copyright (c) 2026 Evoopz.org                           //
+//                       <http://www.evoopz.org/>                             //
 //  ------------------------------------------------------------------------ //
 //  This program is free software; you can redistribute it and/or modify     //
 //  it under the terms of the GNU General Public License as published by     //
@@ -25,11 +25,11 @@
 //  Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307 USA //
 //  ------------------------------------------------------------------------ //
 /**
- * Xoops is not installed, redirect to the installer 
+ * Evoopz is not installed, redirect to the installer 
  **/
 
-// XOOPS is not installed yet.
-if(! defined('XOOPS_INSTALL')){
+// Evoopz is not installed yet.
+if(! defined('EVOOPZ_INSTALL')){
     header('Location: install/index.php');
 }
 ?>
