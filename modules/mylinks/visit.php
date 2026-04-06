@@ -1,9 +1,9 @@
 <?php
 // $Id: visit.php,v 1.6 2003/03/25 11:08:22 buennagel Exp $
 //  ------------------------------------------------------------------------ //
-//                XOOPS - PHP Content Management System                      //
-//                    Copyright (c) 2000 XOOPS.org                           //
-//                       <http://www.xoops.org/>                             //
+//                Evoopz - Evolved Content Management System                      //
+//                    Copyright (c) 2026 Evoopz.org                           //
+//                       <https://www.evoopz.org/>                             //
 //  ------------------------------------------------------------------------ //
 //  This program is free software; you can redistribute it and/or modify     //
 //  it under the terms of the GNU General Public License as published by     //
@@ -26,8 +26,8 @@
 //  ------------------------------------------------------------------------ //
 include '../../mainfile.php';
 $myts =& MyTextSanitizer::getInstance(); // MyTextSanitizer object
-$lid = intval($HTTP_GET_VARS['lid']);
-$cid = intval($HTTP_GET_VARS['cid']);
+$lid = intval($_GET['lid']);
+$cid = intval($_GET['cid']);
 $sql = sprintf("UPDATE %s SET hits = hits+1 WHERE lid = %u AND status > 0", $xoopsDB->prefix("mylinks_links"), $lid);
 $xoopsDB->queryF($sql);
 $result = $xoopsDB->query("select url from ".$xoopsDB->prefix("mylinks_links")." where lid=$lid and status>0");

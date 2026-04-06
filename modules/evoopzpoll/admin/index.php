@@ -1,9 +1,9 @@
 <?php
 // $Id: index.php,v 1.12 2003/10/05 00:33:34 okazu Exp $
 //  ------------------------------------------------------------------------ //
-//                XOOPS - PHP Content Management System                      //
-//                    Copyright (c) 2000 XOOPS.org                           //
-//                       <http://www.xoops.org/>                             //
+//                Evoopz - Evolved Content Management System                      //
+//                    Copyright (c) 2026 Evoopz.org                           //
+//                       <https://www.evoopz.org/>                             //
 //  ------------------------------------------------------------------------ //
 //  This program is free software; you can redistribute it and/or modify     //
 //  it under the terms of the GNU General Public License as published by     //
@@ -36,8 +36,8 @@ include_once XOOPS_ROOT_PATH."/modules/xoopspoll/class/xoopspollrenderer.php";
 
 $op = "list";
 
-if (!empty($HTTP_GET_VARS['op'])) {
-	$op = $HTTP_GET_VARS['op'];
+if (!empty($_GET['op'])) {
+	$op = $_GET['op'];
 }
 if ( isset($HTTP_POST_VARS) ) {
 	foreach ( $HTTP_POST_VARS as $k => $v ) {
@@ -46,8 +46,8 @@ if ( isset($HTTP_POST_VARS) ) {
 }
 
 if ( $op == "list" ) {
-	$limit = (!empty($HTTP_GET_VARS['limit'])) ? $HTTP_GET_VARS['limit'] : 30;
-	$start = (!empty($HTTP_GET_VARS['start'])) ? $HTTP_GET_VARS['start'] : 0;
+	$limit = (!empty($_GET['limit'])) ? $_GET['limit'] : 30;
+	$start = (!empty($_GET['start'])) ? $_GET['start'] : 0;
 	$polls_arr =& XoopsPoll::getAll(array(), true, "weight ASC, end_time DESC", $limit+1, $start);
 	xoops_cp_header();
 	echo "<h4>"._AM_POLLCONF."</h4>";
@@ -181,7 +181,7 @@ if ( $op == "save" ) {
 }
 
 if ( $op == "edit" ) {
-	$poll = new XoopsPoll($HTTP_GET_VARS['poll_id']);
+	$poll = new XoopsPoll($_GET['poll_id']);
 	$poll_form = new XoopsThemeForm(_AM_EDITPOLL, "poll_form", "index.php");
 	$author_label = new XoopsFormLabel(_AM_AUTHOR, "<a href='".XOOPS_URL."/userinfo.php?uid=".$poll->getVar("user_id")."'>".XoopsUser::getUnameFromId($poll->getVar("user_id"))."</a>");
 	$poll_form->addElement($author_label);
@@ -289,7 +289,7 @@ if ( $op == "update" ) {
 }
 
 if ( $op == "addmore" ) {
-	$poll = new XoopsPoll($HTTP_GET_VARS['poll_id']);
+	$poll = new XoopsPoll($_GET['poll_id']);
 	$poll_form = new XoopsThemeForm(_AM_ADDMORE, "poll_form", "index.php");
 	$question_label = new XoopsFormLabel(_AM_POLLQUESTION, $poll->getVar("question"));
 	$poll_form->addElement($question_label);
@@ -346,7 +346,7 @@ if ( $op == "savemore" ) {
 if ( $op == "delete" ) {
 	xoops_cp_header();
 	echo "<h4>"._AM_POLLCONF."</h4>";
-	$poll = new XoopsPoll($HTTP_GET_VARS['poll_id']);
+	$poll = new XoopsPoll($_GET['poll_id']);
 	xoops_confirm(array('op' => 'delete_ok', 'poll_id' => $poll->getVar('poll_id')), 'index.php', sprintf(_AM_RUSUREDEL,$poll->getVar("question")));
 	xoops_cp_footer();
 	exit();
@@ -368,7 +368,7 @@ if ( $op == "delete_ok" ) {
 }
 
 if ( $op == "restart" ) {
-	$poll = new XoopsPoll($HTTP_GET_VARS['poll_id']);
+	$poll = new XoopsPoll($_GET['poll_id']);
 	$poll_form = new XoopsThemeForm(_AM_RESTARTPOLL, "poll_form", "index.php");
 	$expire_text = new XoopsFormText(_AM_EXPIRATION."<br /><small>"._AM_FORMAT."<br />".sprintf(_AM_CURRENTTIME, formatTimestamp(time(), "Y-m-d H:i:s"))."</small>", "end_time", 20, 19, formatTimestamp(time()+604800, "Y-m-d H:i:s"));
 	$poll_form->addElement($expire_text);

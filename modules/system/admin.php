@@ -1,9 +1,9 @@
 <?php
 // $Id: admin.php,v 1.7 2003/04/11 13:00:53 okazu Exp $
 //  ------------------------------------------------------------------------ //
-//                XOOPS - PHP Content Management System                      //
-//                    Copyright (c) 2000 XOOPS.org                           //
-//                       <http://www.xoops.org/>                             //
+//                Evoopz - Evolved Content Management System                      //
+//                    Copyright (c) 2026 Evoopz.org                           //
+//                       <https://www.evoopz.org/>                             //
 //  ------------------------------------------------------------------------ //
 //  This program is free software; you can redistribute it and/or modify     //
 //  it under the terms of the GNU General Public License as published by     //
@@ -25,15 +25,15 @@
 //  Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307 USA //
 //  ------------------------------------------------------------------------ //
 // Author: Kazumi Ono (AKA onokazu)                                          //
-// URL: http://www.myweb.ne.jp/, http://www.xoops.org/, http://jp.xoops.org/ //
-// Project: The XOOPS Project                                                //
+// URL: http://www.myweb.ne.jp/, https://www.evoopz.org/, http://jp.xoops.org/ //
+// Project: The Evoopz Project                                                //
 // ------------------------------------------------------------------------- //
 
-if (isset($HTTP_POST_VARS['fct'])) {
-	$fct = trim($HTTP_POST_VARS['fct']);
+if (isset($_POST['fct'])) {
+	$fct = trim($_POST['fct']);
 }
-if (isset($HTTP_GET_VARS['fct'])) {
-	$fct = trim($HTTP_GET_VARS['fct']);
+if (isset($_GET['fct'])) {
+	$fct = trim($_GET['fct']);
 }
 if (isset($fct) && $fct == "users") {
 	$xoopsOption['pagetype'] = "user";

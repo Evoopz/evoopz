@@ -1,9 +1,9 @@
 <?php
 // $Id: readpmsg.php,v 1.9 2003/02/16 15:23:06 okazu Exp $
 //  ------------------------------------------------------------------------ //
-//                XOOPS - PHP Content Management System                      //
-//                    Copyright (c) 2000 XOOPS.org                           //
-//                       <http://www.xoops.org/>                             //
+//                Evoopz - Evolved Content Management System                      //
+//                    Copyright (c) 2026 Evoopz.org                           //
+//                       <https://www.evoopz.org/>                             //
 //  ------------------------------------------------------------------------ //
 //  This program is free software; you can redistribute it and/or modify     //
 //  it under the terms of the GNU General Public License as published by     //
@@ -33,8 +33,8 @@ if ( !$xoopsUser ) {
 	exit();
 } else {
 	$pm_handler =& xoops_gethandler('privmessage');
-	if ( !empty($HTTP_POST_VARS['delete']) ) {
-		$pm =& $pm_handler->get(intval($HTTP_POST_VARS['msg_id']));
+	if ( !empty($_POST['delete']) ) {
+		$pm =& $pm_handler->get(intval($_POST['msg_id']));
 		if (!is_object($pm) || $pm->getVar('to_userid') != $xoopsUser->getVar('uid') || !$pm_handler->delete($pm)) {
 			exit();
 		} else {
@@ -42,8 +42,8 @@ if ( !$xoopsUser ) {
 			exit();
 		}
 	}
-	$start = !empty($HTTP_GET_VARS['start']) ? intval($HTTP_GET_VARS['start']) : 0;
-	$total_messages = !empty($HTTP_GET_VARS['total_messages']) ? intval($HTTP_GET_VARS['total_messages']) : 0;
+	$start = !empty($_GET['start']) ? intval($_GET['start']) : 0;
+	$total_messages = !empty($_GET['total_messages']) ? intval($_GET['total_messages']) : 0;
 	include XOOPS_ROOT_PATH.'/header.php';
 	$criteria = new Criteria('to_userid', $xoopsUser->getVar('uid'));
 	$criteria->setLimit(1);

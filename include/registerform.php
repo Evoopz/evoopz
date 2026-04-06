@@ -1,9 +1,9 @@
 <?php
 // $Id: registerform.php,v 1.7 2003/09/26 14:26:05 okazu Exp $
 //  ------------------------------------------------------------------------ //
-//                XOOPS - PHP Content Management System                      //
-//                    Copyright (c) 2000 XOOPS.org                           //
-//                       <http://www.xoops.org/>                             //
+//                Evoopz - Evolved Content Management System                      //
+//                    Copyright (c) 2026 Evoopz.org                           //
+//                       <https://www.evoopz.org/>                             //
 //  ------------------------------------------------------------------------ //
 //  This program is free software; you can redistribute it and/or modify     //
 //  it under the terms of the GNU General Public License as published by     //
@@ -29,12 +29,12 @@ include_once XOOPS_ROOT_PATH."/class/xoopslists.php";
 include_once XOOPS_ROOT_PATH."/class/xoopsformloader.php";
 
 // initialize form vars
-$uname = isset($HTTP_POST_VARS['uname']) ? $myts->makeTboxData4PreviewInForm($HTTP_POST_VARS['uname']) : "";
-$email = isset($HTTP_POST_VARS['email']) ? $myts->makeTboxData4PreviewInForm($HTTP_POST_VARS['email']) : "";
-$user_viewemail = isset($HTTP_POST_VARS['user_viewemail']) ? $HTTP_POST_VARS['user_viewemail'] : "";
-$url = isset($HTTP_POST_VARS['url']) ? $myts->makeTboxData4PreviewInForm($HTTP_POST_VARS['url']) : "";
-$timezone_offset = isset($HTTP_POST_VARS['timezone_offset']) ? $HTTP_POST_VARS['timezone_offset'] : "";
-//$user_avatar = isset($HTTP_POST_VARS['user_avatar']) ? $HTTP_POST_VARS['user_avatar'] : "blank.gif";
+$uname = isset($_POST['uname']) ? $myts->makeTboxData4PreviewInForm($_POST['uname']) : "";
+$email = isset($_POST['email']) ? $myts->makeTboxData4PreviewInForm($_POST['email']) : "";
+$user_viewemail = isset($_POST['user_viewemail']) ? $_POST['user_viewemail'] : "";
+$url = isset($_POST['url']) ? $myts->makeTboxData4PreviewInForm($_POST['url']) : "";
+$timezone_offset = isset($_POST['timezone_offset']) ? $_POST['timezone_offset'] : "";
+//$user_avatar = isset($_POST['user_avatar']) ? $_POST['user_avatar'] : "blank.gif";
 
 $email_tray = new XoopsFormElementTray(_US_EMAIL, "<br />");
 $email_text = new XoopsFormText("", "email", 25, 60, $email);

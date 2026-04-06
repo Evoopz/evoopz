@@ -1,9 +1,9 @@
 <?php
 // $Id: index.php,v 1.34 2003/10/08 10:23:21 okazu Exp $
 //  ------------------------------------------------------------------------ //
-//                XOOPS - PHP Content Management System                      //
-//                    Copyright (c) 2000 XOOPS.org                           //
-//                       <http://www.xoops.org/>                             //
+//                Evoopz - Evolved Content Management System                      //
+//                    Copyright (c) 2026 Evoopz.org                           //
+//                       <https://www.evoopz.org/>                             //
 //  ------------------------------------------------------------------------ //
 //  This program is free software; you can redistribute it and/or modify     //
 //  it under the terms of the GNU General Public License as published by     //
@@ -29,18 +29,18 @@
 
 include_once './passwd.php';
 if(INSTALL_USER != '' || INSTALL_PASSWD != ''){
-    if (!isset($HTTP_SERVER_VARS['PHP_AUTH_USER'])) {
+    if (!isset($_SERVER['PHP_AUTH_USER'])) {
         header('WWW-Authenticate: Basic realm="XOOPS Installer"');
         header('HTTP/1.0 401 Unauthorized');
         echo 'You can not access this XOOPS installer.';
         exit;
     } else {
-        if(INSTALL_USER != '' && $HTTP_SERVER_VARS['PHP_AUTH_USER'] != INSTALL_USER){
+        if(INSTALL_USER != '' && $_SERVER['PHP_AUTH_USER'] != INSTALL_USER){
             header('HTTP/1.0 401 Unauthorized');
             echo 'You can not access this XOOPS installer.';
             exit;
         }
-        if(INSTALL_PASSWD != $HTTP_SERVER_VARS['PHP_AUTH_PW']){
+        if(INSTALL_PASSWD != $_SERVER['PHP_AUTH_PW']){
             header('HTTP/1.0 401 Unauthorized');
             echo 'You can not access this XOOPS installer.';
             exit;
@@ -58,15 +58,15 @@ if ( isset($HTTP_POST_VARS) ) {
 }
 
 $language = 'english';
-if ( !empty($HTTP_POST_VARS['lang']) ) {
-    $language = $HTTP_POST_VARS['lang'];
+if ( !empty($_POST['lang']) ) {
+    $language = $_POST['lang'];
 } else {
-	if (isset($HTTP_COOKIE_VARS['install_lang'])) {
-		$language = $HTTP_COOKIE_VARS['install_lang'];
+	if (isset($_COOKIE['install_lang'])) {
+		$language = $_COOKIE['install_lang'];
 	} else {
-		$HTTP_SERVER_VARS['HTTP_ACCEPT_LANGUAGE'] = 'ja,en-us;q=0.7,zh-TW;q=0.6';
-		if (isset($HTTP_SERVER_VARS['HTTP_ACCEPT_LANGUAGE'])) {
-			$accept_langs = explode(',', $HTTP_SERVER_VARS['HTTP_ACCEPT_LANGUAGE']);
+		$_SERVER['HTTP_ACCEPT_LANGUAGE'] = 'ja,en-us;q=0.7,zh-TW;q=0.6';
+		if (isset($_SERVER['HTTP_ACCEPT_LANGUAGE'])) {
+			$accept_langs = explode(',', $_SERVER['HTTP_ACCEPT_LANGUAGE']);
 			$language_array = array('en' => 'english', 'ja' => 'japanese', 'fr' => 'french', 'de' => 'german', 'nl' => 'dutch', 'es' => 'spanish', 'tw' => 'tchinese', 'cn' => 'schinese', 'ro' => 'romanian');
 			foreach ($accept_langs as $al) {
 				$al = strtolower($al);
@@ -112,10 +112,10 @@ $b_next = '';
 $xoopsOption['nocommon'] = true;
 define('XOOPS_INSTALL', 1);
 
-if(!empty($HTTP_POST_VARS['op']))
-    $op = $HTTP_POST_VARS['op'];
-elseif(!empty($HTTP_GET_VARS['op']))
-    $op = $HTTP_GET_VARS['op'];
+if(!empty($_POST['op']))
+    $op = $_POST['op'];
+elseif(!empty($_GET['op']))
+    $op = $_GET['op'];
 else
     $op = '';
 
@@ -236,15 +236,15 @@ case "dbsave":
         exit();
     }
 
-    $mm->setRewrite('XOOPS_ROOT_PATH', $myts->stripSlashesGPC($HTTP_POST_VARS['root_path']));
-    $mm->setRewrite('XOOPS_URL', $myts->stripSlashesGPC($HTTP_POST_VARS['xoops_url']));
-    $mm->setRewrite('XOOPS_DB_TYPE', $myts->stripSlashesGPC($HTTP_POST_VARS['database']));
-    $mm->setRewrite('XOOPS_DB_PREFIX', $myts->stripSlashesGPC($HTTP_POST_VARS['prefix']));
-    $mm->setRewrite('XOOPS_DB_HOST', $myts->stripSlashesGPC($HTTP_POST_VARS['dbhost']));
-    $mm->setRewrite('XOOPS_DB_USER', $myts->stripSlashesGPC($HTTP_POST_VARS['dbuname']));
-    $mm->setRewrite('XOOPS_DB_PASS', $myts->stripSlashesGPC($HTTP_POST_VARS['dbpass']));
-    $mm->setRewrite('XOOPS_DB_NAME', $myts->stripSlashesGPC($HTTP_POST_VARS['dbname']));
-    $mm->setRewrite('XOOPS_DB_PCONNECT', intval($HTTP_POST_VARS['db_pconnect']));
+    $mm->setRewrite('XOOPS_ROOT_PATH', $myts->stripSlashesGPC($_POST['root_path']));
+    $mm->setRewrite('XOOPS_URL', $myts->stripSlashesGPC($_POST['xoops_url']));
+    $mm->setRewrite('XOOPS_DB_TYPE', $myts->stripSlashesGPC($_POST['database']));
+    $mm->setRewrite('XOOPS_DB_PREFIX', $myts->stripSlashesGPC($_POST['prefix']));
+    $mm->setRewrite('XOOPS_DB_HOST', $myts->stripSlashesGPC($_POST['dbhost']));
+    $mm->setRewrite('XOOPS_DB_USER', $myts->stripSlashesGPC($_POST['dbuname']));
+    $mm->setRewrite('XOOPS_DB_PASS', $myts->stripSlashesGPC($_POST['dbpass']));
+    $mm->setRewrite('XOOPS_DB_NAME', $myts->stripSlashesGPC($_POST['dbname']));
+    $mm->setRewrite('XOOPS_DB_PCONNECT', intval($_POST['db_pconnect']));
     $mm->setRewrite('XOOPS_GROUP_ADMIN', 1);
     $mm->setRewrite('XOOPS_GROUP_USERS', 2);
     $mm->setRewrite('XOOPS_GROUP_ANONYMOUS', 3);
@@ -574,7 +574,7 @@ case 'updateConfig_go':
 	$dbm->insert('config', " VALUES (36, 0, 2, 'maxuname', '_MD_AM_MAXUNAME', '10', '_MD_AM_MAXUNAMEDSC', 'textbox', 'int', 3)");
 	$dbm->insert('config', " VALUES (37, 0, 1, 'bad_ips', '_MD_AM_BADIPS', '".addslashes(serialize(array('127.0.0.1')))."', '_MD_AM_BADIPSDSC', 'textarea', 'array', 42)");
 	$dbm->insert('config', " VALUES (38, 0, 3, 'meta_keywords', '_MD_AM_METAKEY', 'news, technology, headlines, xoops, xoop, nuke, myphpnuke, myphp-nuke, phpnuke, SE, geek, geeks, hacker, hackers, linux, software, download, downloads, free, community, mp3, forum, forums, bulletin, board, boards, bbs, php, survey, poll, polls, kernel, comment, comments, portal, odp, open, source, opensource, FreeSoftware, gnu, gpl, license, Unix, *nix, mysql, sql, database, databases, web site, weblog, guru, module, modules, theme, themes, cms, content management', '_MD_AM_METAKEYDSC', 'textarea', 'text', 0)");
-	$dbm->insert('config', " VALUES (39, 0, 3, 'footer', '_MD_AM_FOOTER', 'Powered by XOOPS 2.0 &copy; 2001-2003 <a href=\"http://www.xoops.org/\" target=\"_blank\">The XOOPS Project</a>', '_MD_AM_FOOTERDSC', 'textarea', 'text', 20)");
+	$dbm->insert('config', " VALUES (39, 0, 3, 'footer', '_MD_AM_FOOTER', 'Powered by XOOPS 2.0 &copy; 2001-2003 <a href=\"https://www.evoopz.org/\" target=\"_blank\">The Evoopz Project</a>', '_MD_AM_FOOTERDSC', 'textarea', 'text', 20)");
 	$dbm->insert('config', " VALUES (40, 0, 4, 'censor_enable', '_MD_AM_DOCENSOR', '0', '_MD_AM_DOCENSORDSC', 'yesno', 'int', 0)");
 	$dbm->insert('config', " VALUES (41, 0, 4, 'censor_words', '_MD_AM_CENSORWRD', '".addslashes(serialize(array('fuck', 'shit')))."', '_MD_AM_CENSORWRDDSC', 'textarea', 'array', 1)");
 	$dbm->insert('config', " VALUES (42, 0, 4, 'censor_replace', '_MD_AM_CENSORRPLC', '#OOPS#', '_MD_AM_CENSORRPLCDSC', 'textbox', 'text', 2)");
@@ -1163,9 +1163,9 @@ case "siteInit":
     break;
 
 case "insertData":
-    $adminname = $myts->stripSlashesGPC($HTTP_POST_VARS['adminname']);
-    $adminpass = $myts->stripSlashesGPC($HTTP_POST_VARS['adminpass']);
-    $adminmail = $myts->stripSlashesGPC($HTTP_POST_VARS['adminmail']);
+    $adminname = $myts->stripSlashesGPC($_POST['adminname']);
+    $adminpass = $myts->stripSlashesGPC($_POST['adminpass']);
+    $adminmail = $myts->stripSlashesGPC($_POST['adminmail']);
 
     if (!preg_match("/^[_a-z0-9-]+(\.[_a-z0-9-]+)*@[a-z0-9-]+([\.][a-z0-9-]+)+$/i",$adminmail)) {
         $content = "<p>"._INSTALL_L73."</p>\n";

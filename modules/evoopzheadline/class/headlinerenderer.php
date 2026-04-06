@@ -1,9 +1,9 @@
 <?php
 // $Id: headlinerenderer.php,v 1.2 2003/04/20 16:27:57 okazu Exp $
 //  ------------------------------------------------------------------------ //
-//                XOOPS - PHP Content Management System                      //
-//                    Copyright (c) 2000 XOOPS.org                           //
-//                       <http://www.xoops.org/>                             //
+//                Evoopz - Evolved Content Management System                 //
+//                    Copyright (c) 2026 Evoopz.org                           //
+//                       <https://www.evoopz.org/>                           //
 //  ------------------------------------------------------------------------ //
 //  This program is free software; you can redistribute it and/or modify     //
 //  it under the terms of the GNU General Public License as published by     //
@@ -25,15 +25,15 @@
 //  Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307 USA //
 //  ------------------------------------------------------------------------ //
 // Author: Kazumi Ono (AKA onokazu)                                          //
-// URL: http://www.myweb.ne.jp/, http://www.xoops.org/, http://jp.xoops.org/ //
-// Project: The XOOPS Project                                                //
+// URL: http://www.myweb.ne.jp/, https://www.evoopz.org/, http://jp.xoops.org/ //
+// Project: The Evoopz Project                                                //
 // ------------------------------------------------------------------------- //
 include_once XOOPS_ROOT_PATH.'/class/template.php';
-include_once XOOPS_ROOT_PATH.'/modules/xoopsheadline/language/'.$GLOBALS['xoopsConfig']['language'].'/main.php';
+	include_once XOOPS_ROOT_PATH.'/modules/evoopzheadline/language/'.$GLOBALS['xoopsConfig']['language'].'/main.php';
 
-class XoopsHeadlineRenderer
+class EvoopzHeadlineRenderer
 {
-	// holds reference to xoopsheadline class object
+	// holds reference to evoopzheadline class object
 	var $_hl;
 
 	var $_tpl;
@@ -51,10 +51,10 @@ class XoopsHeadlineRenderer
 	var $_parser;
 
 
-	function XoopsHeadlineRenderer(&$headline)
+	function EvoopzHeadlineRenderer(&$headline)
 	{
 		$this->_hl =& $headline;
-		$this->_tpl = new XoopsTpl();
+		$this->_tpl = new EvoopzTpl();
 	}
 
 	function updateCache()
@@ -70,7 +70,7 @@ class XoopsHeadlineRenderer
 		fclose ($fp);
 		$this->_hl->setVar('headline_xml', $this->convertToUtf8($data));
 		$this->_hl->setVar('headline_updated', time());
-		$headline_handler =& xoops_getmodulehandler('headline', 'xoopsheadline');
+		$headline_handler =& xoops_getmodulehandler('headline', 'evoopzheadline');
 		return $headline_handler->insert($this->_hl);
 	}
 
@@ -107,7 +107,7 @@ class XoopsHeadlineRenderer
 			$this->_tpl->append_by_ref('items', $items[$i]);
 		}
 		$this->_tpl->assign(array('lang_lastbuild' => _HL_LASTBUILD, 'lang_language' => _HL_LANGUAGE, 'lang_description' => _HL_DESCRIPTION, 'lang_webmaster' => _HL_WEBMASTER, 'lang_category' => _HL_CATEGORY, 'lang_generator' => _HL_GENERATOR, 'lang_title' => _HL_TITLE, 'lang_pubdate' => _HL_PUBDATE, 'lang_description' => _HL_DESCRIPTION, 'lang_more' => _MORE));
-		$this->_feed =& $this->_tpl->fetch('db:xoopsheadline_feed.html');
+		$this->_feed =& $this->_tpl->fetch('db:evoopzheadline_feed.html');
 		return true;
 	}
 
@@ -139,7 +139,7 @@ class XoopsHeadlineRenderer
 			$this->_tpl->append_by_ref('items', $items[$i]);
 		}
 		$this->_tpl->assign(array('site_name' => $this->_hl->getVar('headline_name'), 'site_url' => $this->_hl->getVar('headline_url'), 'site_id' => $this->_hl->getVar('headline_id')));
-		$this->_block =& $this->_tpl->fetch('file:'.XOOPS_ROOT_PATH.'/modules/xoopsheadline/blocks/headline_block.html');
+		$this->_block =& $this->_tpl->fetch('file:'.XOOPS_ROOT_PATH.'/modules/evoopzheadline/blocks/headline_block.html');
 		return true;
 	}
 

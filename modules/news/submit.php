@@ -1,9 +1,9 @@
 <?php
 // $Id: submit.php,v 1.10 2003/06/16 02:26:17 okazu Exp $
 //  ------------------------------------------------------------------------ //
-//                XOOPS - PHP Content Management System                      //
-//                    Copyright (c) 2000 XOOPS.org                           //
-//                       <http://www.xoops.org/>                             //
+//                Evoopz - Evolved Content Management System                      //
+//                    Copyright (c) 2026 Evoopz.org                           //
+//                       <https://www.evoopz.org/>                             //
 //  ------------------------------------------------------------------------ //
 //  This program is free software; you can redistribute it and/or modify     //
 //  it under the terms of the GNU General Public License as published by     //
@@ -34,15 +34,15 @@ $op = 'form';
 foreach ( $HTTP_POST_VARS as $k => $v ) {
 	${$k} = $v;
 }
-if ( isset($HTTP_POST_VARS['preview'] )) {
+if ( isset($_POST['preview'] )) {
 	$op = 'preview';
-} elseif ( isset($HTTP_POST_VARS['post']) ) {
+} elseif ( isset($_POST['post']) ) {
 	$op = 'post';
 }
 switch ($op) {
 case "preview":
 	$myts =& MyTextSanitizer::getInstance(); // MyTextSanitizer object
-	$xt = new XoopsTopic($xoopsDB->prefix("topics"), $HTTP_POST_VARS['topic_id']);
+	$xt = new XoopsTopic($xoopsDB->prefix("topics"), $_POST['topic_id']);
 	include  XOOPS_ROOT_PATH.'/header.php';
 	$p_subject = $myts->makeTboxData4Preview($subject);
 	if ($xoopsUser && $xoopsUser->isAdmin($xoopsModule->getVar('mid'))) {

@@ -1,8 +1,8 @@
 <?php
 //  ------------------------------------------------------------------------ //
-//                XOOPS - PHP Content Management System                      //
-//                    Copyright (c) 2000 XOOPS.org                           //
-//                       <http://www.xoops.org/>                             //
+//                Evoopz - Evolved Content Management System                 //
+//                    Copyright (c) 2026 Evoopz.org                           //
+//                       <https://www.evoopz.org/>                           //
 //  ------------------------------------------------------------------------ //
 //  This program is free software; you can redistribute it and/or modify     //
 //  it under the terms of the GNU General Public License as published by     //
@@ -30,7 +30,7 @@ error_reporting(0);
 include_once XOOPS_ROOT_PATH.'/class/xml/rpc/xmlrpctag.php';
 include_once XOOPS_ROOT_PATH.'/class/xml/rpc/xmlrpcparser.php';
 $response = new XoopsXmlRpcResponse();
-$parser = new XoopsXmlRpcParser($HTTP_RAW_POST_DATA);
+$parser = new XoopsXmlRpcParser(file_get_contents('php://input'));
 if (!$parser->parse()) {
 	$response->add(new XoopsXmlRpcFault(102));
 } else {
@@ -71,7 +71,7 @@ $payload =& $response->render();
 //$fp = fopen(XOOPS_CACHE_PATH.'/xmllog.txt', 'w');
 //fwrite($fp, $payload);
 //fclose($fp);
-header('Server: XOOPS XML-RPC Server');
+header('Server: Evoopz XML-RPC Server');
 header('Content-type: text/xml');
 header('Content-Length: '.strlen($payload));
 echo $payload;

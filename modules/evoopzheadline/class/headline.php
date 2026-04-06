@@ -1,9 +1,9 @@
 <?php
 // $Id: headline.php,v 1.2 2003/04/22 14:34:13 okazu Exp $
 //  ------------------------------------------------------------------------ //
-//                XOOPS - PHP Content Management System                      //
-//                    Copyright (c) 2000 XOOPS.org                           //
-//                       <http://www.xoops.org/>                             //
+//                Evoopz - Evolved Content Management System                      //
+//                    Copyright (c) 2026 Evoopz.org                           //
+//                       <https://www.evoopz.org/>                             //
 //  ------------------------------------------------------------------------ //
 //  This program is free software; you can redistribute it and/or modify     //
 //  it under the terms of the GNU General Public License as published by     //
@@ -25,8 +25,8 @@
 //  Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307 USA //
 //  ------------------------------------------------------------------------ //
 // Author: Kazumi Ono (AKA onokazu)                                          //
-// URL: http://www.myweb.ne.jp/, http://www.xoops.org/, http://jp.xoops.org/ //
-// Project: The XOOPS Project                                                //
+// URL: http://www.myweb.ne.jp/, https://www.evoopz.org/, http://jp.xoops.org/ //
+// Project: The Evoopz Project                                                //
 // ------------------------------------------------------------------------- //
 class XoopsheadlineHeadline extends XoopsObject
 {
@@ -61,7 +61,7 @@ class XoopsheadlineHeadline extends XoopsObject
 	}
 }
 
-class xoopsheadlineHeadlineHandler
+class evoopzheadlineHeadlineHandler
 {
 	var $db;
 
@@ -88,7 +88,7 @@ class xoopsheadlineHeadlineHandler
 	{
 		$id = intval($id);
 		if ($id > 0) {
-			$sql = 'SELECT * FROM '.$this->db->prefix('xoopsheadline').' WHERE headline_id='.$id;
+			$sql = 'SELECT * FROM '.$this->db->prefix('evoopzheadline').' WHERE headline_id='.$id;
 			if (!$result = $this->db->query($sql)) {
 				return false;
 			}
@@ -104,7 +104,7 @@ class xoopsheadlineHeadlineHandler
 
 	function insert(&$headline)
 	{
-		if (get_class($headline) != 'xoopsheadlineheadline') {
+		if (get_class($headline) != 'evoopzheadlineheadline') {
 			return false;
 		}
 		if (!$headline->cleanVars()) {
@@ -114,10 +114,10 @@ class xoopsheadlineHeadlineHandler
 			${$k} = $v;
 		}
 		if (empty($headline_id)) {
-			$headline_id = $this->db->genId('xoopsheadline_headline_id_seq');
-			$sql = 'INSERT INTO '.$this->db->prefix('xoopsheadline').' (headline_id, headline_name, headline_url, headline_rssurl, headline_encoding, headline_cachetime, headline_asblock, headline_display, headline_weight, headline_mainimg, headline_mainfull, headline_mainmax, headline_blockimg, headline_blockmax, headline_xml, headline_updated) VALUES ('.$headline_id.', '.$this->db->quoteString($headline_name).', '.$this->db->quoteString($headline_url).', '.$this->db->quoteString($headline_rssurl).', '.$this->db->quoteString($headline_encoding).', '.$headline_cachetime.', '.$headline_asblock.', '.$headline_display.', '.$headline_weight.', '.$headline_mainimg.', '.$headline_mainfull.', '.$headline_mainmax.', '.$headline_blockimg.', '.$headline_blockmax.', '.$this->db->quoteString($headline_xml).', '.time().')';
+			$headline_id = $this->db->genId('evoopzheadline_headline_id_seq');
+			$sql = 'INSERT INTO '.$this->db->prefix('evoopzheadline').' (headline_id, headline_name, headline_url, headline_rssurl, headline_encoding, headline_cachetime, headline_asblock, headline_display, headline_weight, headline_mainimg, headline_mainfull, headline_mainmax, headline_blockimg, headline_blockmax, headline_xml, headline_updated) VALUES ('.$headline_id.', '.$this->db->quoteString($headline_name).', '.$this->db->quoteString($headline_url).', '.$this->db->quoteString($headline_rssurl).', '.$this->db->quoteString($headline_encoding).', '.$headline_cachetime.', '.$headline_asblock.', '.$headline_display.', '.$headline_weight.', '.$headline_mainimg.', '.$headline_mainfull.', '.$headline_mainmax.', '.$headline_blockimg.', '.$headline_blockmax.', '.$this->db->quoteString($headline_xml).', '.time().')';
 		} else {
-			$sql = 'UPDATE '.$this->db->prefix('xoopsheadline').' SET headline_name='.$this->db->quoteString($headline_name).', headline_url='.$this->db->quoteString($headline_url).', headline_rssurl='.$this->db->quoteString($headline_rssurl).', headline_encoding='.$this->db->quoteString($headline_encoding).', headline_cachetime='.$headline_cachetime.', headline_asblock='.$headline_asblock.', headline_display='.$headline_display.', headline_weight='.$headline_weight.', headline_mainimg='.$headline_mainimg.', headline_mainfull='.$headline_mainfull.', headline_mainmax='.$headline_mainmax.', headline_blockimg='.$headline_blockimg.', headline_blockmax='.$headline_blockmax.', headline_xml = '.$this->db->quoteString($headline_xml).', headline_updated='.$headline_updated.' WHERE headline_id='.$headline_id;
+			$sql = 'UPDATE '.$this->db->prefix('evoopzheadline').' SET headline_name='.$this->db->quoteString($headline_name).', headline_url='.$this->db->quoteString($headline_url).', headline_rssurl='.$this->db->quoteString($headline_rssurl).', headline_encoding='.$this->db->quoteString($headline_encoding).', headline_cachetime='.$headline_cachetime.', headline_asblock='.$headline_asblock.', headline_display='.$headline_display.', headline_weight='.$headline_weight.', headline_mainimg='.$headline_mainimg.', headline_mainfull='.$headline_mainfull.', headline_mainmax='.$headline_mainmax.', headline_blockimg='.$headline_blockimg.', headline_blockmax='.$headline_blockmax.', headline_xml = '.$this->db->quoteString($headline_xml).', headline_updated='.$headline_updated.' WHERE headline_id='.$headline_id;
 		}
 		if (!$result = $this->db->queryF($sql)) {
 			return false;
@@ -131,10 +131,10 @@ class xoopsheadlineHeadlineHandler
 
 	function delete(&$headline)
 	{
-		if (get_class($headline) != 'xoopsheadlineheadline') {
+		if (get_class($headline) != 'evoopzheadlineheadline') {
 			return false;
 		}
-		$sql = sprintf("DELETE FROM %s WHERE headline_id = %u", $this->db->prefix('xoopsheadline'), $headline->getVar('headline_id'));
+		$sql = sprintf("DELETE FROM %s WHERE headline_id = %u", $this->db->prefix('evoopzheadline'), $headline->getVar('headline_id'));
 		if (!$result = $this->db->query($sql)) {
 			return false;
 		}
@@ -145,7 +145,7 @@ class xoopsheadlineHeadlineHandler
 	{
 		$ret = array();
 		$limit = $start = 0;
-		$sql = 'SELECT * FROM '.$this->db->prefix('xoopsheadline');
+		$sql = 'SELECT * FROM '.$this->db->prefix('evoopzheadline');
 		if (isset($criteria) && is_subclass_of($criteria, 'criteriaelement')) {
 			$sql .= ' '.$criteria->renderWhere();
 			$sql .= ' ORDER BY headline_weight '.$criteria->getOrder();
@@ -167,7 +167,7 @@ class xoopsheadlineHeadlineHandler
 
 	function getCount($criteria = null)
 	{
-		$sql = 'SELECT COUNT(*) FROM '.$this->db->prefix('xoopsheadline');
+		$sql = 'SELECT COUNT(*) FROM '.$this->db->prefix('evoopzheadline');
 		if (isset($criteria) && is_subclass_of($criteria, 'criteriaelement')) {
 			$sql .= ' '.$criteria->renderWhere();
 		}

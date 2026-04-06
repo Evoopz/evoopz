@@ -1,9 +1,9 @@
 <?php
 // $Id: article.php,v 1.10 2003/04/11 12:35:22 okazu Exp $
 //  ------------------------------------------------------------------------ //
-//                XOOPS - PHP Content Management System                      //
-//                    Copyright (c) 2000 XOOPS.org                           //
-//                       <http://www.xoops.org/>                             //
+//                Evoopz - Evolved Content Management System                      //
+//                    Copyright (c) 2026 Evoopz.org                           //
+//                       <https://www.evoopz.org/>                             //
 //  ------------------------------------------------------------------------ //
 //  This program is free software; you can redistribute it and/or modify     //
 //  it under the terms of the GNU General Public License as published by     //
@@ -31,7 +31,7 @@ foreach ($HTTP_POST_VARS as $k => $v) {
 	${$k} = $v;
 }
 
-$storyid = (isset($HTTP_GET_VARS['storyid'])) ? $HTTP_GET_VARS['storyid'] : 0;
+$storyid = (isset($_GET['storyid'])) ? $_GET['storyid'] : 0;
 $storyid = intval($storyid);
 if (empty($storyid)) {
 	redirect_header("index.php",2,_NW_NOSTORY);
@@ -50,9 +50,9 @@ if ( $article->published() == 0 || $article->published() > time() ) {
 	redirect_header('index.php', 2, _NW_NOSTORY);
 	exit();
 }
-$storypage = isset($HTTP_GET_VARS['page']) ? intval($HTTP_GET_VARS['page']) : 0;
+$storypage = isset($_GET['page']) ? intval($_GET['page']) : 0;
 // update counter only when viewing top page
-if (empty($HTTP_GET_VARS['com_id']) && $storypage == 0) {
+if (empty($_GET['com_id']) && $storypage == 0) {
 	$article->updateCounter();
 }
 $story['id'] = $storyid;

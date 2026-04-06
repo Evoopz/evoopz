@@ -37,7 +37,7 @@ if (isset($HTTP_POST_VARS)) {
 		// No opcode passed. Show list of private forums.
 ?>
 
-	<form action="<?php echo $HTTP_SERVER_VARS['PHP_SELF'];?>" method="post">
+	<form action="<?php echo $_SERVER['PHP_SELF'];?>" method="post">
 		<table border="0" cellpadding="1" cellspacing="0" align="center" width="95%">
 			<tr>
 				<td class='bg2'>
@@ -105,7 +105,7 @@ if (isset($HTTP_POST_VARS)) {
 			// Add user(s) to the list for this forum.
 			if ($userids)
 			{
-				while(list($null, $curr_userid) = each($HTTP_POST_VARS["userids"]))
+				while(list($null, $curr_userid) = each($_POST["userids"]))
 				{
 					$sql = "INSERT INTO ".$xoopsDB->prefix("bb_forum_access")." (forum_id, user_id, can_post) VALUES ($forum, $curr_userid, 0)";
 					if (!$result = $xoopsDB->query($sql))
@@ -205,7 +205,7 @@ if (isset($HTTP_POST_VARS)) {
 		     </tr>
 		     <tr>
 		     <td class='bg3' align='center' width='40%'>
-			<form action="<?php echo $HTTP_SERVER_VARS['PHP_SELF'];?>" method="post">
+			<form action="<?php echo $_SERVER['PHP_SELF'];?>" method="post">
 		         <b><?php echo _MD_A_UWOA;?></b>
 		     </td>
 		     <td class='bg3' align='center' width='20%'>
@@ -264,7 +264,7 @@ if (isset($HTTP_POST_VARS)) {
 							<input type="submit" name="submit" value="<?php echo _MD_A_ADDUSERS;?>" />
 							</form><br />
 <?php
-							$link = $HTTP_SERVER_VARS['PHP_SELF']."?forum=".$forum."&amp;op=clearusers";
+							$link = $_SERVER['PHP_SELF']."?forum=".$forum."&amp;op=clearusers";
 							echo myTextForm($link, _MD_A_CLEARALLUSERS);
 ?>
 						</td>
@@ -285,7 +285,7 @@ if (isset($HTTP_POST_VARS)) {
 			{
 				$post_text = ($row['can_post']) ? "can" : "can't";
 				$post_text .= " post";
-				//$post_toggle_link = "<a href=\"".$HTTP_SERVER_VARS['PHP_SELF']."?forum=$forum&op_userid=".$row['uid']."&op=";
+				//$post_toggle_link = "<a href=\"".$_SERVER['PHP_SELF']."?forum=$forum&op_userid=".$row['uid']."&op=";
 				$post_toggle_link = XOOPS_URL."/modules/newbb/admin/admin_priv_forums.php?forum=$forum&op_userid=".$row['uid']."&op=";
 				if ($row['can_post'])
 				{

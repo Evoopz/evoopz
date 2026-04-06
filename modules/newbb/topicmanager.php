@@ -36,11 +36,11 @@ if ( $accesserror == 1 ) {
 
 include XOOPS_ROOT_PATH.'/header.php';
 OpenTable();
-if ( $HTTP_POST_VARS['submit'] ) {
+if ( $_POST['submit'] ) {
 	foreach (array('forum', 'topic_id', 'newforum') as $getint) {
-	    ${$getint} = isset($HTTP_POST_VARS[$getint]) ? intval($HTTP_POST_VARS[$getint]) : 0;
+	    ${$getint} = isset($_POST[$getint]) ? intval($_POST[$getint]) : 0;
     }
-	switch ($HTTP_POST_VARS['mode']) {
+	switch ($_POST['mode']) {
 	case 'del':
 		// Update the users's post count, this might be slow on big topics but it makes other parts of the
 	    // forum faster so we win out in the long run.
@@ -136,10 +136,10 @@ if ( $HTTP_POST_VARS['submit'] ) {
 	}
 } else {  // No submit
 	foreach (array('forum', 'topic_id') as $getint) {
-		${$getint} = isset($HTTP_GET_VARS[$getint]) ? intval($HTTP_GET_VARS[$getint]) : 0;
+		${$getint} = isset($_GET[$getint]) ? intval($_GET[$getint]) : 0;
 	}
-	$mode = $HTTP_GET_VARS['mode'];
-    echo "<form action='".$HTTP_SERVER_VARS['PHP_SELF']."' method='post'>
+	$mode = $_GET['mode'];
+    echo "<form action='".$_SERVER['PHP_SELF']."' method='post'>
 	<table border='0' cellpadding='1' cellspacing='0' align='center' width='95%'><tr><td class='bg2'>
 	<table border='0' cellpadding='1' cellspacing='1' width='100%'>
 	<tr class='bg3' align='left'>";

@@ -1,9 +1,9 @@
 <?php
 // $Id: smilies.php,v 1.5 2003/07/08 12:38:10 okazu Exp $
 //  ------------------------------------------------------------------------ //
-//                XOOPS - PHP Content Management System                      //
-//                    Copyright (c) 2000 XOOPS.org                           //
-//                       <http://www.xoops.org/>                             //
+//                Evoopz - Evolved Content Management System                      //
+//                    Copyright (c) 2026 Evoopz.org                           //
+//                       <https://www.evoopz.org/>                             //
 //  ------------------------------------------------------------------------ //
 //  This program is free software; you can redistribute it and/or modify     //
 //  it under the terms of the GNU General Public License as published by     //
@@ -25,8 +25,8 @@
 //  Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307 USA //
 //  ------------------------------------------------------------------------ //
 // Author: Kazumi Ono (AKA onokazu)                                          //
-// URL: http://www.myweb.ne.jp/, http://www.xoops.org/, http://jp.xoops.org/ //
-// Project: The XOOPS Project                                                //
+// URL: http://www.myweb.ne.jp/, https://www.evoopz.org/, http://jp.xoops.org/ //
+// Project: The Evoopz Project                                                //
 // ------------------------------------------------------------------------- //
 
 if ( !is_object($xoopsUser) || !is_object($xoopsModule) || !$xoopsUser->isAdmin($xoopsModule->mid()) ) {
@@ -130,7 +130,7 @@ function SmilesAdd($smile_code, $smile_url, $smile_desc, $smile_display)
 	include_once XOOPS_ROOT_PATH.'/class/uploader.php';
 	$uploader = new XoopsMediaUploader(XOOPS_UPLOAD_PATH, array('image/gif', 'image/jpeg', 'image/pjpeg', 'image/x-png'), 100000, 120, 120);
 	$uploader->setPrefix('smil');
-	if ($uploader->fetchMedia($HTTP_POST_VARS['xoops_upload_file'][0])) {
+	if ($uploader->fetchMedia($_POST['xoops_upload_file'][0])) {
 		if (!$uploader->upload()) {
 			$err = $uploader->getErrors();
 		} else {
@@ -165,7 +165,7 @@ function SmilesSave($id, $smile_code, $smile_url, $smile_desc, $smile_display, $
 		include_once XOOPS_ROOT_PATH.'/class/uploader.php';
 		$uploader = new XoopsMediaUploader(XOOPS_UPLOAD_PATH, array('image/gif', 'image/jpeg', 'image/pjpeg', 'image/x-png'), 100000, 120, 120);
 		$uploader->setPrefix('smil');
-		if ($uploader->fetchMedia($HTTP_POST_VARS['xoops_upload_file'][0])) {
+		if ($uploader->fetchMedia($_POST['xoops_upload_file'][0])) {
 			if (!$uploader->upload()) {
 				$err = $uploader->getErrors();
 			} else {

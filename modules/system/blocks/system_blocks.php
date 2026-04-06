@@ -1,9 +1,9 @@
 <?php
 // $Id: system_blocks.php,v 1.40 2003/09/26 14:26:06 okazu Exp $
 //  ------------------------------------------------------------------------ //
-//                XOOPS - PHP Content Management System                      //
-//                    Copyright (c) 2000 XOOPS.org                           //
-//                       <http://www.xoops.org/>                             //
+//                Evoopz - Evolved Content Management System                      //
+//                    Copyright (c) 2026 Evoopz.org                           //
+//                       <https://www.evoopz.org/>                             //
 //  ------------------------------------------------------------------------ //
 //  This program is free software; you can redistribute it and/or modify     //
 //  it under the terms of the GNU General Public License as published by     //
@@ -25,8 +25,8 @@
 //  Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307 USA //
 //  ------------------------------------------------------------------------ //
 // Author: Kazumi Ono (AKA onokazu)                                          //
-// URL: http://www.myweb.ne.jp/, http://www.xoops.org/, http://jp.xoops.org/ //
-// Project: The XOOPS Project                                                //
+// URL: http://www.myweb.ne.jp/, https://www.evoopz.org/, http://jp.xoops.org/ //
+// Project: The Evoopz Project                                                //
 // ------------------------------------------------------------------------- //
 
 function b_system_online_show()
@@ -46,9 +46,9 @@ function b_system_online_show()
 		$uname = '';
 	}
 	if (is_object($xoopsModule)) {
-		$online_handler->write($uid, $uname, time(), $xoopsModule->getVar('mid'), $HTTP_SERVER_VARS['REMOTE_ADDR']);
+		$online_handler->write($uid, $uname, time(), $xoopsModule->getVar('mid'), $_SERVER['REMOTE_ADDR']);
 	} else {
-		$online_handler->write($uid, $uname, time(), 0, $HTTP_SERVER_VARS['REMOTE_ADDR']);
+		$online_handler->write($uid, $uname, time(), 0, $_SERVER['REMOTE_ADDR']);
 	}
 	$onlines =& $online_handler->getAll();
 	if (false != $onlines) {
@@ -87,8 +87,8 @@ function b_system_login_show()
 		$block = array();
 		$block['lang_username'] = _USERNAME;
 		$block['unamevalue'] = "";
-		if (isset($HTTP_COOKIE_VARS[$xoopsConfig['usercookie']])) {
-			$block['unamevalue'] = $HTTP_COOKIE_VARS[$xoopsConfig['usercookie']];
+		if (isset($_COOKIE[$xoopsConfig['usercookie']])) {
+			$block['unamevalue'] = $_COOKIE[$xoopsConfig['usercookie']];
 		}
 		$block['lang_password'] = _PASSWORD;
 		$block['lang_login'] = _LOGIN;
@@ -398,7 +398,7 @@ function b_system_notification_show()
 	// Additional form data
 	$block['target_page'] = "notification_update.php";
 	// FIXME: better or more standardized way to do this?
-	$script_url = explode('/', $HTTP_SERVER_VARS['SCRIPT_NAME']);
+	$script_url = explode('/', $_SERVER['SCRIPT_NAME']);
 	$script_name = $script_url[count($script_url)-1];
 	$block['redirect_script'] = $script_name;
 	$block['submit_button'] = _NOT_UPDATENOW;

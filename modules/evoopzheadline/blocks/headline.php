@@ -1,9 +1,9 @@
 <?php
 // $Id: headline.php,v 1.1 2003/04/11 12:55:59 okazu Exp $
 //  ------------------------------------------------------------------------ //
-//                XOOPS - PHP Content Management System                      //
-//                    Copyright (c) 2000 XOOPS.org                           //
-//                       <http://www.xoops.org/>                             //
+//                Evoopz - Evolved Content Management System                      //
+//                    Copyright (c) 2026 Evoopz.org                           //
+//                       <https://www.evoopz.org/>                             //
 //  ------------------------------------------------------------------------ //
 //  This program is free software; you can redistribute it and/or modify     //
 //  it under the terms of the GNU General Public License as published by     //
@@ -24,17 +24,17 @@
 //  along with this program; if not, write to the Free Software              //
 //  Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307 USA //
 //  ------------------------------------------------------------------------ // 
-include_once XOOPS_ROOT_PATH.'/modules/xoopsheadline/include/functions.php';
+include_once XOOPS_ROOT_PATH.'/modules/evoopzheadline/include/functions.php';
 
-function b_xoopsheadline_show($options)
+function b_evoopzheadline_show($options)
 {
 	global $xoopsConfig;
 	$block = array();
-	$hlman =& xoops_getmodulehandler('headline', 'xoopsheadline');
+	$hlman =& xoops_getmodulehandler('headline', 'evoopzheadline');
 	$headlines =& $hlman->getObjects(new Criteria('headline_asblock', 1));
 	$count = count($headlines);
 	for ($i = 0; $i < $count; $i++) {
-		$renderer =& xoopsheadline_getrenderer($headlines[$i]);
+		$renderer =& evoopzheadline_getrenderer($headlines[$i]);
 		if (!$renderer->renderBlock()) {
 			if ($xoopsConfig['debug_mode'] == 2) {
 				$block['feeds'][] = sprintf(_HL_FAILGET, $headlines[$i]->getVar('headline_name')).'<br />'.$renderer->getErrors();

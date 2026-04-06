@@ -1,9 +1,9 @@
 <?php
 // $Id: singlefile.php,v 1.9 2003/03/25 11:08:18 buennagel Exp $
 //  ------------------------------------------------------------------------ //
-//                XOOPS - PHP Content Management System                      //
-//                    Copyright (c) 2000 XOOPS.org                           //
-//                       <http://www.xoops.org/>                             //
+//                Evoopz - Evolved Content Management System                      //
+//                    Copyright (c) 2026 Evoopz.org                           //
+//                       <https://www.evoopz.org/>                             //
 // ------------------------------------------------------------------------- //
 //  This program is free software; you can redistribute it and/or modify     //
 //  it under the terms of the GNU General Public License as published by     //
@@ -32,8 +32,8 @@ $mytree = new XoopsTree($xoopsDB->prefix("mydownloads_cat"),"cid","pid");
 
 // Used to view just a single DL file information. Called from the rating pages
 
-$lid = intval($HTTP_GET_VARS['lid']);
-$cid = intval($HTTP_GET_VARS['cid']);
+$lid = intval($_GET['lid']);
+$cid = intval($_GET['cid']);
 $xoopsOption['template_main'] = 'mydownloads_singlefile.html';
 include XOOPS_ROOT_PATH."/header.php";
 $q = "SELECT d.lid, d.cid, d.title, d.url, d.homepage, d.version, d.size, d.platform, d.logourl, d.status, d.date, d.hits, d.rating, d.votes, d.comments, t.description FROM ".$xoopsDB->prefix("mydownloads_downloads")." d, ".$xoopsDB->prefix("mydownloads_text")." t WHERE d.lid=$lid AND d.lid=t.lid AND status>0";

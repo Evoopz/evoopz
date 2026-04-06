@@ -1,9 +1,9 @@
 <?php
 // $Id: comment_post.php,v 1.21 2003/10/03 22:50:58 okazu Exp $
 //  ------------------------------------------------------------------------ //
-//                XOOPS - PHP Content Management System                      //
-//                    Copyright (c) 2000 XOOPS.org                           //
-//                       <http://www.xoops.org/>                             //
+//                Evoopz - Evolved Content Management System                      //
+//                    Copyright (c) 2026 Evoopz.org                           //
+//                       <https://www.evoopz.org/>                             //
 //  ------------------------------------------------------------------------ //
 //  This program is free software; you can redistribute it and/or modify     //
 //  it under the terms of the GNU General Public License as published by     //
@@ -25,8 +25,8 @@
 //  Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307 USA //
 //  ------------------------------------------------------------------------ //
 // Author: Kazumi Ono (AKA onokazu)                                          //
-// URL: http://www.xoops.org/ http://jp.xoops.org/  http://www.myweb.ne.jp/  //
-// Project: The XOOPS Project (http://www.xoops.org/)                        //
+// URL: https://www.evoopz.org/ http://jp.xoops.org/  http://www.myweb.ne.jp/  //
+// Project: The Evoopz Project (https://www.evoopz.org/)                        //
 // ------------------------------------------------------------------------- //
 
 if (!defined('XOOPS_ROOT_PATH') || !is_object($xoopsModule)) {
@@ -54,7 +54,7 @@ if ('system' == $xoopsModule->getVar('dirname')) {
 	if (isset($comment_config['extraParams']) && is_array($comment_config['extraParams'])) {
 		$extra_params = '';
 		foreach ($comment_config['extraParams'] as $extra_param) {
-			$extra_params .= isset($HTTP_POST_VARS[$extra_param]) ? $extra_param.'='.$HTTP_POST_VARS[$extra_param].'&amp;' : $extra_param.'=&amp;';
+			$extra_params .= isset($_POST[$extra_param]) ? $extra_param.'='.$_POST[$extra_param].'&amp;' : $extra_param.'=&amp;';
 		}
 		$redirect_page .= $extra_params;
 	}
@@ -357,7 +357,7 @@ case "post":
     			if (isset($com_config['extraParams']) && is_array($com_config['extraParams'])) {
         			$extra_params = '';
         			foreach ($com_config['extraParams'] as $extra_param) {
-            			$extra_params .= isset($HTTP_GET_VARS[$extra_param]) ? $extra_param.'='.$HTTP_GET_VARS[$extra_param].'&amp;' : $extra_param.'=&amp;';
+            			$extra_params .= isset($_GET[$extra_param]) ? $extra_param.'='.$_GET[$extra_param].'&amp;' : $extra_param.'=&amp;';
         			}
         			$comment_url .= $extra_params;
     			}

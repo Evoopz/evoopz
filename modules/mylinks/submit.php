@@ -1,9 +1,9 @@
 <?php
 // $Id: submit.php,v 1.12 2003/03/27 12:11:07 w4z004 Exp $
 //  ------------------------------------------------------------------------ //
-//                XOOPS - PHP Content Management System                      //
-//                    Copyright (c) 2000 XOOPS.org                           //
-//                       <http://www.xoops.org/>                             //
+//                Evoopz - Evolved Content Management System                      //
+//                    Copyright (c) 2026 Evoopz.org                           //
+//                       <https://www.evoopz.org/>                             //
 // ------------------------------------------------------------------------- //
 //  This program is free software; you can redistribute it and/or modify     //
 //  it under the terms of the GNU General Public License as published by     //
@@ -38,47 +38,47 @@ if (empty($xoopsUser) and !$xoopsModuleConfig['anonpost']) {
 	exit();
 }
 
-if (!empty($HTTP_POST_VARS['submit'])) {
+if (!empty($_POST['submit'])) {
 
 	$submitter = !empty($xoopsUser) ? $xoopsUser->getVar('uid') : 0;
 
 	// RMV - why store submitter on form??
-   	//if (!$HTTP_POST_VARS['submitter'] and $xoopsUser) {
+   	//if (!$_POST['submitter'] and $xoopsUser) {
     //   $submitter = $xoopsUser->uid();
-   	//}elseif(!$HTTP_POST_VARS['submitter'] and !$xoopsUser) {
+   	//}elseif(!$_POST['submitter'] and !$xoopsUser) {
 	//	$submitter = 0;
 	//}else{
-	//	$submitter = intval($HTTP_POST_VARS['submitter']);
+	//	$submitter = intval($_POST['submitter']);
 	//}
 
 	// Check if Title exist
-   	if ($HTTP_POST_VARS["title"]=="") {
+   	if ($_POST["title"]=="") {
        	$eh->show("1001");
    	}
 
 	// Check if URL exist
-	$url = $HTTP_POST_VARS["url"];
+	$url = $_POST["url"];
    	if ($url=="" || !isset($url)) {
        	$eh->show("1016");
    	}
 
 	// Check if Description exist
-   	if ($HTTP_POST_VARS['message']=="") {
+   	if ($_POST['message']=="") {
        	$eh->show("1008");
    	}
 
-	$notify = !empty($HTTP_POST_VARS['notify']) ? 1 : 0;
+	$notify = !empty($_POST['notify']) ? 1 : 0;
 
-	if ( !empty($HTTP_POST_VARS['cid']) ) {
-   		$cid = intval($HTTP_POST_VARS['cid']);
+	if ( !empty($_POST['cid']) ) {
+   		$cid = intval($_POST['cid']);
 	} else {
 		$cid = 0;
 	}
 
 	//	$url = urlencode($url);
 	$url = $myts->makeTboxData4Save($url);
-	$title = $myts->makeTboxData4Save($HTTP_POST_VARS["title"]);
-    $description = $myts->makeTareaData4Save($HTTP_POST_VARS["message"]);
+	$title = $myts->makeTboxData4Save($_POST["title"]);
+    $description = $myts->makeTareaData4Save($_POST["message"]);
 	$date = time();
 	$newid = $xoopsDB->genId($xoopsDB->prefix("mylinks_links")."_lid_seq");
 	if ( $xoopsModuleConfig['autoapprove'] == 1 ) {

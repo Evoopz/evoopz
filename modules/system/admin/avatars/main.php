@@ -1,9 +1,9 @@
 <?php
 // $Id: main.php,v 1.10 2003/10/04 08:27:38 okazu Exp $
 //  ------------------------------------------------------------------------ //
-//                XOOPS - PHP Content Management System                      //
-//                    Copyright (c) 2000 XOOPS.org                           //
-//                       <http://www.xoops.org/>                             //
+//                Evoopz - Evolved Content Management System                      //
+//                    Copyright (c) 2026 Evoopz.org                           //
+//                       <https://www.evoopz.org/>                             //
 //  ------------------------------------------------------------------------ //
 //  This program is free software; you can redistribute it and/or modify     //
 //  it under the terms of the GNU General Public License as published by     //
@@ -25,8 +25,8 @@
 //  Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307 USA //
 //  ------------------------------------------------------------------------ //
 // Author: Kazumi Ono (AKA onokazu)                                          //
-// URL: http://www.myweb.ne.jp/, http://www.xoops.org/, http://jp.xoops.org/ //
-// Project: The XOOPS Project                                                //
+// URL: http://www.myweb.ne.jp/, https://www.evoopz.org/, http://jp.xoops.org/ //
+// Project: The Evoopz Project                                                //
 // ------------------------------------------------------------------------- //
 
 if ( !is_object($xoopsUser) || !is_object($xoopsModule) || !$xoopsUser->isAdmin($xoopsModule->mid()) ) {
@@ -38,8 +38,8 @@ if ( !is_object($xoopsUser) || !is_object($xoopsModule) || !$xoopsUser->isAdmin(
 			${$k} = $v;
 		}
 	}
-	if (isset($HTTP_GET_VARS['op'])) {
-		$op = trim($HTTP_GET_VARS['op']);
+	if (isset($_GET['op'])) {
+		$op = trim($_GET['op']);
 	}
 	if ($op == 'list') {
 		xoops_cp_header();
@@ -66,7 +66,7 @@ if ( !is_object($xoopsUser) || !is_object($xoopsModule) || !$xoopsUser->isAdmin(
 	if ($op == 'listavt') {
 		$avt_handler =& xoops_gethandler('avatar');
 		xoops_cp_header();
-		$type = (isset($HTTP_GET_VARS['type']) && $HTTP_GET_VARS['type'] == 'C') ? 'C' : 'S';
+		$type = (isset($_GET['type']) && $_GET['type'] == 'C') ? 'C' : 'S';
 		echo '<a href="admin.php?fct=avatars">'. _MD_AVATARMAN .'</a>&nbsp;<span style="font-weight:bold;">&raquo;&raquo;</span>&nbsp;';
 		if ($type == 'S') {
 			echo _MD_SYSAVATARS;
@@ -76,7 +76,7 @@ if ( !is_object($xoopsUser) || !is_object($xoopsModule) || !$xoopsUser->isAdmin(
 		echo '<br /><br />';
 		$criteria = new Criteria('avatar_type', $type);
 		$avtcount = $avt_handler->getCount($criteria);
-		$start = isset($HTTP_GET_VARS['start']) ? intval($HTTP_GET_VARS['start']) : 0;
+		$start = isset($_GET['start']) ? intval($_GET['start']) : 0;
 		$criteria->setStart($start);
 		$criteria->setLimit(10);
 		$avatars =& $avt_handler->getObjects($criteria, true);
@@ -151,9 +151,9 @@ if ( !is_object($xoopsUser) || !is_object($xoopsModule) || !$xoopsUser->isAdmin(
 		$uploader = new XoopsMediaUploader(XOOPS_UPLOAD_PATH, array('image/gif', 'image/jpeg', 'image/pjpeg', 'image/x-png', 'image/png'), 500000);
 		$uploader->setPrefix('savt');
 		$err = array();
-		$ucount = count($HTTP_POST_VARS['xoops_upload_file']);
+		$ucount = count($_POST['xoops_upload_file']);
 		for ($i = 0; $i < $ucount; $i++) {
-			if ($uploader->fetchMedia($HTTP_POST_VARS['xoops_upload_file'][$i])) {
+			if ($uploader->fetchMedia($_POST['xoops_upload_file'][$i])) {
 				if (!$uploader->upload()) {
 					$err[] = $uploader->getErrors();
 				} else {
@@ -185,8 +185,8 @@ if ( !is_object($xoopsUser) || !is_object($xoopsModule) || !$xoopsUser->isAdmin(
 
 	if ($op == 'delfile') {
 		xoops_cp_header();
-		$user_id = isset($HTTP_GET_VARS['user_id']) ? intval($HTTP_GET_VARS['user_id']) : 0;
-		xoops_confirm(array('op' => 'delfileok', 'avatar_id' => intval($HTTP_GET_VARS['avatar_id']), 'fct' => 'avatars', 'user_id' => $user_id), 'admin.php', _MD_RUDELIMG);
+		$user_id = isset($_GET['user_id']) ? intval($_GET['user_id']) : 0;
+		xoops_confirm(array('op' => 'delfileok', 'avatar_id' => intval($_GET['avatar_id']), 'fct' => 'avatars', 'user_id' => $user_id), 'admin.php', _MD_RUDELIMG);
 		xoops_cp_footer();
 		exit();
 	}

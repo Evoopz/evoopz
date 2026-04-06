@@ -1,9 +1,9 @@
 <?php
 // $Id: user.php,v 1.11 2003/09/26 12:27:44 okazu Exp $
 //  ------------------------------------------------------------------------ //
-//                XOOPS - PHP Content Management System                      //
-//                    Copyright (c) 2000 XOOPS.org                           //
-//                       <http://www.xoops.org/>                             //
+//                Evoopz - Evolved Content Management System                      //
+//                    Copyright (c) 2026 Evoopz.org                           //
+//                       <https://www.evoopz.org/>                             //
 //  ------------------------------------------------------------------------ //
 //  This program is free software; you can redistribute it and/or modify     //
 //  it under the terms of the GNU General Public License as published by     //
@@ -30,10 +30,10 @@ include 'mainfile.php';
 
 $op = 'main';
 
-if ( isset($HTTP_POST_VARS['op']) ) {
-	$op = trim($HTTP_POST_VARS['op']);
-} elseif ( isset($HTTP_GET_VARS['op']) ) {
-	$op = trim($HTTP_GET_VARS['op']);
+if ( isset($_POST['op']) ) {
+	$op = trim($_POST['op']);
+} elseif ( isset($_GET['op']) ) {
+	$op = trim($_GET['op']);
 }
 
 if ($op == 'main') {
@@ -42,11 +42,11 @@ if ($op == 'main') {
 		include 'header.php';
 		$xoopsTpl->assign('lang_login', _LOGIN);
 		$xoopsTpl->assign('lang_username', _USERNAME);
-		if (isset($HTTP_COOKIE_VARS[$xoopsConfig['usercookie']])) {
-			$xoopsTpl->assign('usercookie', $HTTP_COOKIE_VARS[$xoopsConfig['usercookie']]);				
+		if (isset($_COOKIE[$xoopsConfig['usercookie']])) {
+			$xoopsTpl->assign('usercookie', $_COOKIE[$xoopsConfig['usercookie']]);				
 		}
-		if (isset($HTTP_GET_VARS['xoops_redirect'])) {
-			$xoopsTpl->assign('redirect_page', htmlspecialchars(trim($HTTP_GET_VARS['xoops_redirect']), ENT_QUOTES));
+		if (isset($_GET['xoops_redirect'])) {
+			$xoopsTpl->assign('redirect_page', htmlspecialchars(trim($_GET['xoops_redirect']), ENT_QUOTES));
 		}
 		$xoopsTpl->assign('lang_password', _PASSWORD);		
 		$xoopsTpl->assign('lang_notregister', _US_NOTREGISTERED);		
@@ -87,8 +87,8 @@ if ($op == 'logout') {
 }
 
 if ($op == 'actv') {
-	$id = intval($HTTP_GET_VARS['id']);
-	$actkey = trim($HTTP_GET_VARS['actkey']);
+	$id = intval($_GET['id']);
+	$actkey = trim($_GET['actkey']);
 	if (empty($id)) {
 		redirect_header('index.php',1,'');
 		exit();
@@ -144,7 +144,7 @@ if ($op == 'delete') {
 		redirect_header('index.php',5,_US_NOPERMISS);
 		exit();
 	} else {
-		$ok = !isset($HTTP_POST_VARS['ok']) ? 0 : intval($HTTP_POST_VARS['ok']);
+		$ok = !isset($_POST['ok']) ? 0 : intval($_POST['ok']);
 		if ($ok != 1) {
 			include 'header.php';
 			xoops_confirm(array('op' => 'delete', 'ok' => 1), 'user.php', _US_SURETODEL.'<br/>'._US_REMOVEINFO);

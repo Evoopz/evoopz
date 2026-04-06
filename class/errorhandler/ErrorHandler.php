@@ -1,8 +1,8 @@
 <?php
 //  ------------------------------------------------------------------------ //
-//                XOOPS - PHP Content Management System                      //
-//                    Copyright (c) 2000 XOOPS.org                           //
-//                       <http://www.xoops.org/>                             //
+//                Evoopz - Evolved Content Management System                      //
+//                    Copyright (c) 2026 Evoopz.org                           //
+//                       <https://www.evoopz.org/>                             //
 //  ------------------------------------------------------------------------ //
 //  This program is free software; you can redistribute it and/or modify     //
 //  it under the terms of the GNU General Public License as published by     //
@@ -284,7 +284,7 @@ class XoopsErrorHandler
         
         try {
             // Use theme system if available
-            $template = new XoopsTpl(array('theme' => $this->theme_manager->getCurrentTheme()));
+            $template = new EvoopzTpl(array('theme' => $this->theme_manager->getCurrentTheme()));
             $template->assign($error_data);
             $template->display('error/error');
         } catch (Exception $e) {

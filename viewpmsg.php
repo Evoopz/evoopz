@@ -1,9 +1,9 @@
 <?php
 // $Id: viewpmsg.php,v 1.9 2003/03/29 19:25:04 w4z004 Exp $
 //  ------------------------------------------------------------------------ //
-//                XOOPS - PHP Content Management System                      //
-//                    Copyright (c) 2000 XOOPS.org                           //
-//                       <http://www.xoops.org/>                             //
+//                Evoopz - Evolved Content Management System                      //
+//                    Copyright (c) 2026 Evoopz.org                           //
+//                       <https://www.evoopz.org/>                             //
 //  ------------------------------------------------------------------------ //
 //  This program is free software; you can redistribute it and/or modify     //
 //  it under the terms of the GNU General Public License as published by     //
@@ -33,9 +33,9 @@ if ( !$xoopsUser ) {
    	redirect_header("user.php",2,$errormessage);
 } else {
 	$pm_handler =& xoops_gethandler('privmessage');
-	if (isset($HTTP_POST_VARS['delete_messages']) && isset($HTTP_POST_VARS['msg_id'])) {
-		$size = count($HTTP_POST_VARS['msg_id']);
-		$msg =& $HTTP_POST_VARS['msg_id'];
+	if (isset($_POST['delete_messages']) && isset($_POST['msg_id'])) {
+		$size = count($_POST['msg_id']);
+		$msg =& $_POST['msg_id'];
         	for ( $i = 0; $i < $size; $i++ ) {
 			$pm =& $pm_handler->get($msg[$i]);
 			if ($pm->getVar('to_userid') == $xoopsUser->getVar('uid')) {

@@ -6,7 +6,7 @@
  
 include_once '../../../mainfile.php';
 include_once XOOPS_ROOT_PATH . "/include/cp_functions.php";
-$url_arr = explode( '/', str_replace( str_replace( 'https://', 'http://', XOOPS_URL . '/modules/' ), '', 'http://' . $HTTP_SERVER_VARS['HTTP_HOST'] . $xoopsRequestUri ) );
+$url_arr = explode( '/', str_replace( str_replace( 'https://', 'http://', XOOPS_URL . '/modules/' ), '', 'http://' . $_SERVER['HTTP_HOST'] . $xoopsRequestUri ) );
 $module_handler = & xoops_gethandler( 'module' );
 $xoopsModule = & $module_handler->getByDirname( $url_arr[0] );
 unset( $url_arr );

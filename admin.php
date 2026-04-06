@@ -1,9 +1,9 @@
 <?php
 // $Id: admin.php,v 1.10 2003/09/04 11:45:38 okazu Exp $
 //  ------------------------------------------------------------------------ //
-//                XOOPS - PHP Content Management System                      //
-//                    Copyright (c) 2000 XOOPS.org                           //
-//                       <http://www.xoops.org/>                             //
+//                Evoopz - Evolved Content Management System                 //
+//                    Copyright (c) 2026 Evoopz.org                           //
+//                       <https://www.evoopz.org/>                           //
 //  ------------------------------------------------------------------------ //
 //  This program is free software; you can redistribute it and/or modify     //
 //  it under the terms of the GNU General Public License as published by     //
@@ -43,12 +43,12 @@ if ( $xoopsUser ) {
 }
 $op = "list";
 
-if ( !empty($HTTP_GET_VARS['op']) ) {
-	$op = $HTTP_GET_VARS['op'];
+if ( !empty($_GET['op']) ) {
+	$op = $_GET['op'];
 }
 
-if ( !empty($HTTP_POST_VARS['op']) ) {
-	$op = $HTTP_POST_VARS['op'];
+if ( !empty($_POST['op']) ) {
+	$op = $_POST['op'];
 }
 
 if (!file_exists(XOOPS_CACHE_PATH.'/adminmenu.php') && $op != 'generate') {
@@ -70,12 +70,12 @@ case "list":
 		xoops_error(sprintf(_WARNINWRITEABLE,XOOPS_ROOT_PATH.'/mainfile.php'));
 		echo '<br />';
 	}
-	if (!empty($HTTP_GET_VARS['xoopsorgnews'])) {
+	if (!empty($_GET['xoopsorgnews'])) {
 	/*
 		$rssurlfile = XOOPS_CACHE_PATH.'/adminnewsurl.xml';
 		$rssurldata = '';
 		if (!file_exists($rssurlfile) || filemtime($rssurlfile) < time() - 86400) {
-			if (false !== $fp = fopen('http://www.xoops.org/backendurl.xml', 'r')) {
+			if (false !== $fp = fopen('https://www.evoopz.org/backendurl.xml', 'r')) {
 				while (!feof ($fp)) {
 					$rssurldata .= fgets($fp, 4096);
 				}
@@ -94,7 +94,7 @@ case "list":
 			}
 		}
 */
-		$rssurl = 'http://www.xoops.org/backend.php';
+		$rssurl = 'https://www.evoopz.org/backend.php';
 /*
 		if ($rssurldata != '') {
 			include_once XOOPS_ROOT_PATH.'/class/xml/rpc/xmlrpcparser.php';
@@ -103,7 +103,7 @@ case "list":
 				$params =& $rpcparser->getParam();
 				$langcode = _LANGCODE;
 				if (!is_array($params[0]) || !isset($params[0][$langcode])) {
-					$rssurl = 'http://www.xoops.org/backend.php';
+					$rssurl = 'https://www.evoopz.org/backend.php';
 				} else {
 					$rssurl = $params[0][$langcode];
 				}

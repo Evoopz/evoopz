@@ -30,7 +30,7 @@ function make_sidebar($side)
 	$block_count = count($block_arr);
 	if (!isset($GLOBALS['xoopsTpl']) || !is_object($GLOBALS['xoopsTpl'])) {
 		include_once XOOPS_ROOT_PATH.'/class/template.php';
-		$xoopsTpl = new XoopsTpl();
+		$xoopsTpl = new EvoopzTpl();
 	} else {
 		$xoopsTpl =& $GLOBALS['xoopsTpl'];
 	}
@@ -102,7 +102,7 @@ function make_cblock()
 	if ($xoopsOption['theme_use_smarty'] == 0) {
 		if (!isset($GLOBALS['xoopsTpl']) || !is_object($GLOBALS['xoopsTpl'])) {
 			include_once XOOPS_ROOT_PATH.'/class/template.php';
-			$xoopsTpl = new XoopsTpl();
+			$xoopsTpl = new EvoopzTpl();
 		} else {
 			$xoopsTpl =& $GLOBALS['xoopsTpl'];
 		}

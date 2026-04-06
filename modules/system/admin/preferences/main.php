@@ -1,9 +1,9 @@
 <?php
 // $Id: main.php,v 1.23 2003/07/08 13:43:07 okazu Exp $
 //  ------------------------------------------------------------------------ //
-//                XOOPS - PHP Content Management System                      //
-//                    Copyright (c) 2000 XOOPS.org                           //
-//                       <http://www.xoops.org/>                             //
+//                Evoopz - Evolved Content Management System                      //
+//                    Copyright (c) 2026 Evoopz.org                           //
+//                       <https://www.evoopz.org/>                             //
 //  ------------------------------------------------------------------------ //
 //  This program is free software; you can redistribute it and/or modify     //
 //  it under the terms of the GNU General Public License as published by     //
@@ -25,8 +25,8 @@
 //  Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307 USA //
 //  ------------------------------------------------------------------------ //
 // Author: Kazumi Ono (AKA onokazu)                                          //
-// URL: http://www.myweb.ne.jp/, http://www.xoops.org/, http://jp.xoops.org/ //
-// Project: The XOOPS Project                                                //
+// URL: http://www.myweb.ne.jp/, https://www.evoopz.org/, http://jp.xoops.org/ //
+// Project: The Evoopz Project                                                //
 // ------------------------------------------------------------------------- //
 
 if ( !is_object($xoopsUser) || !is_object($xoopsModule) || !$xoopsUser->isAdmin($xoopsModule->mid()) ) {
@@ -38,11 +38,11 @@ if ( !is_object($xoopsUser) || !is_object($xoopsModule) || !$xoopsUser->isAdmin(
 			${$k} = $v;
 		}
 	}
-	if (isset($HTTP_GET_VARS['op'])) {
-		$op = trim($HTTP_GET_VARS['op']);
+	if (isset($_GET['op'])) {
+		$op = trim($_GET['op']);
 	}
-	if (isset($HTTP_GET_VARS['confcat_id'])) {
-		$confcat_id = intval($HTTP_GET_VARS['confcat_id']);
+	if (isset($_GET['confcat_id'])) {
+		$confcat_id = intval($_GET['confcat_id']);
 	}
 	if ($op == 'list') {
 		$confcat_handler =& xoops_gethandler('configcategory');
@@ -223,7 +223,7 @@ if ( !is_object($xoopsUser) || !is_object($xoopsModule) || !$xoopsUser->isAdmin(
 
 	if ($op == 'showmod') {
 		$config_handler =& xoops_gethandler('config');
-		$mod = isset($HTTP_GET_VARS['mod']) ? intval($HTTP_GET_VARS['mod']) : 0;
+		$mod = isset($_GET['mod']) ? intval($_GET['mod']) : 0;
 		if (empty($mod)) {
 			header('Location: admin.php?fct=preferences');
 			exit();
@@ -333,7 +333,7 @@ if ( !is_object($xoopsUser) || !is_object($xoopsModule) || !$xoopsUser->isAdmin(
 
 	if ($op == 'save') {
 		require_once(XOOPS_ROOT_PATH.'/class/template.php');
-		$xoopsTpl = new XoopsTpl();
+		$xoopsTpl = new EvoopzTpl();
 		$xoopsTpl->clear_all_cache();
 		// regenerate admin menu file
 		xoops_module_write_admin_menu(xoops_module_get_admin_menu());

@@ -1,9 +1,9 @@
 <?php
 // $Id: lostpass.php,v 1.6 2003/02/17 17:27:13 okazu Exp $
 //  ------------------------------------------------------------------------ //
-//                XOOPS - PHP Content Management System                      //
-//                    Copyright (c) 2000 XOOPS.org                           //
-//                       <http://www.xoops.org/>                             //
+//                Evoopz - Evolved Content Management System                      //
+//                    Copyright (c) 2026 Evoopz.org                           //
+//                       <https://www.evoopz.org/>                             //
 //  ------------------------------------------------------------------------ //
 //  This program is free software; you can redistribute it and/or modify     //
 //  it under the terms of the GNU General Public License as published by     //
@@ -27,8 +27,8 @@
 
 $xoopsOption['pagetype'] = "user";
 include "mainfile.php";
-$email = isset($HTTP_GET_VARS['email']) ? trim($HTTP_GET_VARS['email']) : '';
-$email = isset($HTTP_POST_VARS['email']) ? trim($HTTP_POST_VARS['email']) : $email;
+$email = isset($_GET['email']) ? trim($_GET['email']) : '';
+$email = isset($_POST['email']) ? trim($_POST['email']) : $email;
 if ($email == '') {
 	redirect_header("user.php",2,_US_SORRYNOTFOUND);
 	exit();
@@ -42,7 +42,7 @@ if (empty($getuser)) {
 	redirect_header("user.php",2,_US_SORRYNOTFOUND);
 	exit();
 } else {
-	$code = isset($HTTP_GET_VARS['code']) ? trim($HTTP_GET_VARS['code']) : '';
+	$code = isset($_GET['code']) ? trim($_GET['code']) : '';
 	$areyou = substr($getuser[0]->getVar("pass"), 0, 5);
 	if ($code != '' && $areyou == $code) {
 		$newpass = xoops_makepass();
@@ -52,7 +52,7 @@ if (empty($getuser)) {
 		$xoopsMailer->assign("SITENAME", $xoopsConfig['sitename']);
 		$xoopsMailer->assign("ADMINMAIL", $xoopsConfig['adminmail']);
 		$xoopsMailer->assign("SITEURL", XOOPS_URL."/");
-		$xoopsMailer->assign("IP", $HTTP_SERVER_VARS['REMOTE_ADDR']);
+		$xoopsMailer->assign("IP", $_SERVER['REMOTE_ADDR']);
 		$xoopsMailer->assign("NEWPWD", $newpass);
 		$xoopsMailer->setToUsers($getuser[0]);
 		$xoopsMailer->setFromEmail($xoopsConfig['adminmail']);
@@ -80,7 +80,7 @@ if (empty($getuser)) {
 		$xoopsMailer->assign("SITENAME", $xoopsConfig['sitename']);
 		$xoopsMailer->assign("ADMINMAIL", $xoopsConfig['adminmail']);
 		$xoopsMailer->assign("SITEURL", XOOPS_URL."/");
-		$xoopsMailer->assign("IP", $HTTP_SERVER_VARS['REMOTE_ADDR']);
+		$xoopsMailer->assign("IP", $_SERVER['REMOTE_ADDR']);
 		$xoopsMailer->assign("NEWPWD_LINK", XOOPS_URL."/lostpass.php?email=".$email."&code=".$areyou);
 		$xoopsMailer->setToUsers($getuser[0]);
 		$xoopsMailer->setFromEmail($xoopsConfig['adminmail']);

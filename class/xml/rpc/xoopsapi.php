@@ -1,9 +1,9 @@
 <?php
 // $Id: xoopsapi.php,v 1.9 2003/04/05 19:09:12 okazu Exp $
 //  ------------------------------------------------------------------------ //
-//                XOOPS - PHP Content Management System                      //
-//                    Copyright (c) 2000 XOOPS.org                           //
-//                       <http://www.xoops.org/>                             //
+//                Evoopz - Evolved Content Management System                      //
+//                    Copyright (c) 2026 Evoopz.org                           //
+//                       <https://www.evoopz.org/>                             //
 //  ------------------------------------------------------------------------ //
 //  This program is free software; you can redistribute it and/or modify     //
 //  it under the terms of the GNU General Public License as published by     //
@@ -25,8 +25,8 @@
 //  Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307 USA //
 //  ------------------------------------------------------------------------ //
 // Author: Kazumi Ono (AKA onokazu)                                          //
-// URL: http://www.myweb.ne.jp/, http://www.xoops.org/, http://jp.xoops.org/ //
-// Project: The XOOPS Project                                                //
+// URL: http://www.myweb.ne.jp/, https://www.evoopz.org/, http://jp.xoops.org/ //
+// Project: The Evoopz Project                                                //
 // ------------------------------------------------------------------------- //
 
 require_once XOOPS_ROOT_PATH.'/class/xml/rpc/xmlrpcapi.php';
@@ -107,7 +107,7 @@ class XoopsApi extends XoopsXmlRpcApi
                             $story->setHometext(addslashes(trim($post['hometext'])));
                         }
                         $story->setUid($this->user->getVar('uid'));
-                        $story->setHostname($HTTP_SERVER_VARS['REMOTE_ADDR']);
+                        $story->setHostname($_SERVER['REMOTE_ADDR']);
                         if (!$this->_checkAdmin()) {
                             $story->setNohtml(1);
                         } else {

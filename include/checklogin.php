@@ -1,9 +1,9 @@
 <?php
 // $Id: checklogin.php,v 1.15 2003/09/16 13:06:51 okazu Exp $
 //  ------------------------------------------------------------------------ //
-//                XOOPS - PHP Content Management System                      //
-//                    Copyright (c) 2000 XOOPS.org                           //
-//                       <http://www.xoops.org/>                             //
+//                Evoopz - Evolved Content Management System                      //
+//                    Copyright (c) 2026 Evoopz.org                           //
+//                       <https://www.evoopz.org/>                             //
 //  ------------------------------------------------------------------------ //
 //  This program is free software; you can redistribute it and/or modify     //
 //  it under the terms of the GNU General Public License as published by     //
@@ -25,16 +25,16 @@
 //  Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307 USA //
 //  ------------------------------------------------------------------------ //
 // Author: Kazumi Ono (AKA onokazu)                                          //
-// URL: http://www.xoops.org/ http://jp.xoops.org/  http://www.myweb.ne.jp/  //
-// Project: The XOOPS Project (http://www.xoops.org/)                        //
+// URL: https://www.evoopz.org/ http://jp.xoops.org/  http://www.myweb.ne.jp/  //
+// Project: The Evoopz Project (https://www.evoopz.org/)                        //
 // ------------------------------------------------------------------------- //
 
 if (!defined('XOOPS_ROOT_PATH')) {
 	exit();
 }
 include_once XOOPS_ROOT_PATH.'/language/'.$xoopsConfig['language'].'/user.php';
-$uname = !isset($HTTP_POST_VARS['uname']) ? '' : trim($HTTP_POST_VARS['uname']);
-$pass = !isset($HTTP_POST_VARS['pass']) ? '' : trim($HTTP_POST_VARS['pass']);
+$uname = !isset($_POST['uname']) ? '' : trim($_POST['uname']);
+$pass = !isset($_POST['pass']) ? '' : trim($_POST['pass']);
 if ($uname == '' || $pass == '') {
 	redirect_header(XOOPS_URL.'/user.php', 1, _US_INCORRECTLOGIN);
 	exit();
@@ -64,29 +64,29 @@ if (false != $user) {
 	if (!$member_handler->insertUser($user)) {
 	}
 	$HTTP_SESSION_VARS = array();
-	$HTTP_SESSION_VARS['xoopsUserId'] = $user->getVar('uid');
-	$HTTP_SESSION_VARS['xoopsUserGroups'] = $user->getGroups();
+	$_SESSION['xoopsUserId'] = $user->getVar('uid');
+	$_SESSION['xoopsUserGroups'] = $user->getGroups();
 	if ($xoopsConfig['use_mysession'] && $xoopsConfig['session_name'] != '') {
 		setcookie($xoopsConfig['session_name'], session_id(), time()+(60 * $xoopsConfig['session_expire']), '/',  '', 0);
 	}
 	$user_theme = $user->getVar('theme');
 	if (in_array($user_theme, $xoopsConfig['theme_set_allowed'])) {
-		$HTTP_SESSION_VARS['xoopsUserTheme'] = $user_theme;
+		$_SESSION['xoopsUserTheme'] = $user_theme;
 	}
-	if (!empty($HTTP_POST_VARS['xoops_redirect']) && !strpos($HTTP_POST_VARS['xoops_redirect'], 'register')) {
+	if (!empty($_POST['xoops_redirect']) && !strpos($_POST['xoops_redirect'], 'register')) {
 		$parsed = parse_url(XOOPS_URL);
 		$url = isset($parsed['scheme']) ? $parsed['scheme'].'://' : 'http://';
 		if (isset($parsed['host'])) {
-			$url .= isset($parsed['port']) ?$parsed['host'].':'.$parsed['port'].trim($HTTP_POST_VARS['xoops_redirect']): $parsed['host'].trim($HTTP_POST_VARS['xoops_redirect']);
+			$url .= isset($parsed['port']) ?$parsed['host'].':'.$parsed['port'].trim($_POST['xoops_redirect']): $parsed['host'].trim($_POST['xoops_redirect']);
 		} else {
-			$url = xoops_getenv('HTTP_HOST').trim($HTTP_POST_VARS['xoops_redirect']);
+			$url = xoops_getenv('HTTP_HOST').trim($_POST['xoops_redirect']);
 		}
 	} else {
 		$url = XOOPS_URL.'/index.php';
 	}
 
 	// set cookie for autologin
-	//if (!empty($HTTP_POST_VARS['rememberme'])) {
+	//if (!empty($_POST['rememberme'])) {
 	//	$expire = time() + $xoopsConfig['session_expire'] * 60;
 	//	setcookie('autologin_uname', $uname, $expire, '/', '', 0);
 	//	setcookie('autologin_pass', md5($pass), $expire, '/', '', 0);

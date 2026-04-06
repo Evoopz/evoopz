@@ -1,9 +1,9 @@
 <?php
 // $Id: misc.php,v 1.13 2003/09/23 21:45:23 okazu Exp $
 //  ------------------------------------------------------------------------ //
-//                XOOPS - PHP Content Management System                      //
-//                    Copyright (c) 2000 XOOPS.org                           //
-//                       <http://www.xoops.org/>                             //
+//                Evoopz - Evolved Content Management System                      //
+//                    Copyright (c) 2026 Evoopz.org                           //
+//                       <https://www.evoopz.org/>                             //
 //  ------------------------------------------------------------------------ //
 //  This program is free software; you can redistribute it and/or modify     //
 //  it under the terms of the GNU General Public License as published by     //
@@ -27,10 +27,10 @@
 
 include "mainfile.php";
 include_once XOOPS_ROOT_PATH.'/language/'.$xoopsConfig['language'].'/misc.php';
-$action = isset($HTTP_GET_VARS['action']) ? trim($HTTP_GET_VARS['action']) : '';
-$action = isset($HTTP_POST_VARS['action']) ? trim($HTTP_POST_VARS['action']) : $action;
-$type = isset($HTTP_GET_VARS['type']) ? trim($HTTP_GET_VARS['type']) : '';
-$type = isset($HTTP_POST_VARS['type']) ? trim($HTTP_POST_VARS['type']) : $type;
+$action = isset($_GET['action']) ? trim($_GET['action']) : '';
+$action = isset($_POST['action']) ? trim($_POST['action']) : $action;
+$type = isset($_GET['type']) ? trim($_GET['type']) : '';
+$type = isset($_POST['type']) ? trim($_POST['type']) : $type;
 
 if ( $action == "showpopups" ) {
 	xoops_header(false);
@@ -38,7 +38,7 @@ if ( $action == "showpopups" ) {
 	$closebutton = 1;
 	switch ( $type ) {
 	case "smilies":
-		$target = isset($HTTP_GET_VARS['target']) ? trim($HTTP_GET_VARS['target']) : '';
+		$target = isset($_GET['target']) ? trim($_GET['target']) : '';
 		echo "<script type=\"text/javascript\">
 		<!--
 		function doSmilie(addSmilie) {
@@ -93,7 +93,7 @@ if ( $action == "showpopups" ) {
 		$avatar_handler =& xoops_gethandler('avatar');
 		$avatarslist =& $avatar_handler->getList('S');
 		$cntavs = 0;
-		$counter = isset($HTTP_GET_VARS['start']) ? intval($HTTP_GET_VARS['start']) : 0;
+		$counter = isset($_GET['start']) ? intval($_GET['start']) : 0;
    			foreach ($avatarslist as $file => $name) {
 			echo '<td><img src="uploads/'.$file.'" alt="'.$name.'" style="padding:10px; vertical-align:top;"  /><br />'.$name.'<br /><input name="myimage" type="button" value="'._SELECT.'" onclick="myimage_onclick('.$counter.')" /></td>';
 			$counter++;
@@ -106,7 +106,7 @@ if ( $action == "showpopups" ) {
 		echo '</tr></table></form></div>';
        	break;
    	case "friend":
-		if ( !isset($HTTP_POST_VARS['op']) || $HTTP_POST_VARS['op'] == "sendform" ) {
+		if ( !isset($_POST['op']) || $_POST['op'] == "sendform" ) {
 			if ( $xoopsUser ) {
 				$yname = $xoopsUser->getVar("uname", 'e');
 				$ymail = $xoopsUser->getVar("email", 'e');
@@ -132,20 +132,20 @@ if ( $action == "showpopups" ) {
    				<tr><td class='head'>&nbsp;</td><td class='even'><input type='submit' value='"._SEND."' />&nbsp;<input value='"._CLOSE."' type='button' onclick='javascript:window.close();' /></td></tr>
 				</table></form>\n";
 			$closebutton = 0;
-		} elseif ($HTTP_POST_VARS['op'] == "sendsite") {
+		} elseif ($_POST['op'] == "sendsite") {
 			$myts =& MyTextsanitizer::getInstance();
 			if ( $xoopsUser ) {
 				$ymail = $xoopsUser->getVar("email");
 			} else {
-				$ymail = isset($HTTP_POST_VARS['ymail']) ? $myts->stripSlashesGPC(trim($HTTP_POST_VARS['ymail'])) : ''; 
+				$ymail = isset($_POST['ymail']) ? $myts->stripSlashesGPC(trim($_POST['ymail'])) : ''; 
 			}
-			if ( !isset($HTTP_POST_VARS['yname']) || trim($HTTP_POST_VARS['yname']) == "" || $ymail == '' || !isset($HTTP_POST_VARS['fname']) || trim($HTTP_POST_VARS['fname']) == ""  || !isset($HTTP_POST_VARS['fmail']) || trim($HTTP_POST_VARS['fmail']) == '' ) {
+			if ( !isset($_POST['yname']) || trim($_POST['yname']) == "" || $ymail == '' || !isset($_POST['fname']) || trim($_POST['fname']) == ""  || !isset($_POST['fmail']) || trim($_POST['fmail']) == '' ) {
 			    redirect_header(XOOPS_URL."/misc.php?action=showpopups&amp;type=friend&amp;op=sendform",2,_MSC_NEEDINFO);
 				exit();
 			}
-			$yname = $myts->stripSlashesGPC(trim($HTTP_POST_VARS['yname']));
-			$fname = $myts->stripSlashesGPC(trim($HTTP_POST_VARS['fname']));
-			$fmail = $myts->stripSlashesGPC(trim($HTTP_POST_VARS['fmail']));
+			$yname = $myts->stripSlashesGPC(trim($_POST['yname']));
+			$fname = $myts->stripSlashesGPC(trim($_POST['fname']));
+			$fmail = $myts->stripSlashesGPC(trim($_POST['fmail']));
 			if (!checkEmail($fmail) || !checkEmail($ymail)) {
 				$errormessage = _MSC_INVALIDEMAIL1."<br />"._MSC_INVALIDEMAIL2."";
 				redirect_header(XOOPS_URL."/misc.php?action=showpopups&amp;type=friend&amp;op=sendform",2,$errormessage);
@@ -174,7 +174,7 @@ if ( $action == "showpopups" ) {
 	case 'online':
 		$isadmin = 0;
 		echo '<table  width="100%" cellspacing="1" class="outer"><tr><th colspan="3">'._WHOSONLINE.'</th></tr>';
-		$start = isset($HTTP_GET_VARS['start']) ? intval($HTTP_GET_VARS['start']) : 0;
+		$start = isset($_GET['start']) ? intval($_GET['start']) : 0;
 		$online_handler =& xoops_gethandler('online');
 		$online_total =& $online_handler->getCount();
 		$limit = ($online_total > 20) ? 20 : $online_total;
@@ -189,7 +189,7 @@ if ( $action == "showpopups" ) {
 			if ($onlines[$i]['online_uid'] == 0) {
 				$onlineUsers[$i]['user'] = '';
 			} else {
-				$onlineUsers[$i]['user'] =& new XoopsUser($onlines[$i]['online_uid']);
+				$onlineUsers[$i]['user'] = new XoopsUser($onlines[$i]['online_uid']);
 			}
 			$onlineUsers[$i]['ip'] = $onlines[$i]['online_ip'];
 			$onlineUsers[$i]['updated'] = $onlines[$i]['online_updated'];
@@ -220,7 +220,7 @@ if ( $action == "showpopups" ) {
 		break;
 	case 'debug':
 		if ($xoopsUser && $xoopsUser->isAdmin()) {
-			$file = XOOPS_CACHE_PATH.'/'.trim($HTTP_GET_VARS['file']);
+			$file = XOOPS_CACHE_PATH.'/'.trim($_GET['file']);
 			if (file_exists($file)) {
 				include($file);
 				@unlink($file);
@@ -228,7 +228,7 @@ if ( $action == "showpopups" ) {
 		}
 		break;
 	case 'ssllogin':
-		if ($xoopsConfig['use_ssl'] && isset($HTTP_POST_VARS[$xoopsConfig['sslpost_name']]) && is_object($xoopsUser)) {
+		if ($xoopsConfig['use_ssl'] && isset($_POST[$xoopsConfig['sslpost_name']]) && is_object($xoopsUser)) {
 			include_once XOOPS_ROOT_PATH.'/language/'.$xoopsConfig['language'].'/user.php';
 			echo sprintf(_US_LOGGINGU, $xoopsUser->getVar('uname'));
 			echo '<div style="text-align:center;"><input value="'._CLOSE.'" type="button" onclick="window.opener.location.reload();window.close();" /></div>';

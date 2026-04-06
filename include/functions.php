@@ -1,9 +1,9 @@
 <?php
 // $Id: functions.php,v 1.61 2003/10/04 00:42:25 okazu Exp $
 //  ------------------------------------------------------------------------ //
-//                XOOPS - PHP Content Management System                      //
-//                    Copyright (c) 2000 XOOPS.org                           //
-//                       <http://www.xoops.org/>                             //
+//                Evoopz - Evolved Content Management System                      //
+//                    Copyright (c) 2026 Evoopz.org                           //
+//                       <https://www.evoopz.org/>                             //
 //  ------------------------------------------------------------------------ //
 //  This program is free software; you can redistribute it and/or modify     //
 //  it under the terms of the GNU General Public License as published by     //
@@ -372,7 +372,7 @@ function redirect_header($url, $time=3, $message='')
 	global $xoopsConfig, $xoopsRequestUri;
 	if (!defined('XOOPS_CPFUNC_LOADED')) {
 		require_once XOOPS_ROOT_PATH.'/class/template.php';
-		$xoopsTpl = new XoopsTpl();
+		$xoopsTpl = new EvoopzTpl();
 		$xoopsTpl->assign('sitename', $xoopsConfig['sitename']);
 		$xoopsTpl->assign('langcode', _LANGCODE);
 		$xoopsTpl->assign('charset', _CHARSET);
@@ -430,7 +430,7 @@ function xoops_getenv($key)
 	//	$ret = isset($_SERVER[$key]) ? $_SERVER[$key] : $_ENV[$key];
 	//} else {
 		global $HTTP_SERVER_VARS, $HTTP_ENV_VARS;
-		$ret = isset($HTTP_SERVER_VARS[$key]) ? $HTTP_SERVER_VARS[$key] : $HTTP_ENV_VARS[$key];
+		$ret = isset($_SERVER[$key]) ? $_SERVER[$key] : $_ENV[$key];
 	//}
 	return $ret;
 }
@@ -501,7 +501,7 @@ function &xoops_gethandler($name)
 		$class = 'Xoops'.ucfirst($name).'Handler';
 		if (class_exists($class)) {
 			unset($handler);
-			$handler =& new $class($GLOBALS['xoopsDB']);
+			$handler = new $class($GLOBALS['xoopsDB']);
 			$xoopsHandlerRegistry->setHandler($name, $handler);
 		
 		} else {
@@ -532,7 +532,7 @@ function &xoops_getmodulehandler($name = null, $module_dir = null)
 		$class = ucfirst(strtolower($module_dir)).ucfirst($name).'Handler';
 		if (class_exists($class)) {
 			unset($handler);
-			$handler =& new $class($GLOBALS['xoopsDB']);
+			$handler = new $class($GLOBALS['xoopsDB']);
 			$xoopsHandlerRegistry->setModuleHandler($module_dir, $name, $handler);
 		} else {
 			trigger_error('Handler does not exist<br />Module: '.$module_dir.'<br />Name: '.$name, E_USER_ERROR);

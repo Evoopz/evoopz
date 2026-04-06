@@ -1,9 +1,9 @@
 <?php
 // $Id: main.php,v 1.5 2003/02/12 11:38:41 okazu Exp $
 //  ------------------------------------------------------------------------ //
-//                XOOPS - PHP Content Management System                      //
-//                    Copyright (c) 2000 XOOPS.org                           //
-//                       <http://www.xoops.org/>                             //
+//                Evoopz - Evolved Content Management System                      //
+//                    Copyright (c) 2026 Evoopz.org                           //
+//                       <https://www.evoopz.org/>                             //
 //  ------------------------------------------------------------------------ //
 //  This program is free software; you can redistribute it and/or modify     //
 //  it under the terms of the GNU General Public License as published by     //
@@ -25,21 +25,21 @@
 //  Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307 USA //
 //  ------------------------------------------------------------------------ //
 // Author: Kazumi Ono (AKA onokazu)                                          //
-// URL: http://www.myweb.ne.jp/, http://www.xoops.org/, http://jp.xoops.org/ //
-// Project: The XOOPS Project                                                //
+// URL: http://www.myweb.ne.jp/, https://www.evoopz.org/, http://jp.xoops.org/ //
+// Project: The Evoopz Project                                                //
 // ------------------------------------------------------------------------- //
 error_reporting(E_ALL);
-if ( !is_object($xoopsUser) || !is_object($xoopsModule) || !$xoopsUser->isAdmin($xoopsModule->getVar('mid')) || !isset($HTTP_GET_VARS['mid'])) {
+if ( !is_object($xoopsUser) || !is_object($xoopsModule) || !$xoopsUser->isAdmin($xoopsModule->getVar('mid')) || !isset($_GET['mid'])) {
 	exit("Access Denied");
 }
 
-if (is_numeric($HTTP_GET_VARS['mid'])) {
+if (is_numeric($_GET['mid'])) {
 	$module_handler =& xoops_gethandler('module');
-	$versioninfo =& $module_handler->get($HTTP_GET_VARS['mid']);
-} elseif (file_exists(XOOPS_ROOT_PATH.'/modules/'.trim($HTTP_GET_VARS['mid']).'/xoops_version.php')) {
+	$versioninfo =& $module_handler->get($_GET['mid']);
+} elseif (file_exists(XOOPS_ROOT_PATH.'/modules/'.trim($_GET['mid']).'/xoops_version.php')) {
 		$module_handler =& xoops_gethandler('module');
 		$versioninfo =& $module_handler->create();
-		$versioninfo->loadInfo(trim($HTTP_GET_VARS['mid']));
+		$versioninfo->loadInfo(trim($_GET['mid']));
 } else {
 	exit();
 }

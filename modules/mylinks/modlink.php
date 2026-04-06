@@ -1,9 +1,9 @@
 <?php
 // $Id: modlink.php,v 1.7 2003/03/27 12:11:07 w4z004 Exp $
 //  ------------------------------------------------------------------------ //
-//                XOOPS - PHP Content Management System                      //
-//                    Copyright (c) 2000 XOOPS.org                           //
-//                       <http://www.xoops.org/>                             //
+//                Evoopz - Evolved Content Management System                      //
+//                    Copyright (c) 2026 Evoopz.org                           //
+//                       <https://www.evoopz.org/>                             //
 //  ------------------------------------------------------------------------ //
 //  This program is free software; you can redistribute it and/or modify     //
 //  it under the terms of the GNU General Public License as published by     //
@@ -31,7 +31,7 @@ include_once XOOPS_ROOT_PATH."/class/xoopstree.php";
 include_once XOOPS_ROOT_PATH."/class/module.errorhandler.php";
 $mytree = new XoopsTree($xoopsDB->prefix("mylinks_cat"),"cid","pid");
 
-if (!empty($HTTP_POST_VARS['submit'])) {
+if (!empty($_POST['submit'])) {
 	$eh = new ErrorHandler; //ErrorHandler object
 	if (empty($xoopsUser)) {
 		redirect_header(XOOPS_URL."/user.php",2,_MD_MUSTREGFIRST);
@@ -39,26 +39,26 @@ if (!empty($HTTP_POST_VARS['submit'])) {
 	} else {
 		$user = $xoopsUser->getVar('uid');
 	}
-   	$lid = intval($HTTP_POST_VARS["lid"]);
+   	$lid = intval($_POST["lid"]);
 
 	// Check if Title exist
-   	if ($HTTP_POST_VARS["title"]=="") {
+   	if ($_POST["title"]=="") {
        	$eh->show("1001");
    	}
 	// Check if URL exist
-   	if ($HTTP_POST_VARS["url"]=="") {
+   	if ($_POST["url"]=="") {
        	$eh->show("1016");
    	}
 	// Check if Description exist
-   	if ($HTTP_POST_VARS['description']=="") {
+   	if ($_POST['description']=="") {
        	$eh->show("1008");
    	}
 
-	$url = $myts->makeTboxData4Save($HTTP_POST_VARS["url"]);
-	$logourl = $myts->makeTboxData4Save($HTTP_POST_VARS["logourl"]);
-	$cid = intval($HTTP_POST_VARS["cid"]);
-	$title = $myts->makeTboxData4Save($HTTP_POST_VARS["title"]);
-	$description = $myts->makeTareaData4Save($HTTP_POST_VARS["description"]);
+	$url = $myts->makeTboxData4Save($_POST["url"]);
+	$logourl = $myts->makeTboxData4Save($_POST["logourl"]);
+	$cid = intval($_POST["cid"]);
+	$title = $myts->makeTboxData4Save($_POST["title"]);
+	$description = $myts->makeTareaData4Save($_POST["description"]);
 	$newid = $xoopsDB->genId($xoopsDB->prefix("mylinks_mod")."_requestid_seq");
 	$sql = sprintf("INSERT INTO %s (requestid, lid, cid, title, url, logourl, description, modifysubmitter) VALUES (%u, %u, %u, '%s', '%s', '%s', '%s', %u)", $xoopsDB->prefix("mylinks_mod"), $newid, $lid, $cid, $title, $url, $logourl, $description, $user);
 	$xoopsDB->query($sql) or $eh->show("0013");
@@ -69,7 +69,7 @@ if (!empty($HTTP_POST_VARS['submit'])) {
 	redirect_header("index.php",2,_MD_THANKSFORINFO);
 	exit();
 } else {
-	$lid = intval($HTTP_GET_VARS['lid']);
+	$lid = intval($_GET['lid']);
 	if (empty($xoopsUser)) {
 		redirect_header(XOOPS_URL."/user.php",2,_MD_MUSTREGFIRST);
 		exit();

@@ -1,9 +1,9 @@
 <?php
 // $Id: index.php,v 1.9 2003/03/17 05:40:40 okazu Exp $
 //  ------------------------------------------------------------------------ //
-//                XOOPS - PHP Content Management System                      //
-//                    Copyright (c) 2000 XOOPS.org                           //
-//                       <http://www.xoops.org/>                             //
+//                Evoopz - Evolved Content Management System                      //
+//                    Copyright (c) 2026 Evoopz.org                           //
+//                       <https://www.evoopz.org/>                             //
 // ------------------------------------------------------------------------- //
 //  This program is free software; you can redistribute it and/or modify     //
 //  it under the terms of the GNU General Public License as published by     //
@@ -30,17 +30,17 @@ include_once XOOPS_ROOT_PATH."/modules/xoopspoll/class/xoopspoll.php";
 include_once XOOPS_ROOT_PATH."/modules/xoopspoll/class/xoopspolloption.php";
 include_once XOOPS_ROOT_PATH."/modules/xoopspoll/class/xoopspolllog.php";
 include_once XOOPS_ROOT_PATH."/modules/xoopspoll/class/xoopspollrenderer.php";
-if ( !empty($HTTP_POST_VARS['poll_id']) ) {
-	$poll_id = intval($HTTP_POST_VARS['poll_id']);
-} elseif (!empty($HTTP_GET_VARS['poll_id'])) {
-	$poll_id = intval($HTTP_GET_VARS['poll_id']);
+if ( !empty($_POST['poll_id']) ) {
+	$poll_id = intval($_POST['poll_id']);
+} elseif (!empty($_GET['poll_id'])) {
+	$poll_id = intval($_GET['poll_id']);
 }
 
 if ( empty($poll_id) ) {
 	$xoopsOption['template_main'] = 'xoopspoll_index.html';
 	include XOOPS_ROOT_PATH."/header.php";
-	$limit = (!empty($HTTP_GET_VARS['limit'])) ? intval($HTTP_GET_VARS['limit']) : 50;
-	$start = (!empty($HTTP_GET_VARS['start'])) ? intval($HTTP_GET_VARS['start']) : 0;
+	$limit = (!empty($_GET['limit'])) ? intval($_GET['limit']) : 50;
+	$start = (!empty($_GET['start'])) ? intval($_GET['start']) : 0;
     $xoopsTpl->assign('lang_pollslist', _PL_POLLSLIST);
     $xoopsTpl->assign('lang_pollquestion' , _PL_POLLQUESTION);
     $xoopsTpl->assign('lang_pollvoters', _PL_VOTERS);
@@ -67,8 +67,8 @@ if ( empty($poll_id) ) {
 	unset($polls);
 	}
 	include XOOPS_ROOT_PATH."/footer.php";
-} elseif ( !empty($HTTP_POST_VARS['option_id']) ) {
-	$voted_polls = (!empty($HTTP_COOKIE_VARS['voted_polls'])) ? $HTTP_COOKIE_VARS['voted_polls'] : array();
+} elseif ( !empty($_POST['option_id']) ) {
+	$voted_polls = (!empty($_COOKIE['voted_polls'])) ? $_COOKIE['voted_polls'] : array();
 	$mail_author = false;
 	$poll = new XoopsPoll($poll_id);
 	if ( !$poll->hasExpired() ) {
@@ -78,7 +78,7 @@ if ( empty($poll_id) ) {
 					setcookie("voted_polls[$poll_id]", 1, 0);
 					$msg = _PL_ALREADYVOTED;
 				} else {
-					$poll->vote($HTTP_POST_VARS['option_id'], xoops_getenv('REMOTE_ADDR'), $xoopsUser->getVar("uid"));
+					$poll->vote($_POST['option_id'], xoops_getenv('REMOTE_ADDR'), $xoopsUser->getVar("uid"));
 					$poll->updateCount();
 					setcookie("voted_polls[$poll_id]", 1, 0);
 					$msg = _PL_THANKSFORVOTE;
@@ -88,7 +88,7 @@ if ( empty($poll_id) ) {
 					setcookie("voted_polls[$poll_id]", 1, 0);
 					$msg = _PL_ALREADYVOTED;
 				} else {
-					$poll->vote($HTTP_POST_VARS['option_id'], xoops_getenv('REMOTE_ADDR'));
+					$poll->vote($_POST['option_id'], xoops_getenv('REMOTE_ADDR'));
 					$poll->updateCount();
 					setcookie("voted_polls[$poll_id]", 1, 0);
 					$msg = _PL_THANKSFORVOTE;

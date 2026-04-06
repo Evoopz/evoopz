@@ -6,6 +6,6 @@ $content .=
 <u><b>Way to use</b></u>
 <p>[not yet]</p>
 <u><b>Support</b></u>
-<p>Visit <a href='http://www.xoops.org/' target='_blank'>XOOPS.org</a></p>
+<p>Visit <a href='https://www.evoopz.org/' target='_blank'>XOOPS.org</a></p>
 ";
 ?>

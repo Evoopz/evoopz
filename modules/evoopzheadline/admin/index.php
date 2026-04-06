@@ -1,9 +1,9 @@
 <?php
-// $Id: index.php,v 1.1 2003/04/11 12:55:58 okazu Exp $
+// $Id: index.php,v 1.1 2003/04/11 12:56:00 okazu Exp $
 //  ------------------------------------------------------------------------ //
-//                XOOPS - PHP Content Management System                      //
-//                    Copyright (c) 2000 XOOPS.org                           //
-//                       <http://www.xoops.org/>                             //
+//                Evoopz - Evolved Content Management System                 //
+//                    Copyright (c) 2026 Evoopz.org                           //
+//                       <https://www.evoopz.org/>                           //
 //  ------------------------------------------------------------------------ //
 //  This program is free software; you can redistribute it and/or modify     //
 //  it under the terms of the GNU General Public License as published by     //
@@ -25,16 +25,16 @@
 //  Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307 USA //
 //  ------------------------------------------------------------------------ //
 include '../../../include/cp_header.php';
-include XOOPS_ROOT_PATH.'/modules/xoopsheadline/include/functions.php';
+include XOOPS_ROOT_PATH.'/modules/evoopzheadline/include/functions.php';
 $op = 'list';
 
-if (isset($HTTP_GET_VARS['op']) && ($HTTP_GET_VARS['op'] == 'delete' || $HTTP_GET_VARS['op'] == 'edit')) {
-	$op = $HTTP_GET_VARS['op'];
-	$headline_id = intval($HTTP_GET_VARS['headline_id']);
+if (isset($_GET['op']) && ($_GET['op'] == 'delete' || $_GET['op'] == 'edit')) {
+	$op = $_GET['op'];
+	$headline_id = intval($_GET['headline_id']);
 }
 
-if (isset($HTTP_POST_VARS)) {
-	foreach ($HTTP_POST_VARS as $k => $v) {
+if (isset($_POST)) {
+	foreach ($_POST as $k => $v) {
 		${$k} = $v;
 	}
 }
@@ -141,7 +141,7 @@ if ($op == 'update') {
 			$msg .= '<br />'.sprintf(_AM_FAILUPDATE, $hl->getVar('headline_name'));
 		} else {
 			if ($hl->getVar('headline_xml') == '') {
-				$renderer =& xoopsheadline_getrenderer($hl);
+				$renderer =& evoopzheadline_getrenderer($hl);
 				$renderer->updateCache();
 			}
 		}
@@ -183,7 +183,7 @@ if ($op == 'addgo') {
 		exit();
 	} else {
 		if ($hl->getVar('headline_xml') == '') {
-			$renderer =& xoopsheadline_getrenderer($hl);
+			$renderer =& evoopzheadline_getrenderer($hl);
 			$renderer->updateCache();
 		}
 	}
@@ -287,7 +287,7 @@ if ($op == 'editgo') {
 		exit();
 	} else {
 		if ($hl->getVar('headline_xml') == '') {
-			$renderer =& xoopsheadline_getrenderer($hl);
+			$renderer =& evoopzheadline_getrenderer($hl);
 			$renderer->updateCache();
 		}
 	}

@@ -1,9 +1,9 @@
 <?php
 // $Id: singlelink.php,v 1.10 2003/03/27 12:11:07 w4z004 Exp $
 //  ------------------------------------------------------------------------ //
-//                XOOPS - PHP Content Management System                      //
-//                    Copyright (c) 2000 XOOPS.org                           //
-//                       <http://www.xoops.org/>                             //
+//                Evoopz - Evolved Content Management System                      //
+//                    Copyright (c) 2026 Evoopz.org                           //
+//                       <https://www.evoopz.org/>                             //
 // ------------------------------------------------------------------------- //
 //  This program is free software; you can redistribute it and/or modify     //
 //  it under the terms of the GNU General Public License as published by     //
@@ -28,8 +28,8 @@ include "header.php";
 $myts =& MyTextSanitizer::getInstance();// MyTextSanitizer object
 include_once XOOPS_ROOT_PATH."/class/xoopstree.php";
 $mytree = new XoopsTree($xoopsDB->prefix("mylinks_cat"),"cid","pid");
-$lid = intval($HTTP_GET_VARS['lid']);
-$cid = intval($HTTP_GET_VARS['cid']);
+$lid = intval($_GET['lid']);
+$cid = intval($_GET['cid']);
 $xoopsOption['template_main'] = 'mylinks_singlelink.html';
 include XOOPS_ROOT_PATH."/header.php";
 

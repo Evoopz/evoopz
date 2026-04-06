@@ -1,9 +1,9 @@
 <?php
 // $Id: main.php,v 1.9 2003/09/16 02:59:44 okazu Exp $
 //  ------------------------------------------------------------------------ //
-//                XOOPS - PHP Content Management System                      //
-//                    Copyright (c) 2000 XOOPS.org                           //
-//                       <http://www.xoops.org/>                             //
+//                Evoopz - Evolved Content Management System                      //
+//                    Copyright (c) 2026 Evoopz.org                           //
+//                       <https://www.evoopz.org/>                             //
 //  ------------------------------------------------------------------------ //
 //  This program is free software; you can redistribute it and/or modify     //
 //  it under the terms of the GNU General Public License as published by     //
@@ -25,8 +25,8 @@
 //  Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307 USA //
 //  ------------------------------------------------------------------------ //
 // Author: Kazumi Ono (AKA onokazu)                                          //
-// URL: http://www.myweb.ne.jp/, http://www.xoops.org/, http://jp.xoops.org/ //
-// Project: The XOOPS Project                                                //
+// URL: http://www.myweb.ne.jp/, https://www.evoopz.org/, http://jp.xoops.org/ //
+// Project: The Evoopz Project                                                //
 // ------------------------------------------------------------------------- //
 
 if ( !is_object($xoopsUser) || !is_object($xoopsModule) || !$xoopsUser->isAdmin($xoopsModule->mid()) ) {
@@ -40,10 +40,10 @@ if ( !is_object($xoopsUser) || !is_object($xoopsModule) || !$xoopsUser->isAdmin(
 			$$k = $v;
   		}
 	}
-	if ( isset($HTTP_GET_VARS['op']) ) {
-		if ($HTTP_GET_VARS['op'] == "modify" || $HTTP_GET_VARS['op'] == "del") {
-			$op = $HTTP_GET_VARS['op'];
-			$g_id = $HTTP_GET_VARS['g_id'];
+	if ( isset($_GET['op']) ) {
+		if ($_GET['op'] == "modify" || $_GET['op'] == "del") {
+			$op = $_GET['op'];
+			$g_id = $_GET['g_id'];
 		}
 	}
 

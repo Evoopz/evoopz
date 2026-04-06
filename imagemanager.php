@@ -1,9 +1,9 @@
 <?php
 // $Id: imagemanager.php,v 1.10 2003/07/08 12:38:08 okazu Exp $
 //  ------------------------------------------------------------------------ //
-//                XOOPS - PHP Content Management System                      //
-//                    Copyright (c) 2000 XOOPS.org                           //
-//                       <http://www.xoops.org/>                             //
+//                Evoopz - Evolved Content Management System                      //
+//                    Copyright (c) 2026 Evoopz.org                           //
+//                       <https://www.evoopz.org/>                             //
 //  ------------------------------------------------------------------------ //
 //  This program is free software; you can redistribute it and/or modify     //
 //  it under the terms of the GNU General Public License as published by     //
@@ -26,11 +26,11 @@
 //  ------------------------------------------------------------------------ //
 
 include './mainfile.php';
-if (!isset($HTTP_GET_VARS['target']) && !isset($HTTP_POST_VARS['target'])) {
+if (!isset($_GET['target']) && !isset($_POST['target'])) {
 	exit();
 }
 $op = 'list';
-if (isset($HTTP_GET_VARS['op']) && $HTTP_GET_VARS['op'] == 'upload') {
+if (isset($_GET['op']) && $_GET['op'] == 'upload') {
 	$op = 'upload';
 }
 if (isset($HTTP_POST_VARS)) {
@@ -45,10 +45,10 @@ if (!$xoopsUser) {
 }
 if ($op == 'list') {
 	require_once XOOPS_ROOT_PATH.'/class/template.php';
-	$xoopsTpl = new XoopsTpl();
+	$xoopsTpl = new EvoopzTpl();
 	$xoopsTpl->assign('lang_imgmanager', _IMGMANAGER);
 	$xoopsTpl->assign('sitename', $xoopsConfig['sitename']);
-	$target = htmlspecialchars($HTTP_GET_VARS['target'], ENT_QUOTES);
+	$target = htmlspecialchars($_GET['target'], ENT_QUOTES);
 	$xoopsTpl->assign('target', $target);
 	$imgcat_handler =& xoops_gethandler('imagecategory');
 	$catlist =& $imgcat_handler->getList($group, 'imgcat_read', 1);
@@ -58,7 +58,7 @@ if ($op == 'list') {
 	$xoopsTpl->assign('lang_close', _CLOSE);
 	if ($catcount > 0) {
 		$xoopsTpl->assign('lang_go', _GO);
-		$catshow = !isset($HTTP_GET_VARS['cat_id']) ? 0 : intval($HTTP_GET_VARS['cat_id']);
+		$catshow = !isset($_GET['cat_id']) ? 0 : intval($_GET['cat_id']);
 		$catshow = (!empty($catshow) && in_array($catshow, array_keys($catlist))) ? $catshow : 0;
 		$xoopsTpl->assign('show_cat', $catshow);
 		if ($catshow > 0) {
@@ -87,7 +87,7 @@ if ($op == 'list') {
 				$xoopsTpl->assign('lang_image', _IMAGE);
 				$xoopsTpl->assign('lang_imagename', _IMAGENAME);
 				$xoopsTpl->assign('lang_imagemime', _IMAGEMIME);
-				$start = isset($HTTP_GET_VARS['start']) ? intval($HTTP_GET_VARS['start']) : 0;
+				$start = isset($_GET['start']) ? intval($_GET['start']) : 0;
 				$criteria->setLimit(10);
 				$criteria->setStart($start);
 				$storetype = $imgcat->getVar('imgcat_storetype');
@@ -134,7 +134,7 @@ if ($op == 'list') {
 
 if ($op == 'upload') {
 	$imgcat_handler =& xoops_gethandler('imagecategory');
-	$imgcat_id = intval($HTTP_GET_VARS['imgcat_id']);
+	$imgcat_id = intval($_GET['imgcat_id']);
 	$imgcat =& $imgcat_handler->get($imgcat_id);
 	$error = false;
 	if (!is_object($imgcat)) {
@@ -158,11 +158,11 @@ if ($op == 'upload') {
 		exit();
 	}
 	require_once XOOPS_ROOT_PATH.'/class/template.php';
-	$xoopsTpl = new XoopsTpl();
+	$xoopsTpl = new EvoopzTpl();
 	$xoopsTpl->assign('show_cat', $imgcat_id);
 	$xoopsTpl->assign('lang_imgmanager', _IMGMANAGER);
 	$xoopsTpl->assign('sitename', $xoopsConfig['sitename']);
-	$xoopsTpl->assign('target', htmlspecialchars($HTTP_GET_VARS['target'], ENT_QUOTES));
+	$xoopsTpl->assign('target', htmlspecialchars($_GET['target'], ENT_QUOTES));
 	include_once XOOPS_ROOT_PATH.'/class/xoopsformloader.php';
 	$form = new XoopsThemeForm('', 'image_form', 'imagemanager.php');
 	$form->setExtra('enctype="multipart/form-data"');
@@ -209,7 +209,7 @@ if ($op == 'doupload') {
 	}
 	$uploader = new XoopsMediaUploader(XOOPS_UPLOAD_PATH, array('image/gif', 'image/jpeg', 'image/pjpeg', 'image/x-png', 'image/png'), $imgcat->getVar('imgcat_maxsize'), $imgcat->getVar('imgcat_maxwidth'), $imgcat->getVar('imgcat_maxheight'));
 	$uploader->setPrefix('img');
-	if ($uploader->fetchMedia($HTTP_POST_VARS['xoops_upload_file'][0])) {
+	if ($uploader->fetchMedia($_POST['xoops_upload_file'][0])) {
 		if (!$uploader->upload()) {
 			$err = $uploader->getErrors();
 		} else {

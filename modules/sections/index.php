@@ -1,9 +1,9 @@
 <?php
 // $Id: index.php,v 1.7 2003/10/04 08:41:50 okazu Exp $
 //  ------------------------------------------------------------------------ //
-//                XOOPS - PHP Content Management System                      //
-//                    Copyright (c) 2000 XOOPS.org                           //
-//                       <http://www.xoops.org/>                             //
+//                Evoopz - Evolved Content Management System                      //
+//                    Copyright (c) 2026 Evoopz.org                           //
+//                       <https://www.evoopz.org/>                             //
 //  ------------------------------------------------------------------------ //
 // Based on:								     //
 // myPHPNUKE Web Portal System - http://myphpnuke.com/	  		     //
@@ -161,10 +161,10 @@ function PrintSecPage($artid)
         </html>";
 }
 
-$op = isset($HTTP_GET_VARS['op']) ? trim($HTTP_GET_VARS['op']) : '';
-$secid = isset($HTTP_GET_VARS['secid']) ? intval($HTTP_GET_VARS['secid']) : 0;
-$page = isset($HTTP_GET_VARS['page']) ? intval($HTTP_GET_VARS['page']) : 0;
-$artid = isset($HTTP_GET_VARS['artid']) ? intval($HTTP_GET_VARS['artid']) : 0;
+$op = isset($_GET['op']) ? trim($_GET['op']) : '';
+$secid = isset($_GET['secid']) ? intval($_GET['secid']) : 0;
+$page = isset($_GET['page']) ? intval($_GET['page']) : 0;
+$artid = isset($_GET['artid']) ? intval($_GET['artid']) : 0;
 
 
 switch ( $op ) {

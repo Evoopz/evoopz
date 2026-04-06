@@ -71,7 +71,7 @@ class SqlUtility
 						continue 2;
 					}
 				}
-			} elseif (($char == '-' && isset($sql[$i + 1]) && $sql[$i + 1] == "-") || ($char == '#' && ($i == 0 || $sql[$i - 1] == "\n")) {
+			} elseif (($char == '-' && isset($sql[$i + 1]) && $sql[$i + 1] == "-") || ($char == '#' && ($i == 0 || $sql[$i - 1] == "\n"))) {
 				$comment_start = $i;
 				// remove leading spaces
 				$comment = '';

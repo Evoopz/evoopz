@@ -1,9 +1,9 @@
 <?php
 // $Id: textsanitizer.php,v 1.5 2003/02/12 11:35:35 okazu Exp $
 //  ------------------------------------------------------------------------ //
-//                XOOPS - PHP Content Management System                      //
-//                    Copyright (c) 2000 XOOPS.org                           //
-//                       <http://www.xoops.org/>                             //
+//                Evoopz - Evolved Content Management System                      //
+//                    Copyright (c) 2026 Evoopz.org                           //
+//                       <https://www.evoopz.org/>                             //
 //  ------------------------------------------------------------------------ //
 //  This program is free software; you can redistribute it and/or modify     //
 //  it under the terms of the GNU General Public License as published by     //
@@ -26,7 +26,7 @@
 //  ------------------------------------------------------------------------ //
 // Author: Kazumi Ono (http://www.myweb.ne.jp/, http://jp.xoops.org/)        //
 //         Goghs Cheng (http://www.eqiao.com, http://www.devbeez.com/)       //
-// Project: The XOOPS Project (http://www.xoops.org/)                        //
+// Project: The Evoopz Project (https://www.evoopz.org/)                        //
 // ------------------------------------------------------------------------- //
 // This is subset and modified version of module.textsanitizer.php
 set_magic_quotes_runtime(0);

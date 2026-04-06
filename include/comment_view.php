@@ -1,9 +1,9 @@
 <?php
 // $Id: comment_view.php,v 1.15 2003/09/04 12:21:12 okazu Exp $
 //  ------------------------------------------------------------------------ //
-//                XOOPS - PHP Content Management System                      //
-//                    Copyright (c) 2000 XOOPS.org                           //
-//                       <http://www.xoops.org/>                             //
+//                Evoopz - Evolved Content Management System                      //
+//                    Copyright (c) 2026 Evoopz.org                           //
+//                       <https://www.evoopz.org/>                             //
 //  ------------------------------------------------------------------------ //
 //  This program is free software; you can redistribute it and/or modify     //
 //  it under the terms of the GNU General Public License as published by     //
@@ -25,8 +25,8 @@
 //  Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307 USA //
 //  ------------------------------------------------------------------------ //
 // Author: Kazumi Ono (AKA onokazu)                                          //
-// URL: http://www.xoops.org/ http://jp.xoops.org/  http://www.myweb.ne.jp/  //
-// Project: The XOOPS Project (http://www.xoops.org/)                        //
+// URL: https://www.evoopz.org/ http://jp.xoops.org/  http://www.myweb.ne.jp/  //
+// Project: The Evoopz Project (https://www.evoopz.org/)                        //
 // ------------------------------------------------------------------------- //
 
 if (!defined('XOOPS_ROOT_PATH') || !is_object($xoopsModule)) {
@@ -37,10 +37,10 @@ if (XOOPS_COMMENT_APPROVENONE != $xoopsModuleConfig['com_rule']) {
 	
 	include_once XOOPS_ROOT_PATH.'/language/'.$xoopsConfig['language'].'/comment.php';
 	$comment_config = $xoopsModule->getInfo('comments');
-	$com_itemid = (trim($comment_config['itemName']) != '' && isset($HTTP_GET_VARS[$comment_config['itemName']])) ? intval($HTTP_GET_VARS[$comment_config['itemName']]) : 0;
+	$com_itemid = (trim($comment_config['itemName']) != '' && isset($_GET[$comment_config['itemName']])) ? intval($_GET[$comment_config['itemName']]) : 0;
 
 	if ($com_itemid > 0) {
-		$com_mode = isset($HTTP_GET_VARS['com_mode']) ? htmlspecialchars(trim($HTTP_GET_VARS['com_mode']), ENT_QUOTES) : '';
+		$com_mode = isset($_GET['com_mode']) ? htmlspecialchars(trim($_GET['com_mode']), ENT_QUOTES) : '';
 		if ($com_mode == '') {
 			if (is_object($xoopsUser)) {
 				$com_mode = $xoopsUser->getVar('umode');
@@ -49,14 +49,14 @@ if (XOOPS_COMMENT_APPROVENONE != $xoopsModuleConfig['com_rule']) {
 			}
 		}
 		$xoopsTpl->assign('comment_mode', $com_mode);
-		if (!isset($HTTP_GET_VARS['com_order'])) {
+		if (!isset($_GET['com_order'])) {
 			if (is_object($xoopsUser)) {
 				$com_order = $xoopsUser->getVar('uorder');
 			} else {
 				$com_order = $xoopsConfig['com_order'];
 			}
 		} else {
-			$com_order = intval($HTTP_GET_VARS['com_order']);
+			$com_order = intval($_GET['com_order']);
 		}
 		if ($com_order != XOOPS_COMMENT_OLD1ST) {
 			$xoopsTpl->assign(array('comment_order' => XOOPS_COMMENT_NEW1ST, 'order_other' => XOOPS_COMMENT_OLD1ST));
@@ -70,9 +70,9 @@ if (XOOPS_COMMENT_APPROVENONE != $xoopsModuleConfig['com_rule']) {
 			$admin_view = false;
 		}
 
-		$com_id = isset($HTTP_GET_VARS['com_id']) ? intval($HTTP_GET_VARS['com_id']) : 0;
-		$com_rootid = isset($HTTP_GET_VARS['com_rootid']) ? intval($HTTP_GET_VARS['com_rootid']) : 0;
-		$com_dborder = ($HTTP_GET_VARS['com_order'] != XOOPS_COMMENT_OLD1ST) ? 'DESC' : 'ASC';
+		$com_id = isset($_GET['com_id']) ? intval($_GET['com_id']) : 0;
+		$com_rootid = isset($_GET['com_rootid']) ? intval($_GET['com_rootid']) : 0;
+		$com_dborder = ($_GET['com_order'] != XOOPS_COMMENT_OLD1ST) ? 'DESC' : 'ASC';
 		$comment_handler =& xoops_gethandler('comment');
 		if ($com_mode == 'flat') {
 			$comments =& $comment_handler->getByItemId($xoopsModule->getVar('mid'), $com_itemid, $com_dborder);

@@ -159,9 +159,6 @@ class SaxParser
     function free()
     {
         xml_parser_free($this->parser);
-
-        unset($this);
-        $this = null;
     }
 
     /****************************************************************************

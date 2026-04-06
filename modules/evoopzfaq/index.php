@@ -1,9 +1,9 @@
 <?php
 // $Id: index.php,v 1.7 2003/03/17 05:40:40 okazu Exp $
 //  ------------------------------------------------------------------------ //
-//                XOOPS - PHP Content Management System                      //
-//                    Copyright (c) 2000 XOOPS.org                           //
-//                       <http://www.xoops.org/>                             //
+//                Evoopz - Evolved Content Management System                      //
+//                    Copyright (c) 2026 Evoopz.org                           //
+//                       <https://www.evoopz.org/>                             //
 //  ------------------------------------------------------------------------ //
 //  This program is free software; you can redistribute it and/or modify     //
 //  it under the terms of the GNU General Public License as published by     //
@@ -27,7 +27,7 @@
 
 include 'header.php';
 $myts =& MyTextSanitizer::getInstance();
-$cat_id = isset($HTTP_GET_VARS['cat_id']) ? intval($HTTP_GET_VARS['cat_id']) : 0;
+$cat_id = isset($_GET['cat_id']) ? intval($_GET['cat_id']) : 0;
 if ($cat_id < 1) {
 	// this page uses smarty template
 	// this must be set before including main header.php

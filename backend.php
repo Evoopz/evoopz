@@ -1,9 +1,9 @@
 <?php
 // $Id: backend.php,v 1.12 2003/09/26 07:14:00 okazu Exp $
 //  ------------------------------------------------------------------------ //
-//                XOOPS - PHP Content Management System                      //
-//                    Copyright (c) 2000 XOOPS.org                           //
-//                       <http://www.xoops.org/>                             //
+//                Evoopz - Evolved Content Management System                      //
+//                    Copyright (c) 2026 Evoopz.org                           //
+//                       <https://www.evoopz.org/>                             //
 //  ------------------------------------------------------------------------ //
 //  This program is free software; you can redistribute it and/or modify     //
 //  it under the terms of the GNU General Public License as published by     //
@@ -32,7 +32,7 @@ if (function_exists('mb_http_output')) {
 	mb_http_output('pass');
 }
 header ('Content-Type:text/xml; charset=utf-8');
-$tpl = new XoopsTpl();
+$tpl = new EvoopzTpl();
 $tpl->xoops_setCaching(2);
 $tpl->xoops_setCacheTime(3600);
 if (!$tpl->is_cached('db:system_rss.html')) {

@@ -1,0 +1,48 @@
+# Dependencies
+/vendor/
+/composer.lock
+
+# Environment and configuration
+/.env
+/.env.local
+/.env.production
+mainfile.php
+config.php
+
+# Development and build files
+modernize_php82.sh
+rebrand_site.sh
+*backup*
+*.log
+*.tmp
+
+# IDE files
+/.vscode/
+/.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Cache and temporary directories
+/cache/
+/templates_c/
+/uploads/
+/temp/
+
+# Database files
+*.sql
+*.db
+*.sqlite
+
+# Documentation build
+/docs/build/
+
+# Node modules (if using frontend build tools)
+/node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*

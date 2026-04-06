@@ -1,9 +1,9 @@
 <?php
 // $Id: main.php,v 1.11 2003/09/30 06:44:49 okazu Exp $
 //  ------------------------------------------------------------------------ //
-//                XOOPS - PHP Content Management System                      //
-//                    Copyright (c) 2000 XOOPS.org                           //
-//                       <http://www.xoops.org/>                             //
+//                Evoopz - Evolved Content Management System                      //
+//                    Copyright (c) 2026 Evoopz.org                           //
+//                       <https://www.evoopz.org/>                             //
 //  ------------------------------------------------------------------------ //
 //  This program is free software; you can redistribute it and/or modify     //
 //  it under the terms of the GNU General Public License as published by     //
@@ -25,8 +25,8 @@
 //  Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307 USA //
 //  ------------------------------------------------------------------------ //
 // Author: Kazumi Ono (AKA onokazu)                                          //
-// URL: http://www.myweb.ne.jp/, http://www.xoops.org/, http://jp.xoops.org/ //
-// Project: The XOOPS Project                                                //
+// URL: http://www.myweb.ne.jp/, https://www.evoopz.org/, http://jp.xoops.org/ //
+// Project: The Evoopz Project                                                //
 // ------------------------------------------------------------------------- //
 
 if ( !is_object($xoopsUser) || !is_object($xoopsModule) || !$xoopsUser->isAdmin($xoopsModule->mid()) ) {
@@ -42,17 +42,17 @@ if ( isset($HTTP_POST_VARS) ) {
   	}
 }
 
-if ( isset($HTTP_GET_VARS['op']) ) {
-	if ($HTTP_GET_VARS['op'] == "edit" || $HTTP_GET_VARS['op'] == "delete" || $HTTP_GET_VARS['op'] == "delete_ok" || $HTTP_GET_VARS['op'] == "clone" || $HTTP_GET_VARS['op'] == 'previewpopup') {
-		$op = $HTTP_GET_VARS['op'];
-		$bid = isset($HTTP_GET_VARS['bid']) ? intval($HTTP_GET_VARS['bid']) : 0;
+if ( isset($_GET['op']) ) {
+	if ($_GET['op'] == "edit" || $_GET['op'] == "delete" || $_GET['op'] == "delete_ok" || $_GET['op'] == "clone" || $_GET['op'] == 'previewpopup') {
+		$op = $_GET['op'];
+		$bid = isset($_GET['bid']) ? intval($_GET['bid']) : 0;
 	}
 }
 
 if (isset($previewblock)) {
 	xoops_cp_header();
 	include_once XOOPS_ROOT_PATH.'/class/template.php';
-	$xoopsTpl = new XoopsTpl();
+	$xoopsTpl = new EvoopzTpl();
 	$xoopsTpl->xoops_setCaching(0);
 	if (isset($bid)) {
 		$block['bid'] = $bid;
@@ -101,7 +101,7 @@ if (isset($previewblock)) {
 }
 
 if ($op == 'previewpopup') {
-	$file = str_replace('..', '', XOOPS_CACHE_PATH.'/'.trim($HTTP_GET_VARS['file']));
+	$file = str_replace('..', '', XOOPS_CACHE_PATH.'/'.trim($_GET['file']));
 	if (file_exists($file)) {
 		include $file;
 		@unlink($file);

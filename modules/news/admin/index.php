@@ -1,9 +1,9 @@
 <?php
 // $Id: index.php,v 1.16 2003/09/09 15:38:46 okazu Exp $
 //  ------------------------------------------------------------------------ //
-//                XOOPS - PHP Content Management System                      //
-//                    Copyright (c) 2000 XOOPS.org                           //
-//                       <http://www.xoops.org/>                             //
+//                Evoopz - Evolved Content Management System                      //
+//                    Copyright (c) 2026 Evoopz.org                           //
+//                       <https://www.evoopz.org/>                             //
 //  ------------------------------------------------------------------------ //
 //  This program is free software; you can redistribute it and/or modify     //
 //  it under the terms of the GNU General Public License as published by     //
@@ -35,10 +35,10 @@ if (isset($HTTP_POST_VARS)) {
 	}
 }
 
-if (isset($HTTP_GET_VARS['op'])) {
-	$op = $HTTP_GET_VARS['op'];
-	if (isset($HTTP_GET_VARS['storyid'])) {
-		$storyid = intval($HTTP_GET_VARS['storyid']);
+if (isset($_GET['op'])) {
+	$op = $_GET['op'];
+	if (isset($_GET['storyid'])) {
+		$storyid = intval($_GET['storyid']);
 	}
 }
 
@@ -226,7 +226,7 @@ function topicsmanager(){
 function modTopic() {
     	global $xoopsDB, $HTTP_POST_VARS, $xoopsConfig;
 	global $xoopsModule;
-	$xt = new XoopsTopic($xoopsDB->prefix("topics"), $HTTP_POST_VARS['topic_id']);
+	$xt = new XoopsTopic($xoopsDB->prefix("topics"), $_POST['topic_id']);
 	$topics_array = XoopsLists::getImgListAsArray(XOOPS_ROOT_PATH."/modules/news/images/topics/");
 	xoops_cp_header();
 	echo "<h4>"._AM_CONFIG."</h4>";
@@ -265,18 +265,18 @@ function modTopic() {
 }
 function modTopicS() {
     	global $xoopsDB, $HTTP_POST_VARS;
-    	$xt = new XoopsTopic($xoopsDB->prefix("topics"), $HTTP_POST_VARS['topic_id']);
-	if ( $HTTP_POST_VARS['topic_pid'] == $HTTP_POST_VARS['topic_id'] ) {
+    	$xt = new XoopsTopic($xoopsDB->prefix("topics"), $_POST['topic_id']);
+	if ( $_POST['topic_pid'] == $_POST['topic_id'] ) {
 		echo "ERROR: Cannot select this topic for parent topic!";
 		exit();
 	}
-	$xt->setTopicPid($HTTP_POST_VARS['topic_pid']);
-	if (empty($HTTP_POST_VARS['topic_title'])) {
+	$xt->setTopicPid($_POST['topic_pid']);
+	if (empty($_POST['topic_title'])) {
 		redirect_header("index.php?op=topicsmanager", 2, _AM_ERRORTOPICNAME);
 	}
-	$xt->setTopicTitle($HTTP_POST_VARS['topic_title']);
-	if ( isset($HTTP_POST_VARS['topic_imgurl']) && $HTTP_POST_VARS['topic_imgurl'] != "" ) {
-		$xt->setTopicImgurl($HTTP_POST_VARS['topic_imgurl']);
+	$xt->setTopicTitle($_POST['topic_title']);
+	if ( isset($_POST['topic_imgurl']) && $_POST['topic_imgurl'] != "" ) {
+		$xt->setTopicImgurl($_POST['topic_imgurl']);
 	}
 	$xt->store();
 	redirect_header('index.php?op=topicsmanager',1,_AM_DBUPDATED);
@@ -284,12 +284,12 @@ function modTopicS() {
 }
 function delTopic() {
     global $xoopsDB, $HTTP_POST_VARS, $HTTP_GET_VARS, $xoopsConfig, $xoopsModule;
-    if ( $HTTP_POST_VARS['ok'] != 1 ) {
+    if ( $_POST['ok'] != 1 ) {
 		xoops_cp_header();
 		echo "<h4>"._AM_CONFIG."</h4>";
-		xoops_confirm(array('op' => 'delTopic', 'topic_id' => intval($HTTP_GET_VARS['topic_id']), 'ok' => 1), 'index.php', _AM_WAYSYWTDTTAL);
+		xoops_confirm(array('op' => 'delTopic', 'topic_id' => intval($_GET['topic_id']), 'ok' => 1), 'index.php', _AM_WAYSYWTDTTAL);
     } else {
-		$xt = new XoopsTopic($xoopsDB->prefix("topics"),$HTTP_POST_VARS['topic_id']);
+		$xt = new XoopsTopic($xoopsDB->prefix("topics"),$_POST['topic_id']);
 		//get all subtopics under the specified topic
 		$topic_arr = $xt->getAllChildTopics();
 		array_push($topic_arr, $xt);
@@ -314,19 +314,19 @@ function delTopic() {
 function addTopic() {
 	global $xoopsDB, $HTTP_POST_VARS;
 	$xt = new XoopsTopic($xoopsDB->prefix("topics"));
-	if (!$xt->topicExists($HTTP_POST_VARS['topic_pid'],$HTTP_POST_VARS['topic_pid'])) {
-		$xt->setTopicPid($HTTP_POST_VARS['topic_pid']);
-		if (empty($HTTP_POST_VARS['topic_title'])) {
+	if (!$xt->topicExists($_POST['topic_pid'],$_POST['topic_pid'])) {
+		$xt->setTopicPid($_POST['topic_pid']);
+		if (empty($_POST['topic_title'])) {
 			redirect_header("index.php?op=topicsmanager", 2, _AM_ERRORTOPICNAME);
 		}
-    	$xt->setTopicTitle($HTTP_POST_VARS['topic_title']);
-    	if ( isset($HTTP_POST_VARS['topic_imgurl']) && $HTTP_POST_VARS['topic_imgurl'] != "" ) {
-			$xt->setTopicImgurl($HTTP_POST_VARS['topic_imgurl']);
+    	$xt->setTopicTitle($_POST['topic_title']);
+    	if ( isset($_POST['topic_imgurl']) && $_POST['topic_imgurl'] != "" ) {
+			$xt->setTopicImgurl($_POST['topic_imgurl']);
 		}
 		$xt->store();
 		$notification_handler =& xoops_gethandler('notification');
 		$tags = array();
-		$tags['TOPIC_NAME'] = $HTTP_POST_VARS['topic_title'];
+		$tags['TOPIC_NAME'] = $_POST['topic_title'];
 		$notification_handler->triggerEvent('global', 0, 'new_category', $tags);
 		redirect_header('index.php?op=topicsmanager',1,_AM_DBUPDATED);
 	} else {

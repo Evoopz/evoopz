@@ -1,9 +1,9 @@
 <?php
 // $Id: notification_functions.php,v 1.4 2003/03/27 12:11:04 w4z004 Exp $
 //  ------------------------------------------------------------------------ //
-//                XOOPS - PHP Content Management System                      //
-//                    Copyright (c) 2000 XOOPS.org                           //
-//                       <http://www.xoops.org/>                             //
+//                Evoopz - Evolved Content Management System                      //
+//                    Copyright (c) 2026 Evoopz.org                           //
+//                       <https://www.evoopz.org/>                             //
 //  ------------------------------------------------------------------------ //
 //  This program is free software; you can redistribute it and/or modify     //
 //  it under the terms of the GNU General Public License as published by     //
@@ -25,8 +25,8 @@
 //  Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307 USA //
 //  ------------------------------------------------------------------------ //
 // Author: Kazumi Ono (AKA onokazu)                                          //
-// URL: http://www.xoops.org/ http://jp.xoops.org/  http://www.myweb.ne.jp/  //
-// Project: The XOOPS Project (http://www.xoops.org/)                        //
+// URL: https://www.evoopz.org/ http://jp.xoops.org/  http://www.myweb.ne.jp/  //
+// Project: The Evoopz Project (https://www.evoopz.org/)                        //
 // ------------------------------------------------------------------------- //
 
 // RMV-NOTIFY
@@ -354,7 +354,7 @@ function &notificationSubscribableCategoryInfo ($module_id=null)
 		} else {
 			$item_name = $category['item_name'];
 			global $HTTP_GET_VARS;
-			$id = ($item_name != '' && isset($HTTP_GET_VARS[$item_name])) ? intval($HTTP_GET_VARS[$item_name]) : 0;
+			$id = ($item_name != '' && isset($_GET[$item_name])) ? intval($_GET[$item_name]) : 0;
 			if ($id > 0)  {
 				$category['item_id'] = $id;
 				$sub_categories[] = $category;

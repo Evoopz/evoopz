@@ -41,7 +41,7 @@ if ($xoopsConfig['theme_set'] != 'default' && file_exists(XOOPS_THEME_PATH.'/'.$
 	$xoopsOption['show_rblock'] = (!empty($xoopsOption['show_rblock'])) ? $xoopsOption['show_rblock'] : 0;
 	// include Smarty template engine and initialize it
 	require_once XOOPS_ROOT_PATH.'/class/template.php';
-	$xoopsTpl = new XoopsTpl();
+	$xoopsTpl = new EvoopzTpl();
 	if ($xoopsConfig['debug_mode'] == 3) {
 		$xoopsTpl->xoops_setDebugging(true);
 	}
@@ -60,7 +60,7 @@ if ($xoopsConfig['theme_set'] != 'default' && file_exists(XOOPS_THEME_PATH.'/'.$
 	$xoopsOption['theme_use_smarty'] = 1;
 	// include Smarty template engine and initialize it
 	require_once XOOPS_ROOT_PATH.'/class/template.php';
-	$xoopsTpl = new XoopsTpl();
+	$xoopsTpl = new EvoopzTpl();
 	$xoopsTpl->xoops_setCaching(2);
 	if ($xoopsConfig['debug_mode'] == 3) {
 		$xoopsTpl->xoops_setDebugging(true);

@@ -1,9 +1,9 @@
 <?php
 // $Id: index.php,v 1.8 2003/04/11 13:00:49 okazu Exp $
 //  ------------------------------------------------------------------------ //
-//                XOOPS - PHP Content Management System                      //
-//                    Copyright (c) 2000 XOOPS.org                           //
-//                       <http://www.xoops.org/>                             //
+//                Evoopz - Evolved Content Management System                      //
+//                    Copyright (c) 2026 Evoopz.org                           //
+//                       <https://www.evoopz.org/>                             //
 //  ------------------------------------------------------------------------ //
 // Based on:								     //
 // myPHPNUKE Web Portal System - http://myphpnuke.com/	  		     //
@@ -293,13 +293,13 @@ if (isset($HTTP_POST_VARS)) {
 	}
 }
 
-if (isset($HTTP_GET_VARS['op'])) {
-	$op = trim($HTTP_GET_VARS['op']);
-	if (isset($HTTP_GET_VARS['artid'])) {
-		$artid = intval($HTTP_GET_VARS['artid']);
+if (isset($_GET['op'])) {
+	$op = trim($_GET['op']);
+	if (isset($_GET['artid'])) {
+		$artid = intval($_GET['artid']);
 	}
-	if (isset($HTTP_GET_VARS['secid'])) {
-		$secid = intval($HTTP_GET_VARS['secid']);
+	if (isset($_GET['secid'])) {
+		$secid = intval($_GET['secid']);
 	}
 }
 

@@ -1,9 +1,9 @@
 <?php
 // $Id: main.php,v 1.11 2003/07/08 12:38:09 okazu Exp $
 //  ------------------------------------------------------------------------ //
-//                XOOPS - PHP Content Management System                      //
-//                    Copyright (c) 2000 XOOPS.org                           //
-//                       <http://www.xoops.org/>                             //
+//                Evoopz - Evolved Content Management System                      //
+//                    Copyright (c) 2026 Evoopz.org                           //
+//                       <https://www.evoopz.org/>                             //
 //  ------------------------------------------------------------------------ //
 //  This program is free software; you can redistribute it and/or modify     //
 //  it under the terms of the GNU General Public License as published by     //
@@ -25,8 +25,8 @@
 //  Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307 USA //
 //  ------------------------------------------------------------------------ //
 // Author: Kazumi Ono (AKA onokazu)                                          //
-// URL: http://www.myweb.ne.jp/, http://www.xoops.org/, http://jp.xoops.org/ //
-// Project: The XOOPS Project                                                //
+// URL: http://www.myweb.ne.jp/, https://www.evoopz.org/, http://jp.xoops.org/ //
+// Project: The Evoopz Project                                                //
 // ------------------------------------------------------------------------- //
 
 if ( !is_object($xoopsUser) || !is_object($xoopsModule) || !$xoopsUser->isAdmin($xoopsModule->mid()) ) {
@@ -38,14 +38,14 @@ if ( !is_object($xoopsUser) || !is_object($xoopsModule) || !$xoopsUser->isAdmin(
 			${$k} = $v;
 		}
 	}
-	if (isset($HTTP_GET_VARS['op'])) {
-		$op = trim($HTTP_GET_VARS['op']);
+	if (isset($_GET['op'])) {
+		$op = trim($_GET['op']);
 	}
-	if (isset($HTTP_GET_VARS['image_id'])) {
-		$image_id = intval($HTTP_GET_VARS['image_id']);
+	if (isset($_GET['image_id'])) {
+		$image_id = intval($_GET['image_id']);
 	}
-	if (isset($HTTP_GET_VARS['imgcat_id'])) {
-		$imgcat_id = intval($HTTP_GET_VARS['imgcat_id']);
+	if (isset($_GET['imgcat_id'])) {
+		$imgcat_id = intval($_GET['imgcat_id']);
 	}
 	if ($op == 'list') {
 		$imgcat_handler = xoops_gethandler('imagecategory');
@@ -114,7 +114,7 @@ if ( !is_object($xoopsUser) || !is_object($xoopsModule) || !$xoopsUser->isAdmin(
 		echo '<a href="admin.php?fct=images">'. _MD_IMGMAIN .'</a>&nbsp;<span style="font-weight:bold;">&raquo;&raquo;</span>&nbsp;'.$imagecategory->getVar('imgcat_name').'<br /><br />';
 		$criteria = new Criteria('imgcat_id', $imgcat_id);
 		$imgcount = $image_handler->getCount($criteria);
-		$start = isset($HTTP_GET_VARS['start']) ? intval($HTTP_GET_VARS['start']) : 0;
+		$start = isset($_GET['start']) ? intval($_GET['start']) : 0;
 		$criteria->setStart($start);
 		$criteria->setLimit(20);
 		$images =& $image_handler->getObjects($criteria, true, false);
@@ -196,9 +196,9 @@ if ( !is_object($xoopsUser) || !is_object($xoopsModule) || !$xoopsUser->isAdmin(
 		$uploader = new XoopsMediaUploader(XOOPS_UPLOAD_PATH, array('image/gif', 'image/jpeg', 'image/pjpeg', 'image/x-png', 'image/png', 'image/bmp'), $imagecategory->getVar('imgcat_maxsize'), $imagecategory->getVar('imgcat_maxwidth'), $imagecategory->getVar('imgcat_maxheight'));
 		$uploader->setPrefix('img');
 		$err = array();
-		$ucount = count($HTTP_POST_VARS['xoops_upload_file']);
+		$ucount = count($_POST['xoops_upload_file']);
 		for ($i = 0; $i < $ucount; $i++) {
-			if ($uploader->fetchMedia($HTTP_POST_VARS['xoops_upload_file'][$i])) {
+			if ($uploader->fetchMedia($_POST['xoops_upload_file'][$i])) {
 				if (!$uploader->upload()) {
 					$err[] = $uploader->getErrors();
 				} else {

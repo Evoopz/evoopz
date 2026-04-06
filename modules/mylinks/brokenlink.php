@@ -1,9 +1,9 @@
 <?php
 // $Id: brokenlink.php,v 1.8 2003/03/27 12:11:06 w4z004 Exp $
 //  ------------------------------------------------------------------------ //
-//                XOOPS - PHP Content Management System                      //
-//                    Copyright (c) 2000 XOOPS.org                           //
-//                       <http://www.xoops.org/>                             //
+//                Evoopz - Evolved Content Management System                      //
+//                    Copyright (c) 2026 Evoopz.org                           //
+//                       <https://www.evoopz.org/>                             //
 // ------------------------------------------------------------------------- //
 //  This program is free software; you can redistribute it and/or modify     //
 //  it under the terms of the GNU General Public License as published by     //
@@ -27,13 +27,13 @@
 include "header.php";
 $myts =& MyTextSanitizer::getInstance(); // MyTextSanitizer object
 
-if (!empty($HTTP_POST_VARS['submit'])) {
+if (!empty($_POST['submit'])) {
 	if (empty($xoopsUser)) {
 		$sender = 0;
 	} else {
 		$sender = $xoopsUser->getVar('uid');
 	}
-	$lid = intval($HTTP_POST_VARS['lid']);
+	$lid = intval($_POST['lid']);
 	$ip = getenv("REMOTE_ADDR");
 	if ($sender != 0) {
 		// Check if REG user is trying to report twice.
@@ -65,7 +65,7 @@ if (!empty($HTTP_POST_VARS['submit'])) {
 	$xoopsOption['template_main'] = 'mylinks_brokenlink.html';
 	include XOOPS_ROOT_PATH.'/header.php';
 	$xoopsTpl->assign('lang_reportbroken', _MD_REPORTBROKEN);
-	$xoopsTpl->assign('link_id', intval($HTTP_GET_VARS['lid']));
+	$xoopsTpl->assign('link_id', intval($_GET['lid']));
 	$xoopsTpl->assign('lang_thanksforhelp', _MD_THANKSFORHELP);
 	$xoopsTpl->assign('lang_forsecurity', _MD_FORSECURITY);
 	$xoopsTpl->assign('lang_cancel', _MD_CANCEL);

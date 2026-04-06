@@ -1,8 +1,8 @@
 <?php
 //  ------------------------------------------------------------------------ //
-//                XOOPS - PHP Content Management System                      //
-//                    Copyright (c) 2000 XOOPS.org                           //
-//                       <http://www.xoops.org/>                             //
+//                Evoopz - Evolved Content Management System                      //
+//                    Copyright (c) 2026 Evoopz.org                           //
+//                       <https://www.evoopz.org/>                             //
 //  ------------------------------------------------------------------------ //
 //  This program is free software; you can redistribute it and/or modify     //
 //  it under the terms of the GNU General Public License as published by     //
@@ -61,9 +61,9 @@ class setting_manager {
             $this->root_path = str_replace("\\","/",getcwd()); // "
             $this->root_path = str_replace("/install", "", $this->root_path);
         
-            $filepath = (! empty($HTTP_SERVER_VARS['REQUEST_URI']))
-                            ? dirname($HTTP_SERVER_VARS['REQUEST_URI'])
-                            : dirname($HTTP_SERVER_VARS['SCRIPT_NAME']);
+            $filepath = (! empty($_SERVER['REQUEST_URI']))
+                            ? dirname($_SERVER['REQUEST_URI'])
+                            : dirname($_SERVER['SCRIPT_NAME']);
         
             $filepath = str_replace("\\", "/", $filepath); // "
             $filepath = str_replace("/install", "", $filepath);
@@ -73,31 +73,31 @@ class setting_manager {
             if ( substr($filepath, -1) == "/" ) {
                 $filepath = substr($filepath, 0, -1);
             }
-            $protocol = ($HTTP_SERVER_VARS['HTTPS'] == 'on') ? 'https://' : 'http://';
-            $this->xoops_url = (!empty($filepath)) ? $protocol.$HTTP_SERVER_VARS['HTTP_HOST']."/".$filepath : $protocol.$HTTP_SERVER_VARS['HTTP_HOST'];
+            $protocol = ($_SERVER['HTTPS'] == 'on') ? 'https://' : 'http://';
+            $this->xoops_url = (!empty($filepath)) ? $protocol.$_SERVER['HTTP_HOST']."/".$filepath : $protocol.$_SERVER['HTTP_HOST'];
         }
     }
 
     function readPost(){
         global $HTTP_POST_VARS;
-        if(isset($HTTP_POST_VARS['database']))
-            $this->database = $this->sanitizer->stripSlashesGPC($HTTP_POST_VARS['database']);
-        if(isset($HTTP_POST_VARS['dbhost']))
-            $this->dbhost = $this->sanitizer->stripSlashesGPC($HTTP_POST_VARS['dbhost']);
-        if(isset($HTTP_POST_VARS['dbuname']))
-            $this->dbuname = $this->sanitizer->stripSlashesGPC($HTTP_POST_VARS['dbuname']);
-        if(isset($HTTP_POST_VARS['dbpass']))
-            $this->dbpass = $this->sanitizer->stripSlashesGPC($HTTP_POST_VARS['dbpass']);
-        if(isset($HTTP_POST_VARS['dbname']))
-            $this->dbname = $this->sanitizer->stripSlashesGPC($HTTP_POST_VARS['dbname']);
-        if(isset($HTTP_POST_VARS['prefix']))
-            $this->prefix = $this->sanitizer->stripSlashesGPC($HTTP_POST_VARS['prefix']);
-        if(isset($HTTP_POST_VARS['db_pconnect']))
-            $this->db_pconnect = intval($HTTP_POST_VARS['db_pconnect']) > 0 ? 1 : 0;
-        if(isset($HTTP_POST_VARS['root_path']))
-            $this->root_path = $this->sanitizer->stripSlashesGPC($HTTP_POST_VARS['root_path']);
-        if(isset($HTTP_POST_VARS['xoops_url']))
-            $this->xoops_url = $this->sanitizer->stripSlashesGPC($HTTP_POST_VARS['xoops_url']);
+        if(isset($_POST['database']))
+            $this->database = $this->sanitizer->stripSlashesGPC($_POST['database']);
+        if(isset($_POST['dbhost']))
+            $this->dbhost = $this->sanitizer->stripSlashesGPC($_POST['dbhost']);
+        if(isset($_POST['dbuname']))
+            $this->dbuname = $this->sanitizer->stripSlashesGPC($_POST['dbuname']);
+        if(isset($_POST['dbpass']))
+            $this->dbpass = $this->sanitizer->stripSlashesGPC($_POST['dbpass']);
+        if(isset($_POST['dbname']))
+            $this->dbname = $this->sanitizer->stripSlashesGPC($_POST['dbname']);
+        if(isset($_POST['prefix']))
+            $this->prefix = $this->sanitizer->stripSlashesGPC($_POST['prefix']);
+        if(isset($_POST['db_pconnect']))
+            $this->db_pconnect = intval($_POST['db_pconnect']) > 0 ? 1 : 0;
+        if(isset($_POST['root_path']))
+            $this->root_path = $this->sanitizer->stripSlashesGPC($_POST['root_path']);
+        if(isset($_POST['xoops_url']))
+            $this->xoops_url = $this->sanitizer->stripSlashesGPC($_POST['xoops_url']);
     }
 
     function readConstant(){

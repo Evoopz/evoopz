@@ -1,9 +1,9 @@
 <?php
 // $Id: xoopsmultimailer.php,v 1.6 2003/04/25 10:13:21 okazu Exp $
 //  ------------------------------------------------------------------------ //
-//                XOOPS - PHP Content Management System                      //
-//                    Copyright (c) 2000 XOOPS.org                           //
-//                       <http://www.xoops.org/>                             //
+//                Evoopz - Evolved Content Management System                      //
+//                    Copyright (c) 2026 Evoopz.org                           //
+//                       <https://www.evoopz.org/>                             //
 //  ------------------------------------------------------------------------ //
 //  This program is free software; you can redistribute it and/or modify     //
 //  it under the terms of the GNU General Public License as published by     //
@@ -26,7 +26,7 @@
 //  ------------------------------------------------------------------------ //
 // Author: Jochen Büînagel (job@buennagel.com)                               //
 // URL:  http://www.xoops.org												 //
-// Project: The XOOPS Project                                                //
+// Project: The Evoopz Project                                                //
 // ------------------------------------------------------------------------- //
 /**
  * @package		class
@@ -35,7 +35,7 @@
  * @filesource 
  *
  * @author		Jochen Büînagel	<jb@buennagel.com>
- * @copyright	copyright (c) 2000-2003 The XOOPS Project (http://www.xoops.org)
+ * @copyright	copyright (c) 2000-2003 The Evoopz Project (http://www.xoops.org)
  *
  * @version		$Revision: 1.6 $ - $Date: 2003/04/25 10:13:21 $
  */

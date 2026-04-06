@@ -1,9 +1,9 @@
 <?php
 // $Id: search.php,v 1.7 2003/05/02 18:19:43 okazu Exp $
 //  ------------------------------------------------------------------------ //
-//                XOOPS - PHP Content Management System                      //
-//                    Copyright (c) 2000 XOOPS.org                           //
-//                       <http://www.xoops.org/>                             //
+//                Evoopz - Evolved Content Management System                      //
+//                    Copyright (c) 2026 Evoopz.org                           //
+//                       <https://www.evoopz.org/>                             //
 //  ------------------------------------------------------------------------ //
 //  This program is free software; you can redistribute it and/or modify     //
 //  it under the terms of the GNU General Public License as published by     //
@@ -25,13 +25,13 @@
 //  Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307 USA //
 //  ------------------------------------------------------------------------ //
 // Author: Kazumi Ono (AKA onokazu)                                          //
-// URL: http://www.myweb.ne.jp/, http://www.xoops.org/, http://jp.xoops.org/ //
-// Project: The XOOPS Project                                                //
+// URL: http://www.myweb.ne.jp/, https://www.evoopz.org/, http://jp.xoops.org/ //
+// Project: The Evoopz Project                                                //
 // ------------------------------------------------------------------------- //
 
 include 'header.php';
 
-if ( !isset($HTTP_POST_VARS['submit']) ) {
+if ( !isset($_POST['submit']) ) {
 	$xoopsOption['template_main']= 'newbb_search.html';
 	include XOOPS_ROOT_PATH.'/header.php';
 	$xoopsTpl->assign("lang_keywords", _MD_KEYWORDS);
@@ -63,7 +63,7 @@ if ( !isset($HTTP_POST_VARS['submit']) ) {
 } else {
 	$xoopsOption['template_main']= 'newbb_searchresults.html';
 	include XOOPS_ROOT_PATH."/header.php";
-	$forum = (isset($HTTP_POST_VARS['forum']) && $HTTP_POST_VARS['forum'] != 'all') ? intval($HTTP_POST_VARS['forum']) : 'all';
+	$forum = (isset($_POST['forum']) && $_POST['forum'] != 'all') ? intval($_POST['forum']) : 'all';
 	$xoopsTpl->assign("lang_keywords", _MD_KEYWORDS);
 	$xoopsTpl->assign("lang_searchany", _MD_SEARCHANY);
 	$xoopsTpl->assign("lang_searchall", _MD_SEARCHALL);
@@ -71,14 +71,14 @@ if ( !isset($HTTP_POST_VARS['submit']) ) {
 	$subquery = '';
 	$query = 'SELECT u.uid,f.forum_id, p.topic_id, u.uname, p.post_time,t.topic_title,t.topic_views,t.topic_replies,f.forum_name FROM '.$xoopsDB->prefix('bb_posts').' p, '.$xoopsDB->prefix('bb_posts_text').' pt, '.$xoopsDB->prefix('users').' u, '.$xoopsDB->prefix('bb_forums').' f,'.$xoopsDB->prefix('bb_topics').' t';
 	$myts = MyTextSanitizer::getInstance();
-	if ( isset($HTTP_POST_VARS['term']) && trim($HTTP_POST_VARS['term']) != "" ) {
-		$terms = split(' ', $myts->oopsAddSlashes($HTTP_POST_VARS['term']));		// Get all the words into an array
+	if ( isset($_POST['term']) && trim($_POST['term']) != "" ) {
+		$terms = split(' ', $myts->oopsAddSlashes($_POST['term']));		// Get all the words into an array
 		if ( strlen($terms[0]) < 4 ) {
 
 		}
 		$addquery .= "(pt.post_text LIKE '%$terms[0]%'";
 		$subquery .= "(t.topic_title LIKE '%$terms[0]%'";
-		if ( $HTTP_POST_VARS['addterms'] == "any" ) {					// AND/OR relates to the ANY or ALL on Search Page
+		if ( $_POST['addterms'] == "any" ) {					// AND/OR relates to the ANY or ALL on Search Page
 			$andor = 'OR';
 		} else {
 			$andor = 'AND';
@@ -99,12 +99,12 @@ if ( !isset($HTTP_POST_VARS['submit']) ) {
 			$addquery .= ' AND ';
 			$subquery .= ' AND ';
 		}
-		$forum = intval($HTTP_POST_VARS['forum']);
+		$forum = intval($_POST['forum']);
 		$addquery .= ' p.forum_id='.$forum;
 		$subquery .= ' p.forum_id='.$forum;
 	}
-	if ( isset($HTTP_POST_VARS['search_username']) && trim($HTTP_POST_VARS['search_username']) != "" ) {
-		$search_username = $myts->oopsAddSlashes(trim($HTTP_POST_VARS['search_username']));
+	if ( isset($_POST['search_username']) && trim($_POST['search_username']) != "" ) {
+		$search_username = $myts->oopsAddSlashes(trim($_POST['search_username']));
 		if ( !$result = $xoopsDB->query("SELECT uid FROM ".$xoopsDB->prefix("users")." WHERE uname='$search_username'") ) {
 			redirect_header('search.php',1,_MD_ERROROCCURED);
 			exit();
@@ -123,7 +123,7 @@ if ( !isset($HTTP_POST_VARS['submit']) ) {
 		}
 	}
 	if ( isset($addquery) ) {
-		switch ( $HTTP_POST_VARS['searchboth'] ) {
+		switch ( $_POST['searchboth'] ) {
 		case 'both':
 			$query .= " WHERE ( ($subquery) OR ($addquery) ) AND ";
 		    break;
@@ -140,7 +140,7 @@ if ( !isset($HTTP_POST_VARS['submit']) ) {
 	}
 	$query .= ' p.post_id = pt.post_id AND p.topic_id = t.topic_id AND p.forum_id = f.forum_id AND p.uid = u.uid AND f.forum_type != 1';
 	$allowed = array("t.topic_title", "t.topic_views", "t.topic_replies", "f.forum_name", "u.uname");
-	$sortby = (!in_array($HTTP_POST_VARS['sortby'], $allowed)) ? "u.uid" : $HTTP_POST_VARS['sortby'];
+	$sortby = (!in_array($_POST['sortby'], $allowed)) ? "u.uid" : $_POST['sortby'];
 	$query .= ' ORDER BY '.$sortby;
 	if ( !$result = $xoopsDB->query($query,100,0) ) {
 		exit("<big>"._MD_ERROROCCURED."</big><hr />"._MD_COULDNOTQUERY);

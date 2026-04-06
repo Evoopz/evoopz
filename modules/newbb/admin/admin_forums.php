@@ -22,8 +22,8 @@ include '../../../include/cp_header.php';
 include '../functions.php';
 include '../config.php';
 
-if (isset($HTTP_GET_VARS['mode'])){
-	$mode = $HTTP_GET_VARS['mode'];
+if (isset($_GET['mode'])){
+	$mode = $_GET['mode'];
 }
 
 foreach ($HTTP_POST_VARS as $k => $v) {
@@ -33,10 +33,10 @@ foreach ($HTTP_POST_VARS as $k => $v) {
 switch (trim($mode)) {
 case 'editforum':
 	$myts =& MyTextSanitizer::getInstance();
-    if ( isset($HTTP_POST_VARS['save']) && $HTTP_POST_VARS['save'] != "" ) {
-		if ( !$HTTP_POST_VARS['delete'] ) {
-			$name = $myts->makeTboxData4Save($HTTP_POST_VARS['name']);
-	 		$desc = $myts->makeTareaData4Save($HTTP_POST_VARS['desc']);
+    if ( isset($_POST['save']) && $_POST['save'] != "" ) {
+		if ( !$_POST['delete'] ) {
+			$name = $myts->makeTboxData4Save($_POST['name']);
+	 		$desc = $myts->makeTareaData4Save($_POST['desc']);
 
 			$sql = sprintf("UPDATE %s SET forum_name = '%s', forum_desc = '%s', forum_type = '%s', cat_id = %u, forum_access = %u, allow_html = '%s', allow_sig = '%s', posts_per_page = %u, hot_threshold = %u, topics_per_page = %u WHERE forum_id = %u", $xoopsDB->prefix("bb_forums"), $name, $desc, $type, $cat, $forum_access, $html, $sig, $ppp, $hot, $tpp, $forum);
 
@@ -45,8 +45,8 @@ case 'editforum':
 				exit();
 			}
 			$count = 0;
-			if ( isset($HTTP_POST_VARS["mods"]) ) {
-				while ( list($null, $mod) = each($HTTP_POST_VARS["mods"]) ) {
+			if ( isset($_POST["mods"]) ) {
+				while ( list($null, $mod) = each($_POST["mods"]) ) {
 					$mod_data = new XoopsUser($mod);
 					if ( $mod_data->isActive() ) {
 						$sql = sprintf("INSERT INTO %s (forum_id, user_id) VALUES (%u, %u)", $xoopsDB->prefix("bb_forum_mods"), $forum, $mod);
@@ -67,7 +67,7 @@ case 'editforum':
 			}
 
 			if ( isset($rem_mods) && $total > 1 ) {
-				while ( list($null, $mod) = each($HTTP_POST_VARS["rem_mods"]) ) {
+				while ( list($null, $mod) = each($_POST["rem_mods"]) ) {
 					$sql = sprintf("DELETE FROM %s WHERE forum_id = %u AND user_id = %u", $xoopsDB->prefix("bb_forum_mods"), $forum, $mod);
 					if ( !$xoopsDB->query($sql) ) {
 						redirect_header("./index.php", 1);
@@ -139,7 +139,7 @@ case 'editforum':
            	redirect_header("./index.php", 1, _MD_A_FORUMREMOVED);
 		}
 	}
-	if ( isset($HTTP_POST_VARS['submit']) && !isset($HTTP_POST_VARS['save']) ) {
+	if ( isset($_POST['submit']) && !isset($_POST['save']) ) {
 		$sql = "SELECT * FROM ".$xoopsDB->prefix("bb_forums")." WHERE forum_id = $forum";
 		if ( !$result = $xoopsDB->query($sql) ) {
 			redirect_header("./index.php", 1);
@@ -155,7 +155,7 @@ case 'editforum':
 		."<tr><td class=\"odd\">";
 		echo "<a href='./index.php'><h4>"._MD_A_FORUMCONF."</h4></a>";
 		?>
-		<form action="<?php echo $HTTP_SERVER_VARS['PHP_SELF'];?>" method='post'>
+		<form action="<?php echo $_SERVER['PHP_SELF'];?>" method='post'>
 		<table border="0" cellpadding="1" cellspacing="0" align='center' Valign="TOP" width="95%"><tr><td class='bg2'>
 		<table border="0" cellpadding="1" cellspacing="1" width="100%">
 		<tr class='bg3' align='left'>
@@ -301,13 +301,13 @@ case 'editforum':
 		echo "<tr class='bg3' align='left'><td align='center' colspan='2'><input type='hidden' name='mode' value='editforum' /><input type='hidden' name='forum' value='$forum' /><input type='submit' name='save' value='". _MD_A_SAVECHANGES ."' />&nbsp;&nbsp;<input type='reset' value='". _MD_A_CLEAR ."' /></td></tr>";
 		echo "</tr></table></td></tr></table>";
 	}
-	if ( !isset($HTTP_POST_VARS['submit']) && !isset($HTTP_POST_VARS['save']) ) {
+	if ( !isset($_POST['submit']) && !isset($_POST['save']) ) {
 		xoops_cp_header();
 		echo"<table width='100%' border='0' cellspacing='1' class='outer'>"
 		."<tr><td class=\"odd\">";
 		echo "<a href='./index.php'><h4>"._MD_A_FORUMCONF."</h4></a>";
 		?>
-		<form action="<?php echo $HTTP_SERVER_VARS['PHP_SELF'];?>" method='post'>
+		<form action="<?php echo $_SERVER['PHP_SELF'];?>" method='post'>
 		<table border="0" cellpadding="1" cellspacing="0" align='center' Valign="TOP" width="95%"><tr><td class='bg2'>
 		<table border="0" cellpadding="1" cellspacing="1" width="100%">
 		<tr class='bg3' align='left'>
@@ -345,8 +345,8 @@ case 'editforum':
 	break;
 case 'editcat':
 	$myts =& MyTextSanitizer::getInstance();
-   	if ( isset($HTTP_POST_VARS['submit']) && isset($HTTP_POST_VARS['save']) ) {
-		$new_title = $myts->makeTboxData4Save($HTTP_POST_VARS['new_title']);
+   	if ( isset($_POST['submit']) && isset($_POST['save']) ) {
+		$new_title = $myts->makeTboxData4Save($_POST['new_title']);
 		$sql = "UPDATE ".$xoopsDB->prefix("bb_categories")." SET cat_title = '$new_title' WHERE cat_id = $cat_id";
 		if ( !$result = $xoopsDB->query($sql) ) {
 			redirect_header("./index.php", 1);
@@ -354,7 +354,7 @@ case 'editcat':
    		} else {
 			redirect_header("./index.php", 1, _MD_A_CATEGORYUPDATED);
 	 	}
-	} else if(isset($HTTP_POST_VARS['submit']) && $HTTP_POST_VARS['submit'] != "") {
+	} else if(isset($_POST['submit']) && $_POST['submit'] != "") {
 		$sql = "SELECT cat_title FROM ".$xoopsDB->prefix("bb_categories")." WHERE cat_id = '$cat'";
    		if ( !$result = $xoopsDB->query($sql) ) {
 			redirect_header("./index.php", 1);
@@ -367,7 +367,7 @@ case 'editcat':
    		$cat_data = $xoopsDB->fetchArray($result);
    		$cat_title = $myts->makeTboxData4Edit($cat_data["cat_title"]);
 		?>
-		<form action="<?php echo $HTTP_SERVER_VARS['PHP_SELF'];?>" method='post'>
+		<form action="<?php echo $_SERVER['PHP_SELF'];?>" method='post'>
 		<table border="0" cellpadding="1" cellspacing="0" align='center' Valign="TOP" width="95%"><tr><td class='bg2'>
 		<table border="0" cellpadding="1" cellspacing="1" width="100%">
 		<tr class='bg3' align='left'>
@@ -399,7 +399,7 @@ case 'editcat':
 		."<tr><td class=\"odd\">";
 		echo "<a href='./index.php'><h4>"._MD_A_FORUMCONF."</h4></a>";
 		?>
-		<form action="<?php echo $HTTP_SERVER_VARS['PHP_SELF'];?>" method='post'>
+		<form action="<?php echo $_SERVER['PHP_SELF'];?>" method='post'>
 		<table border="0" cellpadding="1" cellspacing="0" align='center' Valign="TOP" width="95%"><tr><td class='bg2'>
 		<table border="0" cellpadding="1" cellspacing="1" width="100%">
 		<tr class='bg3' align='left'>
@@ -426,7 +426,7 @@ case 'editcat':
 	break;
 case 'remcat':
 	$myts =& MyTextSanitizer::getInstance();
-    if ( isset($HTTP_POST_VARS['submit']) && $HTTP_POST_VARS['submit'] != "" ) {
+    if ( isset($_POST['submit']) && $_POST['submit'] != "" ) {
 		$sql = sprintf("DELETE FROM %s WHERE cat_id = %u", $xoopsDB->prefix("bb_categories"), $cat);
 		if ( !$r = $xoopsDB->query($sql) ) {
 			redirect_header("./index.php", 1);
@@ -439,7 +439,7 @@ case 'remcat':
 		."<tr><td class=\"odd\">";
 		echo "<a href='./index.php'><h4>"._MD_A_FORUMCONF."</h4></a>";
 		?>
-		<form action="<?php echo $HTTP_SERVER_VARS['PHP_SELF'];?>" method='post'>
+		<form action="<?php echo $_SERVER['PHP_SELF'];?>" method='post'>
 		<table border="0" cellpadding="1" cellspacing="0" align='center' width="95%"><tr><td class='bg2'>
 		<table border="0" cellpadding="1" cellspacing="1" width="100%">
 		<tr class='bg3' align='left'>
@@ -474,7 +474,7 @@ case 'remcat':
 	break;
 case 'addcat':
 	$myts =& MyTextSanitizer::getInstance();
-    if ( isset($HTTP_POST_VARS['submit']) && $HTTP_POST_VARS['submit'] != "" ) {
+    if ( isset($_POST['submit']) && $_POST['submit'] != "" ) {
 		$nextid = $xoopsDB->genId($xoopsDB->prefix("bb_categories")."_cat_id_seq");
 		$sql = "SELECT max(cat_order) AS highest FROM ".$xoopsDB->prefix("bb_categories")."";
 		if ( !$r = $xoopsDB->query($sql) ) {
@@ -496,7 +496,7 @@ case 'addcat':
 		."<tr><td class=\"odd\">";
 		echo "<a href='./index.php'><h4>"._MD_A_FORUMCONF."</h4></a>";
 		?>
-		<form action="<?php echo $HTTP_SERVER_VARS['PHP_SELF'];?>" method='post'>
+		<form action="<?php echo $_SERVER['PHP_SELF'];?>" method='post'>
 		<table border="0" cellpadding="1" cellspacing="0" align='center' Valign="TOP" width="95%"><tr><td class='bg2'>
 		<table border="0" cellpadding="1" cellspacing="1" width="100%">
 		<tr class='bg3' align='left'>
@@ -520,7 +520,7 @@ case 'addcat':
 	break;
 case 'addforum':
 	$myts =& MyTextSanitizer::getInstance();
-    if ( isset($HTTP_POST_VARS['submit']) && $HTTP_POST_VARS['submit'] != "" ) {
+    if ( isset($_POST['submit']) && $_POST['submit'] != "" ) {
 		if ( $name == '' || $desc == '' || !is_array($mods) ) {
             xoops_cp_header();
 		    echo"<table width='100%' border='0' cellspacing='1' class='outer'>"
@@ -531,13 +531,13 @@ case 'addforum':
 			xoops_cp_footer();
 			exit();
 		}
-      	$desc = $myts->makeTareaData4Save($HTTP_POST_VARS['desc']);
-      	$name = $myts->makeTboxData4Save($HTTP_POST_VARS['name']);
-		$html = intval($HTTP_POST_VARS['html']);
-		$sig = intval($HTTP_POST_VARS['sig']);
-		$ppp = intval($HTTP_POST_VARS['ppp']);
-		$hot = intval($HTTP_POST_VARS['hot']);
-		$tpp = intval($HTTP_POST_VARS['tpp']);
+      	$desc = $myts->makeTareaData4Save($_POST['desc']);
+      	$name = $myts->makeTboxData4Save($_POST['name']);
+		$html = intval($_POST['html']);
+		$sig = intval($_POST['sig']);
+		$ppp = intval($_POST['ppp']);
+		$hot = intval($_POST['hot']);
+		$tpp = intval($_POST['tpp']);
 		$nextid = $xoopsDB->genId($xoopsDB->prefix("bb_forums")."_forum_id_seq");
 		$sql = "INSERT INTO ".$xoopsDB->prefix("bb_forums")." (forum_id, forum_name, forum_desc, forum_access, cat_id, forum_type, allow_html, allow_sig,posts_per_page,hot_threshold,topics_per_page) VALUES ($nextid, '$name', '$desc', $forum_access, $cat, $type, '$html', '$sig', $ppp, $hot, $tpp)";
 		if ( !$result = $xoopsDB->query($sql) ) {
@@ -556,7 +556,7 @@ case 'addforum':
 		$notification_handler->triggerEvents('global', 0, 'new_forum', $tags);
 
 		$count = 0;
-		while ( list($mod_number, $mod) = each($HTTP_POST_VARS["mods"]) ) {
+		while ( list($mod_number, $mod) = each($_POST["mods"]) ) {
 			$mod_data = new XoopsUser($mod);
 			if ( $mod_data->isActive() && $mod_data->level() < 2 ) {
 				if ( !isset($user_query) ) {
@@ -600,7 +600,7 @@ case 'addforum':
 			exit();
 		}
 		?>
-		<form action="<?php echo $HTTP_SERVER_VARS['PHP_SELF'];?>" method='post'>
+		<form action="<?php echo $_SERVER['PHP_SELF'];?>" method='post'>
 		<table border="0" cellpadding="1" cellspacing="0" align='center' Valign="TOP" width="95%"><tr><td class='bg2'>
 		<table border="0" cellpadding="1" cellspacing="1" width="100%">
 		<tr class='bg3' align='left'>
@@ -746,7 +746,7 @@ case 'catorder':
 		}
 	}
 	?>
-	<form action="<?php echo $HTTP_SERVER_VARS['PHP_SELF'];?>" method='post'>
+	<form action="<?php echo $_SERVER['PHP_SELF'];?>" method='post'>
     <table border="0" cellpadding="1" cellspacing="0" align='center' Valign="TOP" width="95%"><tr><td class='bg2'>
 	<table border="0" cellpadding="1" cellspacing="1" width="100%">
 	<tr class='bg3' align='left'>
@@ -764,7 +764,7 @@ case 'catorder':
 	}
 	while ( $m = $xoopsDB->fetchArray($r) ) {
 		echo "<!-- New Row -->\n";
-		echo "<form action=\"".$HTTP_SERVER_VARS['PHP_SELF']."\" METHOD=\"POST\">\n";
+		echo "<form action=\"".$_SERVER['PHP_SELF']."\" METHOD=\"POST\">\n";
 		echo "<tr class='bg1' align='center'>\n";
 		echo "<td>".$myts->makeTboxData4Show($m['cat_title'])."</td>\n";
 		echo "<td><input type=\"hidden\" name=\"mode\" value=\"$mode\">\n";
@@ -801,7 +801,7 @@ case 'sync':
 		<td><?php echo _MD_A_CLICKBELOWSYNC;?></td>
 		</tr>
 		<tr class='bg1' align='center'>
-		<td><form action="<?php echo $HTTP_SERVER_VARS['PHP_SELF'];?>" method="post">
+		<td><form action="<?php echo $_SERVER['PHP_SELF'];?>" method="post">
 		<input type="hidden" name="mode" value="<?php echo $mode?>"><input type="submit" name="submit" value="<?php echo _MD_A_SYNCFORUM;?>"></form></td>
 		</td>
 		</tr>

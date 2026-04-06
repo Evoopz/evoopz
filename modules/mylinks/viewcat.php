@@ -1,9 +1,9 @@
 <?php
 // $Id: viewcat.php,v 1.12 2003/03/27 12:11:07 w4z004 Exp $
 //  ------------------------------------------------------------------------ //
-//                XOOPS - PHP Content Management System                      //
-//                    Copyright (c) 2000 XOOPS.org                           //
-//                       <http://www.xoops.org/>                             //
+//                Evoopz - Evolved Content Management System                      //
+//                    Copyright (c) 2026 Evoopz.org                           //
+//                       <https://www.evoopz.org/>                             //
 // ------------------------------------------------------------------------- //
 //  This program is free software; you can redistribute it and/or modify     //
 //  it under the terms of the GNU General Public License as published by     //
@@ -29,21 +29,21 @@ $myts =& MyTextSanitizer::getInstance(); // MyTextSanitizer object
 include_once XOOPS_ROOT_PATH."/class/xoopstree.php";
 $mytree = new XoopsTree($xoopsDB->prefix("mylinks_cat"),"cid","pid");
 
-$cid = intval($HTTP_GET_VARS['cid']);
+$cid = intval($_GET['cid']);
 $xoopsOption['template_main'] = 'mylinks_viewcat.html';
 include XOOPS_ROOT_PATH."/header.php";
 
-if (isset($HTTP_GET_VARS['show'])) {
-        $show = intval($HTTP_GET_VARS['show']);
+if (isset($_GET['show'])) {
+        $show = intval($_GET['show']);
 } else {
         $show = $xoopsModuleConfig['perpage'];
 }
-$min = isset($HTTP_GET_VARS['min']) ? intval($HTTP_GET_VARS['min']) : 0;
+$min = isset($_GET['min']) ? intval($_GET['min']) : 0;
 if (!isset($max)) {
         $max = $min + $show;
 }
-if(isset($HTTP_GET_VARS['orderby'])) {
-        $orderby = convertorderbyin($HTTP_GET_VARS['orderby']);
+if(isset($_GET['orderby'])) {
+        $orderby = convertorderbyin($_GET['orderby']);
 } else {
         $orderby = "title ASC";
 }
@@ -146,7 +146,7 @@ if($numrows>0){
     $linkpages = ceil($numrows / $show);
     //Page Numbering
     if ($linkpages!=1 && $linkpages!=0) {
-		$cid = intval($HTTP_GET_VARS['cid']);
+		$cid = intval($_GET['cid']);
         $prev = $min - $show;
         if ($prev>=0) {
             $page_nav .= "<a href='viewcat.php?cid=$cid&amp;min=$prev&amp;orderby=$orderby&amp;show=$show'><b><u>&laquo;</u></b></a>&nbsp;";

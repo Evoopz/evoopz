@@ -62,6 +62,7 @@
                         </article>
                     <?php endforeach; ?>
                 </div>
+                <?php endif; ?>
                 
                 <!-- Pagination -->
                 <?php if (isset($pagination)): ?>

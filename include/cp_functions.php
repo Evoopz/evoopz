@@ -1,9 +1,9 @@
 <?php
 // $Id: cp_functions.php,v 1.21 2003/09/29 22:26:27 okazu Exp $
 //  ------------------------------------------------------------------------ //
-//                XOOPS - PHP Content Management System                      //
-//                    Copyright (c) 2000 XOOPS.org                           //
-//                       <http://www.xoops.org/>                             //
+//                Evoopz - Evolved Content Management System                      //
+//                    Copyright (c) 2026 Evoopz.org                           //
+//                       <https://www.evoopz.org/>                             //
 //  ------------------------------------------------------------------------ //
 //  This program is free software; you can redistribute it and/or modify     //
 //  it under the terms of the GNU General Public License as published by     //
@@ -103,7 +103,7 @@ document.onclick = function() { shutdown(); }
         <body>
         <table border='0' width='100%' cellspacing='0' cellpadding='0'>
           <tr>
-            <td bgcolor='#2F5376'><a href='http://www.xoops.org/' target='_blank'><img src='".XOOPS_URL."/modules/system/images/logo.gif' alt='".$xoopsConfig['sitename']."' /></a></td>
+            <td bgcolor='#2F5376'><a href='https://www.evoopz.org/' target='_blank'><img src='".XOOPS_URL."/modules/system/images/logo.gif' alt='".$xoopsConfig['sitename']."' /></a></td>
             <td align='right' bgcolor='#2F5376' colspan='2'><img src='".XOOPS_URL."/modules/system/images/xoops2.gif' alt='' /></td>
           </tr>
           <tr>
@@ -150,7 +150,7 @@ function xoops_cp_footer()
               <table border='0' width='100%' cellspacing='0' cellpadding='0'>
                 <tr>
                   <td width='1%'><img src='".XOOPS_URL."/modules/system/images/hbar_left.gif' width='10' height='23'></td>
-                  <td width='98%' background='".XOOPS_URL."/modules/system/images/hbar_middle.gif' align='center'><div class='fontSmall'>Powered by&nbsp;".XOOPS_VERSION." &copy; 2001-2003 <a href='http://www.xoops.org/' target='_blank'>The XOOPS Project</a></div></td><td width='1%'><img src='".XOOPS_URL."/modules/system/images/hbar_right.gif' width='10' height='23'></td>
+                  <td width='98%' background='".XOOPS_URL."/modules/system/images/hbar_middle.gif' align='center'><div class='fontSmall'>Powered by&nbsp;".XOOPS_VERSION." &copy; 2001-2003 <a href='https://www.evoopz.org/' target='_blank'>The Evoopz Project</a></div></td><td width='1%'><img src='".XOOPS_URL."/modules/system/images/hbar_right.gif' width='10' height='23'></td>
                 </tr>
               </table>
             </td>
@@ -198,7 +198,7 @@ function myTextForm($url , $value)
 function xoopsfwrite()
 {
 	global $HTTP_SERVER_VARS;
-	if ($HTTP_SERVER_VARS['REQUEST_METHOD'] != 'POST') {
+	if ($_SERVER['REQUEST_METHOD'] != 'POST') {
 		return false;
 	} else {
 

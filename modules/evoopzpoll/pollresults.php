@@ -1,9 +1,9 @@
 <?php
 // $Id: pollresults.php,v 1.9 2003/03/15 00:19:15 w4z004 Exp $
 //  ------------------------------------------------------------------------ //
-//                XOOPS - PHP Content Management System                      //
-//                    Copyright (c) 2000 XOOPS.org                           //
-//                       <http://www.xoops.org/>                             //
+//                Evoopz - Evolved Content Management System                      //
+//                    Copyright (c) 2026 Evoopz.org                           //
+//                       <https://www.evoopz.org/>                             //
 //  ------------------------------------------------------------------------ //
 //  This program is free software; you can redistribute it and/or modify     //
 //  it under the terms of the GNU General Public License as published by     //
@@ -32,7 +32,7 @@ include_once XOOPS_ROOT_PATH."/modules/xoopspoll/class/xoopspolloption.php";
 include_once XOOPS_ROOT_PATH."/modules/xoopspoll/class/xoopspolllog.php";
 include_once XOOPS_ROOT_PATH."/modules/xoopspoll/class/xoopspollrenderer.php";
 
-$poll_id = $HTTP_GET_VARS['poll_id'];
+$poll_id = $_GET['poll_id'];
 
 $poll_id = (!empty($poll_id)) ? intval($poll_id) : 0;
 if (empty($poll_id)) {

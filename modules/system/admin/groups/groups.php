@@ -1,9 +1,9 @@
 <?php
 // $Id: groups.php,v 1.9 2003/09/05 10:08:17 okazu Exp $
 //  ------------------------------------------------------------------------ //
-//                XOOPS - PHP Content Management System                      //
-//                    Copyright (c) 2000 XOOPS.org                           //
-//                       <http://www.xoops.org/>                             //
+//                Evoopz - Evolved Content Management System                      //
+//                    Copyright (c) 2026 Evoopz.org                           //
+//                       <https://www.evoopz.org/>                             //
 //  ------------------------------------------------------------------------ //
 //  This program is free software; you can redistribute it and/or modify     //
 //  it under the terms of the GNU General Public License as published by     //
@@ -25,8 +25,8 @@
 //  Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307 USA //
 //  ------------------------------------------------------------------------ //
 // Author: Kazumi Ono (AKA onokazu)                                          //
-// URL: http://www.myweb.ne.jp/, http://www.xoops.org/, http://jp.xoops.org/ //
-// Project: The XOOPS Project                                                //
+// URL: http://www.myweb.ne.jp/, https://www.evoopz.org/, http://jp.xoops.org/ //
+// Project: The Evoopz Project                                                //
 // ------------------------------------------------------------------------- //
 
 if ( !is_object($xoopsUser) || !is_object($xoopsModule) || !$xoopsUser->isAdmin($xoopsModule->mid()) ) {
@@ -76,15 +76,15 @@ function modifyGroup($g_id)
 {
 	global $HTTP_GET_VARS, $HTTP_POST_VARS;
 	$userstart = $memstart = 0;
-	if ( !empty($HTTP_POST_VARS['userstart']) ) {
-		$userstart = intval($HTTP_POST_VARS['userstart']);
-	} elseif (!empty($HTTP_GET_VARS['userstart'])) {
-		$userstart = intval($HTTP_GET_VARS['userstart']);
+	if ( !empty($_POST['userstart']) ) {
+		$userstart = intval($_POST['userstart']);
+	} elseif (!empty($_GET['userstart'])) {
+		$userstart = intval($_GET['userstart']);
 	}
-	if ( !empty($HTTP_POST_VARS['memstart']) ) {
-		$memstart = intval($HTTP_POST_VARS['memstart']);
-	} elseif (!empty($HTTP_GET_VARS['memstart'])) {
-		$memstart = intval($HTTP_GET_VARS['memstart']);
+	if ( !empty($_POST['memstart']) ) {
+		$memstart = intval($_POST['memstart']);
+	} elseif (!empty($_GET['memstart'])) {
+		$memstart = intval($_GET['memstart']);
 	}
 	xoops_cp_header();
 	//OpenTable();

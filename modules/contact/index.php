@@ -1,9 +1,9 @@
 <?php
 // $Id: index.php,v 1.7 2003/03/26 04:42:53 okazu Exp $
 //  ------------------------------------------------------------------------ //
-//                XOOPS - PHP Content Management System                      //
-//                    Copyright (c) 2000 XOOPS.org                           //
-//                       <http://www.xoops.org/>                             //
+//                Evoopz - Evolved Content Management System                      //
+//                    Copyright (c) 2026 Evoopz.org                           //
+//                       <https://www.evoopz.org/>                             //
 // ------------------------------------------------------------------------- //
 //  This program is free software; you can redistribute it and/or modify     //
 //  it under the terms of the GNU General Public License as published by     //
@@ -26,7 +26,7 @@
 //  ------------------------------------------------------------------------ //
 
 include "header.php";
-if ( empty($HTTP_POST_VARS['submit']) ) {
+if ( empty($_POST['submit']) ) {
 	$xoopsOption['template_main'] = 'contact_contactusform.html';
 	include XOOPS_ROOT_PATH."/header.php";
 	include_once XOOPS_ROOT_PATH."/class/xoopsformloader.php";
@@ -66,7 +66,7 @@ if ( empty($HTTP_POST_VARS['submit']) ) {
 	}
 	$adminMessage .= _CT_COMMENTS."\n";
 	$adminMessage .= "\n$usersComments\n";
-	$adminMessage .= "\n".$HTTP_SERVER_VARS['HTTP_USER_AGENT']."\n";
+	$adminMessage .= "\n".$_SERVER['HTTP_USER_AGENT']."\n";
 	$subject = $xoopsConfig['sitename']." - "._CT_CONTACTFORM;
 	$xoopsMailer =& getMailer();
 	$xoopsMailer->useMail();

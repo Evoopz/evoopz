@@ -1,9 +1,9 @@
 <?php
 // $Id: post.php,v 1.20 2003/10/03 22:50:58 okazu Exp $
 //  ------------------------------------------------------------------------ //
-//                XOOPS - PHP Content Management System                      //
-//                    Copyright (c) 2000 XOOPS.org                           //
-//                       <http://www.xoops.org/>                             //
+//                Evoopz - Evolved Content Management System                      //
+//                    Copyright (c) 2026 Evoopz.org                           //
+//                       <https://www.evoopz.org/>                             //
 //  ------------------------------------------------------------------------ //
 //  This program is free software; you can redistribute it and/or modify     //
 //  it under the terms of the GNU General Public License as published by     //
@@ -25,15 +25,15 @@
 //  Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307 USA //
 //  ------------------------------------------------------------------------ //
 // Author: Kazumi Ono (AKA onokazu)                                          //
-// URL: http://www.myweb.ne.jp/, http://www.xoops.org/, http://jp.xoops.org/ //
-// Project: The XOOPS Project                                                //
+// URL: http://www.myweb.ne.jp/, https://www.evoopz.org/, http://jp.xoops.org/ //
+// Project: The Evoopz Project                                                //
 // ------------------------------------------------------------------------- //
 
 include 'header.php';
 foreach (array('forum', 'topic_id', 'post_id', 'order', 'pid') as $getint) {
-	${$getint} = isset($HTTP_POST_VARS[$getint]) ? intval($HTTP_POST_VARS[$getint]) : 0;
+	${$getint} = isset($_POST[$getint]) ? intval($_POST[$getint]) : 0;
 }
-$viewmode = (isset($HTTP_POST_VARS['viewmode']) && $HTTP_POST_VARS['viewmode'] != 'flat') ? 'thread' : 'flat';
+$viewmode = (isset($_POST['viewmode']) && $_POST['viewmode'] != 'flat') ? 'thread' : 'flat';
 if ( empty($forum) ) {
 	redirect_header("index.php", 2, _MD_ERRORFORUM);
 	exit();
@@ -51,7 +51,7 @@ if ( empty($forum) ) {
 		$accesserror = 0;
 		if ( $xoopsUser ) {
 			if ( !$xoopsUser->isAdmin($xoopsModule->mid()) ) {
-				if ( !check_priv_forum_auth($xoopsUser->uid(), $HTTP_POST_VARS['forum'], true) ) {
+				if ( !check_priv_forum_auth($xoopsUser->uid(), $_POST['forum'], true) ) {
 					$accesserror = 1;
 				}
 			}
@@ -83,29 +83,29 @@ if ( empty($forum) ) {
 			exit();
 		}
     }
-	if ( !empty($HTTP_POST_VARS['contents_preview']) ) {
+	if ( !empty($_POST['contents_preview']) ) {
 		include XOOPS_ROOT_PATH."/header.php";
 		echo"<table width='100%' border='0' cellspacing='1' class='outer'><tr><td>";
 		$myts =& MyTextSanitizer::getInstance();
-		$p_subject = $myts->makeTboxData4Preview($HTTP_POST_VARS['subject']);
-		$nosmiley = !empty($HTTP_POST_VARS['nosmiley']) ? 1 : 0;
-		$nohtml = !empty($HTTP_POST_VARS['nohtml']) ? 1 : 0;
+		$p_subject = $myts->makeTboxData4Preview($_POST['subject']);
+		$nosmiley = !empty($_POST['nosmiley']) ? 1 : 0;
+		$nohtml = !empty($_POST['nohtml']) ? 1 : 0;
 		if ( $nosmiley && $nohtml ) {
-			$p_message = $myts->makeTareaData4Preview($HTTP_POST_VARS['message'],0,0,1);
+			$p_message = $myts->makeTareaData4Preview($_POST['message'],0,0,1);
 		} elseif ( $nohtml ) {
-			$p_message = $myts->makeTareaData4Preview($HTTP_POST_VARS['message'],0,1,1);
+			$p_message = $myts->makeTareaData4Preview($_POST['message'],0,1,1);
 		} elseif ( $nosmiley ) {
-			$p_message = $myts->makeTareaData4Preview($HTTP_POST_VARS['message'],1,0,1);
+			$p_message = $myts->makeTareaData4Preview($_POST['message'],1,0,1);
 		} else {
-			$p_message = $myts->makeTareaData4Preview($HTTP_POST_VARS['message'],1,1,1);
+			$p_message = $myts->makeTareaData4Preview($_POST['message'],1,1,1);
 		}
 		themecenterposts($p_subject,$p_message);
 		echo "<br />";
-		$subject = $myts->makeTboxData4PreviewInForm($HTTP_POST_VARS['subject']);
-		$message = $myts->makeTareaData4PreviewInForm($HTTP_POST_VARS['message']);
-		$hidden = $myts->makeTboxData4PreviewInForm($HTTP_POST_VARS['hidden']);
-        $notify = !empty($HTTP_POST_VARS['notify']) ? 1 : 0;
-		$attachsig = !empty($HTTP_POST_VARS['attachsig']) ? 1 : 0;
+		$subject = $myts->makeTboxData4PreviewInForm($_POST['subject']);
+		$message = $myts->makeTareaData4PreviewInForm($_POST['message']);
+		$hidden = $myts->makeTboxData4PreviewInForm($_POST['hidden']);
+        $notify = !empty($_POST['notify']) ? 1 : 0;
+		$attachsig = !empty($_POST['attachsig']) ? 1 : 0;
 		include 'include/forumform.inc.php';
 		echo"</td></tr></table>";
 	} else {
@@ -132,7 +132,7 @@ if ( empty($forum) ) {
 		} else {
 			$isreply = 0;
 			$isnew = 1;
-			if ( $xoopsUser && empty($HTTP_POST_VARS['noname']) ) {
+			if ( $xoopsUser && empty($_POST['noname']) ) {
 				$uid = $xoopsUser->getVar("uid");
 			} else {
 				if ( $forumdata['forum_access'] == 2 ) {
@@ -155,17 +155,17 @@ if ( empty($forum) ) {
 				$forumpost->setTopicId($topic_id);
 				$isreply = 1;
 			}
-			$forumpost->setIp($HTTP_SERVER_VARS['REMOTE_ADDR']);
+			$forumpost->setIp($_SERVER['REMOTE_ADDR']);
 			$forumpost->setUid($uid);
 		}
-		$subject = xoops_trim($HTTP_POST_VARS['subject']);
+		$subject = xoops_trim($_POST['subject']);
 		$subject = ($subject == '') ? _NOTITLE : $subject;
 		$forumpost->setSubject($subject);
-		$forumpost->setText($HTTP_POST_VARS['message']);
-		$forumpost->setNohtml($HTTP_POST_VARS['nohtml']);
-		$forumpost->setNosmiley($HTTP_POST_VARS['nosmiley']);
-		$forumpost->setIcon($HTTP_POST_VARS['icon']);
-		$forumpost->setAttachsig($HTTP_POST_VARS['attachsig']);
+		$forumpost->setText($_POST['message']);
+		$forumpost->setNohtml($_POST['nohtml']);
+		$forumpost->setNosmiley($_POST['nosmiley']);
+		$forumpost->setIcon($_POST['icon']);
+		$forumpost->setAttachsig($_POST['attachsig']);
 		if (!$postid = $forumpost->store()) {
 			include_once(XOOPS_ROOT_PATH.'/header.php');
 			xoops_error('Could not insert forum post');
@@ -178,7 +178,7 @@ if ( empty($forum) ) {
 		// RMV-NOTIFY
 		// Define tags for notification message
 		$tags = array();
-		$tags['THREAD_NAME'] = $HTTP_POST_VARS['subject'];
+		$tags['THREAD_NAME'] = $_POST['subject'];
 		$tags['THREAD_URL'] = XOOPS_URL . '/modules/' . $xoopsModule->dirname() . '/viewtopic.php?forum=' . $forum . '&post_id='.$postid.'&topic_id=' . $forumpost->topic();
 		$tags['POST_URL'] = $tags['THREAD_URL'] . '#forumpost' . $postid;
 		include_once 'include/notification.inc.php';
@@ -197,8 +197,8 @@ if ( empty($forum) ) {
 			$notification_handler->triggerEvent('global', 0, 'new_post', $tags);
 			$notification_handler->triggerEvent('forum', $forum, 'new_post', $tags);
 			$myts =& MyTextSanitizer::getInstance();
-			$tags['POST_CONTENT'] = $myts->stripSlashesGPC($HTTP_POST_VARS['message']);
-			$tags['POST_NAME'] = $myts->stripSlashesGPC($HTTP_POST_VARS['subject']);
+			$tags['POST_CONTENT'] = $myts->stripSlashesGPC($_POST['message']);
+			$tags['POST_NAME'] = $myts->stripSlashesGPC($_POST['subject']);
 			$notification_handler->triggerEvent('global', 0, 'new_fullpost', $tags);
 		}
 
@@ -206,14 +206,14 @@ if ( empty($forum) ) {
 		// appropriate event; if unchecked, then unsubscribe
 
 		if (!empty($xoopsUser) && !empty($xoopsModuleConfig['notification_enabled'])) {
-			if (!empty($HTTP_POST_VARS['notify'])) {
+			if (!empty($_POST['notify'])) {
 				$notification_handler->subscribe('thread', $forumpost->getTopicId(), 'new_post');
 			} else {
 				$notification_handler->unsubscribe('thread', $forumpost->getTopicId(), 'new_post');
 			}
 		}
 
-		if ( $HTTP_POST_VARS['viewmode'] == "flat" ) {
+		if ( $_POST['viewmode'] == "flat" ) {
 			redirect_header("viewtopic.php?topic_id=".$forumpost->topic()."&amp;post_id=".$postid."&amp;order=".$order."&amp;viewmode=flat&amp;pid=".$pid."&amp;forum=".$forum."#forumpost".$postid."",2,_MD_THANKSSUBMIT);
 			exit();
 		} else {

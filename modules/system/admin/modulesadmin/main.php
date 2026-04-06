@@ -1,9 +1,9 @@
 <?php
 // $Id: main.php,v 1.23 2003/07/08 12:38:10 okazu Exp $
 //  ------------------------------------------------------------------------ //
-//                XOOPS - PHP Content Management System                      //
-//                    Copyright (c) 2000 XOOPS.org                           //
-//                       <http://www.xoops.org/>                             //
+//                Evoopz - Evolved Content Management System                      //
+//                    Copyright (c) 2026 Evoopz.org                           //
+//                       <https://www.evoopz.org/>                             //
 //  ------------------------------------------------------------------------ //
 //  This program is free software; you can redistribute it and/or modify     //
 //  it under the terms of the GNU General Public License as published by     //
@@ -25,8 +25,8 @@
 //  Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307 USA //
 //  ------------------------------------------------------------------------ //
 // Author: Kazumi Ono (AKA onokazu)                                          //
-// URL: http://www.myweb.ne.jp/, http://www.xoops.org/, http://jp.xoops.org/ //
-// Project: The XOOPS Project                                                //
+// URL: http://www.myweb.ne.jp/, https://www.evoopz.org/, http://jp.xoops.org/ //
+// Project: The Evoopz Project                                                //
 // ------------------------------------------------------------------------- //
 
 if ( !is_object($xoopsUser) || !is_object($xoopsModule) || !$xoopsUser->isAdmin($xoopsModule->mid()) ) {
@@ -41,9 +41,9 @@ if ( isset($HTTP_POST_VARS) ) {
   	}
 }
 
-if (isset($HTTP_GET_VARS['op'])) {
-	$op = $HTTP_GET_VARS['op'];
-	$module = $HTTP_GET_VARS['module'];
+if (isset($_GET['op'])) {
+	$op = $_GET['op'];
+	$module = $_GET['module'];
 }
 
 if ( $op == "list" ) {
@@ -261,7 +261,7 @@ if ($op == 'update_ok') {
 		$deltpl =& $tplfile_handler->find('default', 'module', $module->getVar('mid'));
 		$delng = array();
 		if (is_array($deltpl)) {
-			$xoopsTpl = new XoopsTpl();
+			$xoopsTpl = new EvoopzTpl();
 			// clear cache files
 			$xoopsTpl->clear_cache(null, 'mod_'.$dirname);
 			// delete template file entry in db

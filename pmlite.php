@@ -1,9 +1,9 @@
 <?php
 // $Id: pmlite.php,v 1.9 2003/03/28 03:45:23 w4z004 Exp $
 //  ------------------------------------------------------------------------ //
-//                XOOPS - PHP Content Management System                      //
-//                    Copyright (c) 2000 XOOPS.org                           //
-//                       <http://www.xoops.org/>                             //
+//                Evoopz - Evolved Content Management System                      //
+//                    Copyright (c) 2026 Evoopz.org                           //
+//                       <https://www.evoopz.org/>                             //
 //  ------------------------------------------------------------------------ //
 //  This program is free software; you can redistribute it and/or modify     //
 //  it under the terms of the GNU General Public License as published by     //
@@ -28,12 +28,12 @@
 $xoopsOption['pagetype'] = "pmsg";
 
 include "mainfile.php";
-$reply = !empty($HTTP_GET_VARS['reply']) ? 1 : 0;
-$send = !empty($HTTP_GET_VARS['send']) ? 1 : 0;
-$send2 = !empty($HTTP_GET_VARS['send2']) ? 1 : 0;
-$to_userid = !empty($HTTP_GET_VARS['to_userid']) ? intval($HTTP_GET_VARS['to_userid']) : 0;
-$msg_id = !empty($HTTP_GET_VARS['msg_id']) ? intval($HTTP_GET_VARS['msg_id']) : 0;
-if ( empty($HTTP_GET_VARS['refresh'] ) && isset($HTTP_POST_VARS['op']) && $HTTP_POST_VARS['op'] != "submit" ) {
+$reply = !empty($_GET['reply']) ? 1 : 0;
+$send = !empty($_GET['send']) ? 1 : 0;
+$send2 = !empty($_GET['send2']) ? 1 : 0;
+$to_userid = !empty($_GET['to_userid']) ? intval($_GET['to_userid']) : 0;
+$msg_id = !empty($_GET['msg_id']) ? intval($_GET['msg_id']) : 0;
+if ( empty($_GET['refresh'] ) && isset($_POST['op']) && $_POST['op'] != "submit" ) {
 	$jump = "pmlite.php?refresh=".time()."";
 	if ( $send == 1 ) {
 		$jump .= "&amp;send=".$send."";
@@ -49,8 +49,8 @@ if ( empty($HTTP_GET_VARS['refresh'] ) && isset($HTTP_POST_VARS['op']) && $HTTP_
 xoops_header();
 if ($xoopsUser) {
 	$myts =& MyTextSanitizer::getInstance();
-	if (isset($HTTP_POST_VARS['op']) && $HTTP_POST_VARS['op'] == "submit") {
-		$res = $xoopsDB->query("SELECT COUNT(*) FROM ".$xoopsDB->prefix("users")." WHERE uid=".intval($HTTP_POST_VARS['to_userid'])."");
+	if (isset($_POST['op']) && $_POST['op'] == "submit") {
+		$res = $xoopsDB->query("SELECT COUNT(*) FROM ".$xoopsDB->prefix("users")." WHERE uid=".intval($_POST['to_userid'])."");
         	list($count) = $xoopsDB->fetchRow($res);
         	if ($count != 1) {
 			echo "<br /><br /><div><h4>"._PM_USERNOEXIST."<br />";
@@ -59,9 +59,9 @@ if ($xoopsUser) {
 		} else {
 			$pm_handler =& xoops_gethandler('privmessage');
 			$pm =& $pm_handler->create();
-			$pm->setVar("subject", $HTTP_POST_VARS['subject']);
-			$pm->setVar("msg_text", $HTTP_POST_VARS['message']);
-			$pm->setVar("to_userid", $HTTP_POST_VARS['to_userid']);
+			$pm->setVar("subject", $_POST['subject']);
+			$pm->setVar("msg_text", $_POST['message']);
+			$pm->setVar("to_userid", $_POST['to_userid']);
 			$pm->setVar("from_userid", $xoopsUser->getVar("uid"));
 			if (!$pm_handler->insert($pm)) {
 				echo $pm->getHtmlErrors();

@@ -1,9 +1,9 @@
 <?php
 // $Id: ratefile.php,v 1.9 2003/03/27 12:11:05 w4z004 Exp $
 //  ------------------------------------------------------------------------ //
-//                XOOPS - PHP Content Management System                      //
-//                    Copyright (c) 2000 XOOPS.org                           //
-//                       <http://www.xoops.org/>                             //
+//                Evoopz - Evolved Content Management System                      //
+//                    Copyright (c) 2026 Evoopz.org                           //
+//                       <https://www.evoopz.org/>                             //
 // ------------------------------------------------------------------------- //
 //  This program is free software; you can redistribute it and/or modify     //
 //  it under the terms of the GNU General Public License as published by     //
@@ -29,7 +29,7 @@ include "header.php";
 include_once XOOPS_ROOT_PATH."/class/module.errorhandler.php";
 $myts =& MyTextSanitizer::getInstance(); // MyTextSanitizer object
 
-if(!empty($HTTP_POST_VARS['submit'])) {
+if(!empty($_POST['submit'])) {
 	$eh = new ErrorHandler; //ErrorHandler object
 	if(empty($xoopsUser)){
 		$ratinguser = 0;
@@ -40,9 +40,9 @@ if(!empty($HTTP_POST_VARS['submit'])) {
 	//Make sure only 1 anonymous from an IP in a single day.
 	$anonwaitdays = 1;
 	$ip = getenv("REMOTE_ADDR");
-	$lid = intval($HTTP_POST_VARS['lid']);
-	$cid = intval($HTTP_POST_VARS['cid']);
-	$rating = intval($HTTP_POST_VARS['rating']);
+	$lid = intval($_POST['lid']);
+	$cid = intval($_POST['cid']);
+	$rating = intval($_POST['rating']);
 
 	// Check if Rating is Null
 	if ($rating=="--") {
@@ -97,7 +97,7 @@ if(!empty($HTTP_POST_VARS['submit'])) {
 
 	$xoopsOption['template_main'] = 'mydownloads_ratefile.html';
     include XOOPS_ROOT_PATH."/header.php";
-    $lid = intval($HTTP_GET_VARS['lid']);
+    $lid = intval($_GET['lid']);
     $result=$xoopsDB->query("SELECT title FROM ".$xoopsDB->prefix("mydownloads_downloads")." WHERE lid=$lid");
     list($title) = $xoopsDB->fetchRow($result);
     $title = $myts->makeTboxData4Show($title);

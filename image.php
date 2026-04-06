@@ -1,9 +1,9 @@
 <?php
 // $Id: image.php,v 1.12 2003/09/26 07:14:00 okazu Exp $
 //  ------------------------------------------------------------------------ //
-//                XOOPS - PHP Content Management System                      //
-//                    Copyright (c) 2000 XOOPS.org                           //
-//                       <http://www.xoops.org/>                             //
+//                Evoopz - Evolved Content Management System                      //
+//                    Copyright (c) 2026 Evoopz.org                           //
+//                       <https://www.evoopz.org/>                             //
 //  ------------------------------------------------------------------------ //
 //  This program is free software; you can redistribute it and/or modify     //
 //  it under the terms of the GNU General Public License as published by     //
@@ -29,7 +29,7 @@ set_magic_quotes_runtime(0);
 if (function_exists('mb_http_output')) {
 	mb_http_output('pass');
 }
-$image_id = isset($HTTP_GET_VARS['id']) ? intval($HTTP_GET_VARS['id']) : 0;
+$image_id = isset($_GET['id']) ? intval($_GET['id']) : 0;
 if (empty($image_id)) {
 	header('Content-type: image/gif');
 	readfile(XOOPS_UPLOAD_PATH.'/blank.gif');

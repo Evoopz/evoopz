@@ -1,9 +1,9 @@
 <?php
 // $Id: userinfo.php,v 1.12 2003/09/30 03:05:14 okazu Exp $
 //  ------------------------------------------------------------------------ //
-//                XOOPS - PHP Content Management System                      //
-//                    Copyright (c) 2000 XOOPS.org                           //
-//                       <http://www.xoops.org/>                             //
+//                Evoopz - Evolved Content Management System                      //
+//                    Copyright (c) 2026 Evoopz.org                           //
+//                       <https://www.evoopz.org/>                             //
 //  ------------------------------------------------------------------------ //
 //  This program is free software; you can redistribute it and/or modify     //
 //  it under the terms of the GNU General Public License as published by     //
@@ -29,7 +29,7 @@ $xoopsOption['pagetype'] = 'user';
 include 'mainfile.php';
 include_once XOOPS_ROOT_PATH.'/class/module.textsanitizer.php';
 
-$uid = intval($HTTP_GET_VARS['uid']);
+$uid = intval($_GET['uid']);
 if ($uid <= 0) {
 	redirect_header('index.php', 3, _US_SELECTNG);
 	exit();

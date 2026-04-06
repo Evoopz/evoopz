@@ -1,9 +1,9 @@
 <?php
 // $Id: viewcat.php,v 1.14 2003/06/23 02:27:25 okazu Exp $
 //  ------------------------------------------------------------------------ //
-//                XOOPS - PHP Content Management System                      //
-//                    Copyright (c) 2000 XOOPS.org                           //
-//                       <http://www.xoops.org/>                             //
+//                Evoopz - Evolved Content Management System                      //
+//                    Copyright (c) 2026 Evoopz.org                           //
+//                       <https://www.evoopz.org/>                             //
 // ------------------------------------------------------------------------- //
 //  This program is free software; you can redistribute it and/or modify     //
 //  it under the terms of the GNU General Public License as published by     //
@@ -31,20 +31,20 @@ $xoopsOption['template_main'] = 'mydownloads_viewcat.html';
 $myts =& MyTextSanitizer::getInstance();// MyTextSanitizer object
 $mytree = new XoopsTree($xoopsDB->prefix("mydownloads_cat"),"cid","pid");
 
-$cid = intval($HTTP_GET_VARS['cid']);
+$cid = intval($_GET['cid']);
 include XOOPS_ROOT_PATH."/header.php";
 
-if (isset($HTTP_GET_VARS['show']) && $HTTP_GET_VARS['show']!="") {
-	$show = intval($HTTP_GET_VARS['show']);
+if (isset($_GET['show']) && $_GET['show']!="") {
+	$show = intval($_GET['show']);
 } else {
 	$show = $xoopsModuleConfig['perpage'];
 }
-$min = isset($HTTP_GET_VARS['min']) ? intval($HTTP_GET_VARS['min']) : 0;
+$min = isset($_GET['min']) ? intval($_GET['min']) : 0;
 if (!isset($max)) {
 	$max = $min + $show;
 }
-if(isset($HTTP_GET_VARS['orderby'])) {
-	$orderby = convertorderbyin($HTTP_GET_VARS['orderby']);
+if(isset($_GET['orderby'])) {
+	$orderby = convertorderbyin($_GET['orderby']);
 } else {
 	$orderby = "title ASC";
 }

@@ -1,9 +1,9 @@
 <?php
 // $Id: edituser.php,v 1.18 2003/09/26 14:26:05 okazu Exp $
 //  ------------------------------------------------------------------------ //
-//                XOOPS - PHP Content Management System                      //
-//                    Copyright (c) 2000 XOOPS.org                           //
-//                       <http://www.xoops.org/>                             //
+//                Evoopz - Evolved Content Management System                      //
+//                    Copyright (c) 2026 Evoopz.org                           //
+//                       <https://www.evoopz.org/>                             //
 //  ------------------------------------------------------------------------ //
 //  This program is free software; you can redistribute it and/or modify     //
 //  it under the terms of the GNU General Public License as published by     //
@@ -43,8 +43,8 @@ if (isset($HTTP_POST_VARS)) {
 		${$k} =  $v;
 	}
 }
-if (isset($HTTP_GET_VARS['op'])) {
-	$op =  $HTTP_GET_VARS['op'];
+if (isset($_GET['op'])) {
+	$op =  $_GET['op'];
 }
 $config_handler =& xoops_gethandler('config');
 $xoopsConfigUser =& $config_handler->getConfigsByCat(XOOPS_CONF_USER);
@@ -182,7 +182,7 @@ if ($op == 'editprofile') {
 	$notify_mode_select = new XoopsFormSelect(_NOT_NOTIFYMODE, 'notify_mode', $xoopsUser->getVar('notify_mode'));
 	$notify_mode_select->addOptionArray(array(XOOPS_NOTIFICATION_MODE_SENDALWAYS=>_NOT_MODE_SENDALWAYS, XOOPS_NOTIFICATION_MODE_SENDONCETHENDELETE=>_NOT_MODE_SENDONCE, XOOPS_NOTIFICATION_MODE_SENDONCETHENWAIT=>_NOT_MODE_SENDONCEPERLOGIN));
 	$bio_tarea = new XoopsFormTextArea(_US_EXTRAINFO, 'bio', $xoopsUser->getVar('bio', 'E'));
-	$cookie_radio_value = empty($HTTP_COOKIE_VARS[$xoopsConfig['usercookie']]) ? 0 : 1;
+	$cookie_radio_value = empty($_COOKIE[$xoopsConfig['usercookie']]) ? 0 : 1;
 	$cookie_radio = new XoopsFormRadioYN(_US_USECOOKIE, 'usecookie', $cookie_radio_value, _YES, _NO);
 	$pwd_text = new XoopsFormPassword('', 'pass', 10, 32);
 	$pwd_text2 = new XoopsFormPassword('', 'vpass', 10, 32);
@@ -269,7 +269,7 @@ if ($op == 'avatarupload') {
 	if ($xoopsConfigUser['avatar_allow_upload'] == 1 && $xoopsUser->getVar('posts') >= $xoopsConfigUser['avatar_minposts']) {
 		include_once XOOPS_ROOT_PATH.'/class/uploader.php';
 		$uploader = new XoopsMediaUploader(XOOPS_UPLOAD_PATH, array('image/gif', 'image/jpeg', 'image/pjpeg', 'image/x-png', 'image/png'), $xoopsConfigUser['avatar_maxsize'], $xoopsConfigUser['avatar_width'], $xoopsConfigUser['avatar_height']);
-		if ($uploader->fetchMedia($HTTP_POST_VARS['xoops_upload_file'][0])) {
+		if ($uploader->fetchMedia($_POST['xoops_upload_file'][0])) {
 			$uploader->setPrefix('cavt');
 			if ($uploader->upload()) {
 				$avt_handler =& xoops_gethandler('avatar');

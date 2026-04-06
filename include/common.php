@@ -69,7 +69,7 @@ if (!defined("XOOPS_MAINFILE_INCLUDED")) {
 
     // #################### Connect to DB ##################
 	require_once XOOPS_ROOT_PATH.'/class/database/databasefactory.php';
-	if ($HTTP_SERVER_VARS['REQUEST_METHOD'] != 'POST' || !xoops_refcheck(XOOPS_DB_CHKREF)) {
+	if ($_SERVER['REQUEST_METHOD'] != 'POST' || !xoops_refcheck(XOOPS_DB_CHKREF)) {
 		define('XOOPS_DB_PROXY', 1);
 	}
 	$xoopsDB =& XoopsDatabaseFactory::getDatabaseConnection();
@@ -96,9 +96,9 @@ if (!defined("XOOPS_MAINFILE_INCLUDED")) {
 		$xoopsErrorHandler->activate(false);
 	}
 
-	if ($xoopsConfig['enable_badips'] == 1 && isset($HTTP_SERVER_VARS['REMOTE_ADDR']) && $HTTP_SERVER_VARS['REMOTE_ADDR'] != '') {
+	if ($xoopsConfig['enable_badips'] == 1 && isset($_SERVER['REMOTE_ADDR']) && $_SERVER['REMOTE_ADDR'] != '') {
 		foreach ($xoopsConfig['bad_ips'] as $bi) {
-			if (!empty($bi) && preg_match("/".$bi."/", $HTTP_SERVER_VARS['REMOTE_ADDR'])) {
+			if (!empty($bi) && preg_match("/".$bi."/", $_SERVER['REMOTE_ADDR'])) {
 				exit();
 			}
 		}
@@ -140,11 +140,11 @@ if (!defined("XOOPS_MAINFILE_INCLUDED")) {
 	$xoopsUserIsAdmin = false;
 	$member_handler =& xoops_gethandler('member');
 	$sess_handler =& xoops_gethandler('session');
-	if ($xoopsConfig['use_ssl'] && isset($HTTP_POST_VARS[$xoopsConfig['sslpost_name']]) && $HTTP_POST_VARS[$xoopsConfig['sslpost_name']] != '') {
-		session_id($HTTP_POST_VARS[$xoopsConfig['sslpost_name']]);
+	if ($xoopsConfig['use_ssl'] && isset($_POST[$xoopsConfig['sslpost_name']]) && $_POST[$xoopsConfig['sslpost_name']] != '') {
+		session_id($_POST[$xoopsConfig['sslpost_name']]);
 	} elseif ($xoopsConfig['use_mysession'] && $xoopsConfig['session_name'] != '') {
-		if (isset($HTTP_COOKIE_VARS[$xoopsConfig['session_name']])) {
-			session_id($HTTP_COOKIE_VARS[$xoopsConfig['session_name']]);
+		if (isset($_COOKIE[$xoopsConfig['session_name']])) {
+			session_id($_COOKIE[$xoopsConfig['session_name']]);
 		} else {
 			// no custom session cookie set, destroy session if any
 			$HTTP_SESSION_VARS = array();
@@ -158,10 +158,10 @@ if (!defined("XOOPS_MAINFILE_INCLUDED")) {
 	session_start();
 
 	//autologin
-	//if(empty($HTTP_SESSION_VARS['xoopsUserId']) && isset($HTTP_COOKIE_VARS['autologin_uname']) && isset($HTTP_COOKIE_VARS['autologin_pass'])) {
+	//if(empty($_SESSION['xoopsUserId']) && isset($_COOKIE['autologin_uname']) && isset($_COOKIE['autologin_pass'])) {
 	//	$myts =& MyTextSanitizer::getInstance();
-	//	$uname = $myts->stripSlashesGPC($HTTP_COOKIE_VARS['autologin_uname']);
-	//	$pass = $myts->stripSlashesGPC($HTTP_COOKIE_VARS['autologin_pass']);
+	//	$uname = $myts->stripSlashesGPC($_COOKIE['autologin_uname']);
+	//	$pass = $myts->stripSlashesGPC($_COOKIE['autologin_pass']);
 	//	$myts =& MyTextsanitizer::getInstance();
 	//	$user =& $member_handler->loginUserMd5(addslashes($uname), addslashes($pass));
 	//	if (false != $user && $user->getVar('level') > 0) {
@@ -170,8 +170,8 @@ if (!defined("XOOPS_MAINFILE_INCLUDED")) {
 	//		if (!$member_handler->insertUser($user, true)) {
 	//		}
 			//$HTTP_SESSION_VARS = array();
-	//		$HTTP_SESSION_VARS['xoopsUserId'] = $user->getVar('uid');
-	//		$HTTP_SESSION_VARS['xoopsUserGroups'] = $user->getGroups();
+	//		$_SESSION['xoopsUserId'] = $user->getVar('uid');
+	//		$_SESSION['xoopsUserGroups'] = $user->getGroups();
 			// update autologin cookies
 	//		$expire = time() + $xoopsConfig['session_expire'] * 60 ;
 	//		setcookie('autologin_uname', $uname, $expire, '/', '', 0);
@@ -182,8 +182,8 @@ if (!defined("XOOPS_MAINFILE_INCLUDED")) {
 	//	}
 	//}
 
-	if (!empty($HTTP_SESSION_VARS['xoopsUserId'])) {
-		$xoopsUser =& $member_handler->getUser($HTTP_SESSION_VARS['xoopsUserId']);
+	if (!empty($_SESSION['xoopsUserId'])) {
+		$xoopsUser =& $member_handler->getUser($_SESSION['xoopsUserId']);
 		if (!is_object($xoopsUser)) {
 			$xoopsUser = '';
 			$HTTP_SESSION_VARS = array();
@@ -191,15 +191,15 @@ if (!defined("XOOPS_MAINFILE_INCLUDED")) {
 			if ($xoopsConfig['use_mysession'] && $xoopsConfig['session_name'] != '') {
 				setcookie($xoopsConfig['session_name'], session_id(), time()+(60*$xoopsConfig['session_expire']), '/',  '', 0);
 			}
-			$xoopsUser->setGroups($HTTP_SESSION_VARS['xoopsUserGroups']);
+			$xoopsUser->setGroups($_SESSION['xoopsUserGroups']);
 			$xoopsUserIsAdmin = $xoopsUser->isAdmin();
 		}
 	}
-	if ( isset( $HTTP_POST_VARS['xoops_theme_select'] ) && in_array( $HTTP_POST_VARS['xoops_theme_select'], $xoopsConfig['theme_set_allowed'] ) ) {
-		$xoopsConfig['theme_set'] = $HTTP_POST_VARS['xoops_theme_select'];
-		$HTTP_SESSION_VARS['xoopsUserTheme'] = $HTTP_POST_VARS['xoops_theme_select'];
-	} elseif (isset($HTTP_SESSION_VARS['xoopsUserTheme']) && in_array($HTTP_SESSION_VARS['xoopsUserTheme'], $xoopsConfig['theme_set_allowed'])) {
-		$xoopsConfig['theme_set'] = $HTTP_SESSION_VARS['xoopsUserTheme'];
+	if ( isset( $_POST['xoops_theme_select'] ) && in_array( $_POST['xoops_theme_select'], $xoopsConfig['theme_set_allowed'] ) ) {
+		$xoopsConfig['theme_set'] = $_POST['xoops_theme_select'];
+		$_SESSION['xoopsUserTheme'] = $_POST['xoops_theme_select'];
+	} elseif (isset($_SESSION['xoopsUserTheme']) && in_array($_SESSION['xoopsUserTheme'], $xoopsConfig['theme_set_allowed'])) {
+		$xoopsConfig['theme_set'] = $_SESSION['xoopsUserTheme'];
 	}
 
 	if ($xoopsConfig['closesite'] == 1) {
@@ -211,13 +211,13 @@ if (!defined("XOOPS_MAINFILE_INCLUDED")) {
 					break;
 				}
 			}
-		} elseif (!empty($HTTP_POST_VARS['xoops_login'])) {
+		} elseif (!empty($_POST['xoops_login'])) {
 			include_once XOOPS_ROOT_PATH.'/include/checklogin.php';
 			exit();
 		}
 		if (!$allowed) {
 			include_once XOOPS_ROOT_PATH.'/class/template.php';
-			$xoopsTpl = new XoopsTpl();
+			$xoopsTpl = new EvoopzTpl();
 			$xoopsTpl->assign(array('sitename' => $xoopsConfig['sitename'], 'xoops_themecss' => xoops_getcss(), 'xoops_imageurl' => XOOPS_THEME_URL.'/'.$xoopsConfig['theme_set'].'/', 'lang_login' => _LOGIN, 'lang_username' => _USERNAME, 'lang_password' => _PASSWORD, 'lang_siteclosemsg' => $xoopsConfig['closesite_text']));
 			$xoopsTpl->xoops_setCaching(1);
 			$xoopsTpl->display('db:system_siteclosed.html');
@@ -231,7 +231,7 @@ if (!defined("XOOPS_MAINFILE_INCLUDED")) {
 		$xoopsRequestUri = (!$sn = xoops_getenv('SCRIPT_NAME')) ? getenv('REQUEST_URI') : $sn;
 	}
 	if (file_exists('./xoops_version.php')) {
-		$url_arr = explode('/', str_replace(str_replace('https://', 'http://', XOOPS_URL.'/modules/'), '', 'http://'.$HTTP_SERVER_VARS['HTTP_HOST'].$xoopsRequestUri));
+		$url_arr = explode('/', str_replace(str_replace('https://', 'http://', XOOPS_URL.'/modules/'), '', 'http://'.$_SERVER['HTTP_HOST'].$xoopsRequestUri));
 		$module_handler =& xoops_gethandler('module');
 		$xoopsModule =& $module_handler->getByDirname($url_arr[0]);
 		unset($url_arr);

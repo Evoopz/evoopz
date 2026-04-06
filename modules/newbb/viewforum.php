@@ -1,9 +1,9 @@
 <?php
 // $Id: viewforum.php,v 1.14 2003/07/18 07:56:08 okazu Exp $
 //  ------------------------------------------------------------------------ //
-//                XOOPS - PHP Content Management System                      //
-//                    Copyright (c) 2000 XOOPS.org                           //
-//                       <http://www.xoops.org/>                             //
+//                Evoopz - Evolved Content Management System                      //
+//                    Copyright (c) 2026 Evoopz.org                           //
+//                       <https://www.evoopz.org/>                             //
 //  ------------------------------------------------------------------------ //
 //  This program is free software; you can redistribute it and/or modify     //
 //  it under the terms of the GNU General Public License as published by     //
@@ -25,13 +25,13 @@
 //  Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307 USA //
 //  ------------------------------------------------------------------------ //
 // Author: Kazumi Ono (AKA onokazu)                                          //
-// URL: http://www.myweb.ne.jp/, http://www.xoops.org/, http://jp.xoops.org/ //
-// Project: The XOOPS Project                                                //
+// URL: http://www.myweb.ne.jp/, https://www.evoopz.org/, http://jp.xoops.org/ //
+// Project: The Evoopz Project                                                //
 // ------------------------------------------------------------------------- //
 
 include "header.php";
 
-$forum = intval($HTTP_GET_VARS['forum']);
+$forum = intval($_GET['forum']);
 if ( $forum < 1 ) {
 	redirect_header("index.php", 2, _MD_ERRORFORUM);
 	exit();
@@ -127,10 +127,10 @@ $xoopsTpl->assign('forum_moderators', $forum_moderators);
 
 
 $sel_sort_array = array("t.topic_title"=>_MD_TOPICTITLE, "t.topic_replies"=>_MD_NUMBERREPLIES, "u.uname"=>_MD_TOPICPOSTER, "t.topic_views"=>_MD_VIEWS, "p.post_time"=>_MD_LASTPOSTTIME);
-if ( !isset($HTTP_GET_VARS['sortname']) || !in_array($HTTP_GET_VARS['sortname'], array_keys($sel_sort_array)) ) {
+if ( !isset($_GET['sortname']) || !in_array($_GET['sortname'], array_keys($sel_sort_array)) ) {
 	$sortname = "p.post_time";
 } else {
-	$sortname = $HTTP_GET_VARS['sortname'];
+	$sortname = $_GET['sortname'];
 }
 
 $xoopsTpl->assign('lang_sortby', _MD_SORTEDBY);
@@ -144,7 +144,7 @@ $forum_selection_sort .= '</select>';
 // assign to template
 $xoopsTpl->assign('forum_selection_sort', $forum_selection_sort);
 
-$sortorder = (!isset($HTTP_GET_VARS['sortorder']) || $HTTP_GET_VARS['sortorder'] != "ASC") ? "DESC" : "ASC";
+$sortorder = (!isset($_GET['sortorder']) || $_GET['sortorder'] != "ASC") ? "DESC" : "ASC";
 $forum_selection_order = '<select name="sortorder">';
 $forum_selection_order .= '<option value="ASC"'.(($sortorder == "ASC") ? ' selected="selected"' : '').'>'._MD_ASCENDING.'</option>';
 $forum_selection_order .= '<option value="DESC"'.(($sortorder == "DESC") ? ' selected="selected"' : '').'>'._MD_DESCENDING.'</option>';
@@ -153,7 +153,7 @@ $forum_selection_order .= '</select>';
 // assign to template
 $xoopsTpl->assign('forum_selection_order', $forum_selection_order);
 
-$sortsince = !empty($HTTP_GET_VARS['sortsince']) ? intval($HTTP_GET_VARS['sortsince']) : 100;
+$sortsince = !empty($_GET['sortsince']) ? intval($_GET['sortsince']) : 100;
 $sel_since_array = array(1, 2, 5, 10, 20, 30, 40, 60, 75, 100);
 $forum_selection_since = '<select name="sortsince">';
 foreach ($sel_since_array as $sort_since_v) {
@@ -183,7 +183,7 @@ $xoopsTpl->assign('h_date_link', "viewforum.php?forum=$forum&amp;sortname=p.post
 $xoopsTpl->assign('lang_date', _MD_DATE);
 
 $startdate = time() - (86400* $sortsince);
-$start = !empty($HTTP_GET_VARS['start']) ? intval($HTTP_GET_VARS['start']) : 0;
+$start = !empty($_GET['start']) ? intval($_GET['start']) : 0;
 
 $sql = 'SELECT t.*, u.uname, u2.uname as last_poster, p.post_time as last_post_time, p.icon FROM '.$xoopsDB->prefix("bb_topics").' t LEFT JOIN '.$xoopsDB->prefix('users').' u ON u.uid = t.topic_poster LEFT JOIN '.$xoopsDB->prefix('bb_posts').' p ON p.post_id = t.topic_last_post_id LEFT JOIN '.$xoopsDB->prefix('users').' u2 ON  u2.uid = p.uid WHERE t.forum_id = '.$forum.' AND (p.post_time > '.$startdate.' OR t.topic_sticky=1) ORDER BY topic_sticky DESC, '.$sortname.' '.$sortorder;
 if ( !$result = $xoopsDB->query($sql,$forumdata['topics_per_page'],$start) ) {
@@ -192,7 +192,7 @@ if ( !$result = $xoopsDB->query($sql,$forumdata['topics_per_page'],$start) ) {
 }
 
 // Read topic 'lastread' times from cookie, if exists
-$topic_lastread = !empty($HTTP_COOKIE_VARS['newbb_topic_lastread']) ? unserialize($HTTP_COOKIE_VARS['newbb_topic_lastread']) : array();
+$topic_lastread = !empty($_COOKIE['newbb_topic_lastread']) ? unserialize($_COOKIE['newbb_topic_lastread']) : array();
 while ( $myrow = $xoopsDB->fetchArray($result) ) {
 
  	if ( empty($myrow['last_poster']) ) {

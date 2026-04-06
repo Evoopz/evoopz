@@ -1,9 +1,9 @@
 <?php
 // $Id: index.php,v 1.6 2003/03/10 19:26:46 okazu Exp $
 //  ------------------------------------------------------------------------ //
-//                XOOPS - PHP Content Management System                      //
-//                    Copyright (c) 2000 XOOPS.org                           //
-//                       <http://www.xoops.org/>                             //
+//                Evoopz - Evolved Content Management System                      //
+//                    Copyright (c) 2026 Evoopz.org                           //
+//                       <https://www.evoopz.org/>                             //
 //  ------------------------------------------------------------------------ //
 //  This program is free software; you can redistribute it and/or modify     //
 //  it under the terms of the GNU General Public License as published by     //
@@ -25,7 +25,7 @@
 //  Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307 USA //
 //  ------------------------------------------------------------------------ //
 // Author: Raul Recio (AKA UNFOR)                                            //
-// Project: The XOOPS Project                                                //
+// Project: The Evoopz Project                                                //
 // ------------------------------------------------------------------------- //
 
 include '../../../include/cp_header.php';
@@ -274,10 +274,10 @@ foreach ($HTTP_POST_VARS as $k => $v) {
 	${$k} = $v;
 }
 
-if (isset($HTTP_GET_VARS['op'])) {
-	$op = $HTTP_GET_VARS['op'];
-	if (isset($HTTP_GET_VARS['id'])) {
-		$id = intval($HTTP_GET_VARS['id']);
+if (isset($_GET['op'])) {
+	$op = $_GET['op'];
+	if (isset($_GET['id'])) {
+		$id = intval($_GET['id']);
 	}
 }
 switch ($op) {

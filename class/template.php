@@ -1,9 +1,9 @@
 <?php
 // $Id: template.php,v 1.20 2003/07/08 12:38:08 okazu Exp $
 //  ------------------------------------------------------------------------ //
-//                XOOPS - PHP Content Management System                      //
-//                    Copyright (c) 2000 XOOPS.org                           //
-//                       <http://www.xoops.org/>                             //
+//                Evoopz - Evolved Content Management System                      //
+//                    Copyright (c) 2026 Evoopz.org                           //
+//                       <https://www.evoopz.org/>                             //
 //  ------------------------------------------------------------------------ //
 //  This program is free software; you can redistribute it and/or modify     //
 //  it under the terms of the GNU General Public License as published by     //
@@ -25,8 +25,8 @@
 //  Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307 USA //
 //  ------------------------------------------------------------------------ //
 // Author: Kazumi Ono (AKA onokazu)                                          //
-// URL: http://www.myweb.ne.jp/, http://www.xoops.org/, http://jp.xoops.org/ //
-// Project: The XOOPS Project                                                //
+// URL: http://www.myweb.ne.jp/, https://www.evoopz.org/, http://jp.xoops.org/ //
+// Project: The Evoopz Project                                                //
 // ------------------------------------------------------------------------- //
 
 if (!defined('SMARTY_DIR')) {
@@ -225,7 +225,7 @@ function xoops_template_create ($resource_type, $resource_name, &$template_sourc
  **/
 function xoops_template_touch($tpl_id, $clear_old = true)
 {
-	$tpl = new XoopsTpl();
+	$tpl = new EvoopzTpl();
 	$tpl->force_compile = true;
 	$tplfile_handler =& xoops_gethandler('tplfile');
 	$tplfile =& $tplfile_handler->get($tpl_id);
@@ -252,7 +252,7 @@ function xoops_template_clear_module_cache($mid)
 	$block_arr =& XoopsBlock::getByModule($mid);
 	$count = count($block_arr);
 	if ($count > 0) {
-		$xoopsTpl = new XoopsTpl();	
+		$xoopsTpl = new EvoopzTpl();	
 		$xoopsTpl->xoops_setCaching(2);
 		for ($i = 0; $i < $count; $i++) {
 			if ($block_arr[$i]->getVar('template') != '') {

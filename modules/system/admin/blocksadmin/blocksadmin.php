@@ -1,9 +1,9 @@
 <?php
 // $Id: blocksadmin.php,v 1.20 2003/10/02 07:16:46 okazu Exp $
 //  ------------------------------------------------------------------------ //
-//                XOOPS - PHP Content Management System                      //
-//                    Copyright (c) 2000 XOOPS.org                           //
-//                       <http://www.xoops.org/>                             //
+//                Evoopz - Evolved Content Management System                      //
+//                    Copyright (c) 2026 Evoopz.org                           //
+//                       <https://www.evoopz.org/>                             //
 //  ------------------------------------------------------------------------ //
 //  This program is free software; you can redistribute it and/or modify     //
 //  it under the terms of the GNU General Public License as published by     //
@@ -25,8 +25,8 @@
 //  Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307 USA //
 //  ------------------------------------------------------------------------ //
 // Author: Kazumi Ono (AKA onokazu)                                          //
-// URL: http://www.myweb.ne.jp/, http://www.xoops.org/, http://jp.xoops.org/ //
-// Project: The XOOPS Project                                                //
+// URL: http://www.myweb.ne.jp/, https://www.evoopz.org/, http://jp.xoops.org/ //
+// Project: The Evoopz Project                                                //
 // ------------------------------------------------------------------------- //
 
 if ( !is_object($xoopsUser) || !is_object($xoopsModule) || !$xoopsUser->isAdmin($xoopsModule->mid()) ) {
@@ -41,9 +41,9 @@ if ( $xoopsUser->isAdmin($xoopsModule->mid()) ) {
 		global $xoopsUser, $xoopsConfig, $HTTP_GET_VARS;
 		include_once XOOPS_ROOT_PATH.'/class/xoopslists.php';
 		//OpenTable();
-		$selmod = isset($HTTP_GET_VARS['selmod']) ? intval($HTTP_GET_VARS['selmod']) : 0;
-		$selvis = isset($HTTP_GET_VARS['selvis']) ? intval($HTTP_GET_VARS['selvis']) : 2;
-		$selgrp = isset($HTTP_GET_VARS['selgrp']) ? intval($HTTP_GET_VARS['selgrp']) : XOOPS_GROUP_USERS;
+		$selmod = isset($_GET['selmod']) ? intval($_GET['selmod']) : 0;
+		$selvis = isset($_GET['selvis']) ? intval($_GET['selvis']) : 2;
+		$selgrp = isset($_GET['selgrp']) ? intval($_GET['selgrp']) : XOOPS_GROUP_USERS;
 		echo "
 		<h4 style='text-align:left;'>"._AM_BADMIN."</h4>";
 		echo '<form action="admin.php" method="get">';
@@ -54,7 +54,7 @@ if ( $xoopsUser->isAdmin($xoopsModule->mid()) ) {
 		$module_list =& $module_handler->getList($criteria);
 		$toponlyblock = false;
 		$module_list[-1] = _AM_TOPPAGE;
-		$selmod = isset($HTTP_GET_VARS['selmod']) ? intval($HTTP_GET_VARS['selmod']) : -1;
+		$selmod = isset($_GET['selmod']) ? intval($_GET['selmod']) : -1;
 		ksort($module_list);
 		foreach ($module_list as $k => $v) {
 			$sel = '';
@@ -286,7 +286,7 @@ if ( $xoopsUser->isAdmin($xoopsModule->mid()) ) {
 				$db->query($sql);
 			}
 			include_once XOOPS_ROOT_PATH.'/class/template.php';
-			$xoopsTpl = new XoopsTpl();
+			$xoopsTpl = new EvoopzTpl();
 			$xoopsTpl->xoops_setCaching(2);
 			if ($myblock->getVar('template') != '') {
 				if ($xoopsTpl->is_cached('db:'.$myblock->getVar('template'))) {

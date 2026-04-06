@@ -1,9 +1,9 @@
 <?php
 // $Id: join.php,v 1.9 2003/07/03 17:46:35 okazu Exp $
 //  ------------------------------------------------------------------------ //
-//                XOOPS - PHP Content Management System                      //
-//                    Copyright (c) 2000 XOOPS.org                           //
-//                       <http://www.xoops.org/>                             //
+//                Evoopz - Evolved Content Management System                      //
+//                    Copyright (c) 2026 Evoopz.org                           //
+//                       <https://www.evoopz.org/>                             //
 //  ------------------------------------------------------------------------ //
 //  This program is free software; you can redistribute it and/or modify     //
 //  it under the terms of the GNU General Public License as published by     //
@@ -25,7 +25,7 @@
 //  Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307 USA //
 // ------------------------------------------------------------------------- //
 // Author: Raul Recio (AKA UNFOR)                                            //
-// Project: The XOOPS Project                                                //
+// Project: The Evoopz Project                                                //
 // ------------------------------------------------------------------------- //
 
 include "header.php";
@@ -33,7 +33,7 @@ $xoopsOption['template_main'] = 'xoopspartners_join.html';
 include XOOPS_ROOT_PATH."/header.php";
 $myts =& MyTextSanitizer::getInstance();
 if ( $xoopsUser ){
-	if ( $HTTP_POST_VARS['op'] == "sendMail" ) {
+	if ( $_POST['op'] == "sendMail" ) {
 		extract($HTTP_POST_VARS);
 		include XOOPS_ROOT_PATH."/class/xoopsmailer.php";
 		if ( empty($title) or empty($url) or empty($description) or $url == "http://" ) {
@@ -83,7 +83,7 @@ if ( $xoopsUser ){
 		$xoopsMailer->setTemplate("join.tpl");
 		$xoopsMailer->assign("SITENAME", $xoopsConfig['sitename']);
 		$xoopsMailer->assign("SITEURL", XOOPS_URL."/");
-		$xoopsMailer->assign("IP", $HTTP_SERVER_VARS['REMOTE_ADDR']);
+		$xoopsMailer->assign("IP", $_SERVER['REMOTE_ADDR']);
 		$xoopsMailer->assign("URL", $url);
 		$xoopsMailer->assign("IMAGE", $image);
 		$xoopsMailer->assign("TITLE", $title);

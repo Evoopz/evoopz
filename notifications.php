@@ -1,9 +1,9 @@
 <?php
 // $Id: notifications.php,v 1.4 2003/04/01 04:31:17 okazu Exp $
 //  ------------------------------------------------------------------------ //
-//                XOOPS - PHP Content Management System                      //
-//                    Copyright (c) 2000 XOOPS.org                           //
-//                       <http://www.xoops.org/>                             //
+//                Evoopz - Evolved Content Management System                      //
+//                    Copyright (c) 2026 Evoopz.org                           //
+//                       <https://www.evoopz.org/>                             //
 //  ------------------------------------------------------------------------ //
 //  This program is free software; you can redistribute it and/or modify     //
 //  it under the terms of the GNU General Public License as published by     //
@@ -37,20 +37,20 @@ $uid = $xoopsUser->getVar('uid');
 
 $op = 'list';
 
-if (isset($HTTP_POST_VARS['op'])) {
-	$op = trim($HTTP_POST_VARS['op']);
-} elseif (isset($HTTP_GET_VARS['op'])) {
-	$op = trim($HTTP_GET_VARS['op']);
+if (isset($_POST['op'])) {
+	$op = trim($_POST['op']);
+} elseif (isset($_GET['op'])) {
+	$op = trim($_GET['op']);
 }
-if (isset($HTTP_POST_VARS['delete'])) {
+if (isset($_POST['delete'])) {
 	$op = 'delete';
-} elseif (isset($HTTP_GET_VARS['delete'])) {
+} elseif (isset($_GET['delete'])) {
 	$op = 'delete';
 }
-if (isset($HTTP_POST_VARS['delete_ok'])) {
+if (isset($_POST['delete_ok'])) {
 	$op = 'delete_ok';
 }
-if (isset($HTTP_POST_VARS['delete_cancel'])) {
+if (isset($_POST['delete_cancel'])) {
 	$op = 'cancel';
 }
 
@@ -174,11 +174,11 @@ case 'list':
 //case 'delete':
 case 'delete_ok':
 
-	if (empty($HTTP_POST_VARS['del_not'])) {
+	if (empty($_POST['del_not'])) {
 		redirect_header('notifications.php', 2, _NOT_NOTHINGTODELETE);
 	}
 	include XOOPS_ROOT_PATH.'/header.php';
-	$hidden_vars = array('uid'=>$uid, 'delete_ok'=>1, 'del_not'=>$HTTP_POST_VARS['del_not']);
+	$hidden_vars = array('uid'=>$uid, 'delete_ok'=>1, 'del_not'=>$_POST['del_not']);
 	print '<h4>'._NOT_DELETINGNOTIFICATIONS.'</h4>';
 	xoops_confirm($hidden_vars, xoops_getenv('PHP_SELF'), _NOT_RUSUREDEL);
 	include XOOPS_ROOT_PATH.'/footer.php';
@@ -191,11 +191,11 @@ case 'delete_ok':
 
 //case 'delete_ok':
 case 'delete':
-	if (empty($HTTP_POST_VARS['del_not'])) {
+	if (empty($_POST['del_not'])) {
 		redirect_header('notifications.php', 2, _NOT_NOTHINGTODELETE);
 	}
 	$notification_handler =& xoops_gethandler('notification');
-	foreach ($HTTP_POST_VARS['del_not'] as $n_array) {
+	foreach ($_POST['del_not'] as $n_array) {
 		foreach ($n_array as $n) {
 			$notification =& $notification_handler->get($n);
 			if ($notification->getVar('not_uid') == $uid) {

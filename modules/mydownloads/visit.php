@@ -1,9 +1,9 @@
 <?php
 // $Id: visit.php,v 1.7 2003/03/25 11:08:19 buennagel Exp $
 //  ------------------------------------------------------------------------ //
-//                XOOPS - PHP Content Management System                      //
-//                    Copyright (c) 2000 XOOPS.org                           //
-//                       <http://www.xoops.org/>                             //
+//                Evoopz - Evolved Content Management System                      //
+//                    Copyright (c) 2026 Evoopz.org                           //
+//                       <https://www.evoopz.org/>                             //
 //  ------------------------------------------------------------------------ //
 //  This program is free software; you can redistribute it and/or modify     //
 //  it under the terms of the GNU General Public License as published by     //
@@ -27,8 +27,8 @@
 
 include "../../mainfile.php";
 $myts =& MyTextSanitizer::getInstance(); // MyTextSanitizer object
-$lid = intval($HTTP_GET_VARS['lid']);
-$cid = intval($HTTP_GET_VARS['cid']);
+$lid = intval($_GET['lid']);
+$cid = intval($_GET['cid']);
 if ( $xoopsModuleConfig['check_host'] ) {
 	$goodhost      = 0;
 	$referer       = parse_url(xoops_getenv('HTTP_REFERER'));

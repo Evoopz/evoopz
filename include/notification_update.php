@@ -1,9 +1,9 @@
 <?php
 // $Id: notification_update.php,v 1.4 2003/03/30 06:11:45 okazu Exp $
 //  ------------------------------------------------------------------------ //
-//                XOOPS - PHP Content Management System                      //
-//                    Copyright (c) 2000 XOOPS.org                           //
-//                       <http://www.xoops.org/>                             //
+//                Evoopz - Evolved Content Management System                      //
+//                    Copyright (c) 2026 Evoopz.org                           //
+//                       <https://www.evoopz.org/>                             //
 //  ------------------------------------------------------------------------ //
 //  This program is free software; you can redistribute it and/or modify     //
 //  it under the terms of the GNU General Public License as published by     //
@@ -50,7 +50,7 @@ include_once XOOPS_ROOT_PATH.'/include/notification_constants.php';
 include_once XOOPS_ROOT_PATH.'/include/notification_functions.php';
 include_once XOOPS_ROOT_PATH.'/language/'.$xoopsConfig['language'].'/notification.php';
 
-if (!isset($HTTP_POST_VARS['not_submit'])) {
+if (!isset($_POST['not_submit'])) {
 	exit();
 }
 
@@ -59,7 +59,7 @@ if (!isset($HTTP_POST_VARS['not_submit'])) {
 // read by this script.  That way a module can really customize its 
 // look as to where/how the notification options are made available.
 
-$update_list = $HTTP_POST_VARS['not_list'];
+$update_list = $_POST['not_list'];
 
 $module_id = $xoopsModule->getVar('mid');
 $user_id = !empty($xoopsUser) ? $xoopsUser->getVar('uid') : 0;
@@ -117,7 +117,7 @@ foreach (array_keys($redirect_args) as $arg) {
 	}
 }
 
-redirect_header ($HTTP_POST_VARS['not_redirect'].$argstring, 3, _NOT_UPDATEOK);
+redirect_header ($_POST['not_redirect'].$argstring, 3, _NOT_UPDATEOK);
 exit();
 
 ?>

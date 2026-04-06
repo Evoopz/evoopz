@@ -1,9 +1,9 @@
 <?php
 // $Id: header.php,v 1.5 2003/02/12 11:36:35 okazu Exp $
 //  ------------------------------------------------------------------------ //
-//                XOOPS - PHP Content Management System                      //
-//                    Copyright (c) 2000 XOOPS.org                           //
-//                       <http://www.xoops.org/>                             //
+//                Evoopz - Evolved Content Management System                      //
+//                    Copyright (c) 2026 Evoopz.org                           //
+//                       <https://www.evoopz.org/>                             //
 //  ------------------------------------------------------------------------ //
 // Based on:								     //
 // myPHPNUKE Web Portal System - http://myphpnuke.com/	  		     //

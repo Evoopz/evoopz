@@ -1,9 +1,9 @@
 <?php
 // $Id: comment_delete.php,v 1.12 2003/09/30 06:45:44 okazu Exp $
 //  ------------------------------------------------------------------------ //
-//                XOOPS - PHP Content Management System                      //
-//                    Copyright (c) 2000 XOOPS.org                           //
-//                       <http://www.xoops.org/>                             //
+//                Evoopz - Evolved Content Management System                      //
+//                    Copyright (c) 2026 Evoopz.org                           //
+//                       <https://www.evoopz.org/>                             //
 //  ------------------------------------------------------------------------ //
 //  This program is free software; you can redistribute it and/or modify     //
 //  it under the terms of the GNU General Public License as published by     //
@@ -25,8 +25,8 @@
 //  Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307 USA //
 //  ------------------------------------------------------------------------ //
 // Author: Kazumi Ono (AKA onokazu)                                          //
-// URL: http://www.xoops.org/ http://jp.xoops.org/  http://www.myweb.ne.jp/  //
-// Project: The XOOPS Project (http://www.xoops.org/)                        //
+// URL: https://www.evoopz.org/ http://jp.xoops.org/  http://www.myweb.ne.jp/  //
+// Project: The Evoopz Project (https://www.evoopz.org/)                        //
 // ------------------------------------------------------------------------- //
 
 if (!defined('XOOPS_ROOT_PATH') || !is_object($xoopsModule)) {
@@ -40,9 +40,9 @@ if (!empty($HTTP_POST_VARS)) {
 	$com_order = isset($com_order) ? intval($com_order) : XOOPS_COMMENT_OLD1ST;
 	$com_id = isset($com_id) ? intval($com_id) : 0;
 } else {
-	$com_mode = isset($HTTP_GET_VARS['com_mode']) ? htmlspecialchars(trim($HTTP_GET_VARS['com_mode']), ENT_QUOTES) : 'flat';
-	$com_order = isset($HTTP_GET_VARS['com_order']) ? intval($HTTP_GET_VARS['com_order']) : XOOPS_COMMENT_OLD1ST;
-	$com_id = isset($HTTP_GET_VARS['com_id']) ? intval($HTTP_GET_VARS['com_id']) : 0;
+	$com_mode = isset($_GET['com_mode']) ? htmlspecialchars(trim($_GET['com_mode']), ENT_QUOTES) : 'flat';
+	$com_order = isset($_GET['com_order']) ? intval($_GET['com_order']) : XOOPS_COMMENT_OLD1ST;
+	$com_id = isset($_GET['com_id']) ? intval($_GET['com_id']) : 0;
 
 }
 

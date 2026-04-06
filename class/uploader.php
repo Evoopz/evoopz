@@ -1,9 +1,9 @@
 <?php
 // $Id: uploader.php,v 1.9 2003/09/04 21:58:41 okazu Exp $
 //  ------------------------------------------------------------------------ //
-//                XOOPS - PHP Content Management System                      //
-//                    Copyright (c) 2000 XOOPS.org                           //
-//                       <http://www.xoops.org/>                             //
+//                Evoopz - Evolved Content Management System                      //
+//                    Copyright (c) 2026 Evoopz.org                           //
+//                       <https://www.evoopz.org/>                             //
 //  ------------------------------------------------------------------------ //
 //  This program is free software; you can redistribute it and/or modify     //
 //  it under the terms of the GNU General Public License as published by     //
@@ -25,8 +25,8 @@
 //  Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307 USA //
 //  ------------------------------------------------------------------------ //
 // Author: Kazumi Ono (AKA onokazu)                                          //
-// URL: http://www.myweb.ne.jp/, http://www.xoops.org/, http://jp.xoops.org/ //
-// Project: The XOOPS Project                                                //
+// URL: http://www.myweb.ne.jp/, https://www.evoopz.org/, http://jp.xoops.org/ //
+// Project: The Evoopz Project                                                //
 // ------------------------------------------------------------------------- //
 
 /*!
@@ -38,7 +38,7 @@ Example
   $maxfilewidth = 120;
   $maxfileheight = 120;
   $uploader = new XoopsMediaUploader('/home/xoops/uploads', $allowed_mimetypes, $maxfilesize, $maxfilewidth, $maxfileheight);
-  if ($uploader->fetchMedia($HTTP_POST_VARS['uploade_file_name'])) {
+  if ($uploader->fetchMedia($_POST['uploade_file_name'])) {
     if (!$uploader->upload()) {
        echo $uploader->getErrors();
     } else {
@@ -63,7 +63,7 @@ Example
  * $maxfilewidth = 120;
  * $maxfileheight = 120;
  * $uploader = new XoopsMediaUploader('/home/xoops/uploads', $allowed_mimetypes, $maxfilesize, $maxfilewidth, $maxfileheight);
- * if ($uploader->fetchMedia($HTTP_POST_VARS['uploade_file_name'])) {
+ * if ($uploader->fetchMedia($_POST['uploade_file_name'])) {
  *   if (!$uploader->upload()) {
  *      echo $uploader->getErrors();
  *   } else {

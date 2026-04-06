@@ -1,9 +1,9 @@
 <?php
 // $Id: comment_edit.php,v 1.6 2003/02/12 11:34:53 okazu Exp $
 //  ------------------------------------------------------------------------ //
-//                XOOPS - PHP Content Management System                      //
-//                    Copyright (c) 2000 XOOPS.org                           //
-//                       <http://www.xoops.org/>                             //
+//                Evoopz - Evolved Content Management System                      //
+//                    Copyright (c) 2026 Evoopz.org                           //
+//                       <https://www.evoopz.org/>                             //
 //  ------------------------------------------------------------------------ //
 //  This program is free software; you can redistribute it and/or modify     //
 //  it under the terms of the GNU General Public License as published by     //
@@ -25,8 +25,8 @@
 //  Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307 USA //
 //  ------------------------------------------------------------------------ //
 // Author: Kazumi Ono (AKA onokazu)                                          //
-// URL: http://www.xoops.org/ http://jp.xoops.org/  http://www.myweb.ne.jp/  //
-// Project: The XOOPS Project (http://www.xoops.org/)                        //
+// URL: https://www.evoopz.org/ http://jp.xoops.org/  http://www.myweb.ne.jp/  //
+// Project: The Evoopz Project (https://www.evoopz.org/)                        //
 // ------------------------------------------------------------------------- //
 
 if (!defined('XOOPS_ROOT_PATH') || !is_object($xoopsModule)) {
@@ -38,8 +38,8 @@ if ('system' != $xoopsModule->getVar('dirname') && XOOPS_COMMENT_APPROVENONE == 
 }
 
 include_once XOOPS_ROOT_PATH.'/language/'.$xoopsConfig['language'].'/comment.php';
-$com_id = isset($HTTP_GET_VARS['com_id']) ? intval($HTTP_GET_VARS['com_id']) : 0;
-$com_mode = isset($HTTP_GET_VARS['com_mode']) ? htmlspecialchars(trim($HTTP_GET_VARS['com_mode']), ENT_QUOTES) : '';
+$com_id = isset($_GET['com_id']) ? intval($_GET['com_id']) : 0;
+$com_mode = isset($_GET['com_mode']) ? htmlspecialchars(trim($_GET['com_mode']), ENT_QUOTES) : '';
 if ($com_mode == '') {
 	if (is_object($xoopsUser)) {
 		$com_mode = $xoopsUser->getVar('umode');
@@ -47,14 +47,14 @@ if ($com_mode == '') {
 		$com_mode = $xoopsConfig['com_mode'];
 	}
 }
-if (!isset($HTTP_GET_VARS['com_order'])) {
+if (!isset($_GET['com_order'])) {
 	if (is_object($xoopsUser)) {
 		$com_order = $xoopsUser->getVar('uorder');
 	} else {
 		$com_order = $xoopsConfig['com_order'];
 	}
 } else {
-	$com_order = intval($HTTP_GET_VARS['com_order']);
+	$com_order = intval($_GET['com_order']);
 }
 $comment_handler =& xoops_gethandler('comment');
 $comment =& $comment_handler->get($com_id);

@@ -1,9 +1,9 @@
 <?php
 // $Id: xoopsblock.php,v 1.18 2003/10/02 07:16:46 okazu Exp $
 //  ------------------------------------------------------------------------ //
-//                XOOPS - PHP Content Management System                      //
-//                    Copyright (c) 2000 XOOPS.org                           //
-//                       <http://www.xoops.org/>                             //
+//                Evoopz - Evolved Content Management System                      //
+//                    Copyright (c) 2026 Evoopz.org                           //
+//                       <https://www.evoopz.org/>                             //
 //  ------------------------------------------------------------------------ //
 //  This program is free software; you can redistribute it and/or modify     //
 //  it under the terms of the GNU General Public License as published by     //
@@ -25,8 +25,8 @@
 //  Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307 USA //
 //  ------------------------------------------------------------------------ //
 // Author: Kazumi Ono (AKA onokazu)                                          //
-// URL: http://www.myweb.ne.jp/, http://www.xoops.org/, http://jp.xoops.org/ //
-// Project: The XOOPS Project                                                //
+// URL: http://www.myweb.ne.jp/, https://www.evoopz.org/, http://jp.xoops.org/ //
+// Project: The Evoopz Project                                                //
 // ------------------------------------------------------------------------- //
 
 if (!defined('XOOPS_ROOT_PATH')) {
@@ -449,7 +449,7 @@ class XoopsBlock extends XoopsObject
 			$sql .= ' ORDER BY '.$orderby;
 			$result = $db->query($sql);
 			while ( $myrow = $db->fetchArray($result) ) {
-				$block =& new XoopsBlock($myrow);
+				$block = new XoopsBlock($myrow);
 				$ret[$myrow['bid']] =& $block;
 				unset($block);
 			}
@@ -491,7 +491,7 @@ class XoopsBlock extends XoopsObject
 			$sql .= ' ORDER BY '.$orderby;
 			$result = $db->query($sql);
 			while ( $myrow = $db->fetchArray($result) ) {
-				$block =& new XoopsBlock($myrow);
+				$block = new XoopsBlock($myrow);
 				$ret[$myrow['bid']] =& $block;
 				unset($block);
 			}
