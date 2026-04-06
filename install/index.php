@@ -416,6 +416,53 @@ case "createTables":
     include 'install_tpl.php';
     break;
 
+case "siteInit":
+    include_once "../mainfile.php";
+    include_once './class/dbmanager.php';
+    include_once './makedata.php';
+    
+    $title = _INSTALL_L112;
+    $content = "<h4>"._INSTALL_L116."</h4>\n";
+    $content .= "<form action='index.php' method='post'>\n";
+    $content .= "<table align='center' width='80%'>\n";
+    $content .= "<tr><td align='right'>"._INSTALL_L43."</td><td><input type='text' name='adminname' value='' /></td></tr>\n";
+    $content .= "<tr><td align='right'>"._INSTALL_L44."</td><td><input type='password' name='adminpass' value='' /></td></tr>\n";
+    $content .= "<tr><td align='right'>"._INSTALL_L45."</td><td><input type='text' name='adminmail' value='' /></td></tr>\n";
+    $content .= "</table>\n";
+    $content .= "</form>\n";
+    
+    $b_next = array('insertData', _INSTALL_L113);
+    $b_back = array('start', _INSTALL_L103);
+    include 'install_tpl.php';
+    break;
+
+case "insertData":
+    include_once "../mainfile.php";
+    include_once './class/dbmanager.php';
+    include_once './makedata.php';
+    
+    $dbm = new db_manager;
+    $gruops = make_groups($dbm);
+    make_data($dbm, $cm, $adminname, $adminpass, $adminmail, $language, $gruops);
+    
+    $title = _INSTALL_L113;
+    $content = "<p>"._INSTALL_L117."</p>\n";
+    $content .= "<p>"._INSTALL_L118."</p>\n";
+    
+    $b_next = array('finish', _INSTALL_L119);
+    $b_back = array('start', _INSTALL_L103);
+    include 'install_tpl.php';
+    break;
+
+case "finish":
+    $title = _INSTALL_L119;
+    $content = "<h4>"._INSTALL_L120."</h4>\n";
+    $content .= "<p>"._INSTALL_L121."</p>\n";
+    $content .= "<p><a href='../index.php'>"._INSTALL_L122."</a></p>\n";
+    
+    include 'install_tpl.php';
+    break;
+
 case 'updateTables':
 	include_once "../mainfile.php";
 	include_once './class/dbmanager.php';

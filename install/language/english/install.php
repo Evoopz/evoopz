@@ -117,16 +117,15 @@ define("_INSTALL_L111","Database connection is OK.<br />Press the button below t
 define("_INSTALL_L112","admin user setting");
 define("_INSTALL_L113","Table %s deleted.");
 define("_INSTALL_L114","Failed creating database tables.");
-define("_INSTALL_L115","Database tables created.");
+define("_INSTALL_L115","Database tables created successfully.");
 define("_INSTALL_L116","insert data");
-define("_INSTALL_L117","finish");
+define("_INSTALL_L117","Installation completed successfully!");
+define("_INSTALL_L118","Thank you for installing Evoopz CMS");
+define("_INSTALL_L119","Your Evoopz CMS has been successfully installed.");
+define("_INSTALL_L120","Go to your site");
 
-define("_INSTALL_L118","Failed creating table %s.");
-define("_INSTALL_L119","%d entries inserted to table %s.");
-define("_INSTALL_L120","Failed inserting %d entries to table %s.");
 
 define("_INSTALL_L121","Constant %s written to %s.");
-define("_INSTALL_L122","Failed writing constant %s.");
 
 define("_INSTALL_L123","File %s stored in cache/ directory.");
 define("_INSTALL_L124","Failed storing file %s to cache/ directory.");

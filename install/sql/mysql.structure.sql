@@ -24,7 +24,7 @@ CREATE TABLE avatar (
   avatar_type char(1) NOT NULL default '',
   PRIMARY KEY  (avatar_id),
   KEY avatar_type (avatar_type,avatar_display)
-) TYPE=MyISAM;
+) ENGINE=InnoDB;
 # --------------------------------------------------------
 
 #
@@ -35,7 +35,7 @@ CREATE TABLE avatar_user_link (
   avatar_id mediumint(8) unsigned NOT NULL default '0',
   user_id mediumint(8) unsigned NOT NULL default '0',
   KEY avatar_user_id (avatar_id,user_id)
-) TYPE=MyISAM;
+) ENGINE=InnoDB;
 # --------------------------------------------------------
 
 #
@@ -56,7 +56,7 @@ CREATE TABLE banner (
   PRIMARY KEY  (bid),
   KEY idxbannercid (cid),
   KEY idxbannerbidcid (bid,cid)
-) TYPE=MyISAM;
+) ENGINE=InnoDB;
 # --------------------------------------------------------
 
 #
@@ -73,7 +73,7 @@ CREATE TABLE bannerclient (
   extrainfo text NOT NULL,
   PRIMARY KEY  (cid),
   KEY login (login)
-) TYPE=MyISAM;
+) ENGINE=InnoDB;
 # --------------------------------------------------------
 
 #
@@ -89,7 +89,7 @@ CREATE TABLE bannerfinish (
   dateend int(10) unsigned NOT NULL default '0',
   PRIMARY KEY  (bid),
   KEY cid (cid)
-) TYPE=MyISAM;
+) ENGINE=InnoDB;
 # --------------------------------------------------------
 
 #
@@ -101,7 +101,7 @@ CREATE TABLE block_module_link (
   module_id smallint(5) NOT NULL default '0',
   KEY module_id (module_id),
   KEY block_id (block_id)
-) TYPE=MyISAM;
+) ENGINE=InnoDB;
 # --------------------------------------------------------
 
 #
@@ -134,7 +134,7 @@ CREATE TABLE xoopscomments (
   KEY com_itemid (com_itemid),
   KEY com_uid (com_uid),
   KEY com_title (com_title(40))
-) TYPE=MyISAM;
+) ENGINE=InnoDB;
 # --------------------------------------------------------
 
 # RMV-NOTIFY
@@ -155,7 +155,7 @@ CREATE TABLE xoopsnotifications (
   KEY not_class (not_category),
   KEY not_uid (not_uid),
   KEY not_event (not_event)
-) TYPE=MyISAM;
+) ENGINE=InnoDB;
 # --------------------------------------------------------
 
 #
@@ -175,7 +175,7 @@ CREATE TABLE config (
   conf_order smallint(5) unsigned NOT NULL default '0',
   PRIMARY KEY  (conf_id),
   KEY conf_mod_cat_id (conf_modid,conf_catid)
-) TYPE=MyISAM;
+) ENGINE=InnoDB;
 # --------------------------------------------------------
 
 #
@@ -187,7 +187,7 @@ CREATE TABLE configcategory (
   confcat_name varchar(25) NOT NULL default '',
   confcat_order smallint(5) unsigned NOT NULL default '0',
   PRIMARY KEY  (confcat_id)
-) TYPE=MyISAM;
+) ENGINE=InnoDB;
 # --------------------------------------------------------
 
 #
@@ -201,7 +201,7 @@ CREATE TABLE configoption (
   conf_id smallint(5) unsigned NOT NULL default '0',
   PRIMARY KEY  (confop_id),
   KEY conf_id (conf_id)
-) TYPE=MyISAM;
+) ENGINE=InnoDB;
 # --------------------------------------------------------
 
 #
@@ -215,7 +215,7 @@ CREATE TABLE groups (
   group_type varchar(10) NOT NULL default '',
   PRIMARY KEY  (groupid),
   KEY group_type (group_type)
-) TYPE=MyISAM;
+) ENGINE=InnoDB;
 # --------------------------------------------------------
 
 #
@@ -232,7 +232,7 @@ CREATE TABLE group_permission (
   KEY groupid (gperm_groupid),
   KEY itemid (gperm_itemid),
   KEY gperm_modid (gperm_modid,gperm_name(10))
-) TYPE=MyISAM;
+) ENGINE=InnoDB;
 # --------------------------------------------------------
 
 
@@ -246,7 +246,7 @@ CREATE TABLE groups_users_link (
   uid mediumint(8) unsigned NOT NULL default '0',
   PRIMARY KEY  (linkid),
   KEY groupid_uid (groupid,uid)
-) TYPE=MyISAM;
+) ENGINE=InnoDB;
 # --------------------------------------------------------
 
 #
@@ -265,7 +265,7 @@ CREATE TABLE image (
   PRIMARY KEY  (image_id),
   KEY imgcat_id (imgcat_id),
   KEY image_display (image_display)
-) TYPE=MyISAM;
+) ENGINE=InnoDB;
 # --------------------------------------------------------
 
 #
@@ -276,7 +276,7 @@ CREATE TABLE imagebody (
   image_id mediumint(8) unsigned NOT NULL default '0',
   image_body mediumblob,
   KEY image_id (image_id)
-) TYPE=MyISAM;
+) ENGINE=InnoDB;
 # --------------------------------------------------------
 
 #
@@ -295,7 +295,7 @@ CREATE TABLE imagecategory (
   imgcat_storetype varchar(5) NOT NULL default '',
   PRIMARY KEY  (imgcat_id),
   KEY imgcat_display (imgcat_display)
-) TYPE=MyISAM;
+) ENGINE=InnoDB;
 # --------------------------------------------------------
 
 
@@ -309,7 +309,7 @@ CREATE TABLE imgset (
   imgset_refid mediumint(8) unsigned NOT NULL default '0',
   PRIMARY KEY  (imgset_id),
   KEY imgset_refid (imgset_refid)
-) TYPE=MyISAM;
+) ENGINE=InnoDB;
 # --------------------------------------------------------
 
 #
@@ -320,7 +320,7 @@ CREATE TABLE imgset_tplset_link (
   imgset_id smallint(5) unsigned NOT NULL default '0',
   tplset_name varchar(50) NOT NULL default '',
   KEY tplset_name (tplset_name(10))
-) TYPE=MyISAM;
+) ENGINE=InnoDB;
 # --------------------------------------------------------
 
 #
@@ -334,7 +334,7 @@ CREATE TABLE imgsetimg (
   imgsetimg_imgset smallint(5) unsigned NOT NULL default '0',
   PRIMARY KEY  (imgsetimg_id),
   KEY imgsetimg_imgset (imgsetimg_imgset)
-) TYPE=MyISAM;
+) ENGINE=InnoDB;
 # --------------------------------------------------------
 
 #
@@ -362,7 +362,7 @@ CREATE TABLE modules (
   KEY hasnotification (hasnotification),
   KEY dirname (dirname),
   KEY name (name(15))
-) TYPE=MyISAM;
+) ENGINE=InnoDB;
 # --------------------------------------------------------
 
 #
@@ -395,7 +395,7 @@ CREATE TABLE newblocks (
   KEY visible (visible),
   KEY isactive_visible_mid (isactive,visible,mid),
   KEY mid_funcnum (mid,func_num)
-) TYPE=MyISAM;
+) ENGINE=InnoDB;
 # --------------------------------------------------------
 
 #
@@ -409,7 +409,7 @@ CREATE TABLE online (
   online_module smallint(5) unsigned NOT NULL default '0',
   online_ip varchar(15) NOT NULL default '',
   KEY online_module (online_module)
-) TYPE=MyISAM;
+) ENGINE=InnoDB;
 # --------------------------------------------------------
 
 #
@@ -429,7 +429,7 @@ CREATE TABLE priv_msgs (
   KEY to_userid (to_userid),
   KEY touseridreadmsg (to_userid,read_msg),
   KEY msgidfromuserid (msg_id,from_userid)
-) TYPE=MyISAM;
+) ENGINE=InnoDB;
 # --------------------------------------------------------
 
 #
@@ -448,7 +448,7 @@ CREATE TABLE ranks (
   KEY rank_max (rank_max),
   KEY rankminrankmaxranspecial (rank_min,rank_max,rank_special),
   KEY rankspecial (rank_special)
-) TYPE=MyISAM;
+) ENGINE=InnoDB;
 # --------------------------------------------------------
 
 #
@@ -462,7 +462,7 @@ CREATE TABLE session (
   sess_data text NOT NULL,
   PRIMARY KEY  (sess_id),
   KEY updated (sess_updated)
-) TYPE=MyISAM;
+) ENGINE=InnoDB;
 # --------------------------------------------------------
 
 #
@@ -476,7 +476,7 @@ CREATE TABLE smiles (
   emotion varchar(75) NOT NULL default '',
   display tinyint(1) NOT NULL default '0',
   PRIMARY KEY  (id)
-) TYPE=MyISAM;
+) ENGINE=InnoDB;
 # --------------------------------------------------------
 
 #
@@ -490,7 +490,7 @@ CREATE TABLE tplset (
   tplset_credits text NOT NULL,
   tplset_created int(10) unsigned NOT NULL default '0',
   PRIMARY KEY  (tplset_id)
-) TYPE=MyISAM;
+) ENGINE=InnoDB;
 # --------------------------------------------------------
 
 #
@@ -510,7 +510,7 @@ CREATE TABLE tplfile (
   PRIMARY KEY  (tpl_id),
   KEY tpl_refid (tpl_refid,tpl_type),
   KEY tpl_tplset (tpl_tplset,tpl_file(10))
-) TYPE=MyISAM;
+) ENGINE=InnoDB;
 # --------------------------------------------------------
 
 #
@@ -521,7 +521,7 @@ CREATE TABLE tplsource (
   tpl_id mediumint(7) unsigned NOT NULL default '0',
   tpl_source mediumtext NOT NULL,
   KEY tpl_id (tpl_id)
-) TYPE=MyISAM;
+) ENGINE=InnoDB;
 # --------------------------------------------------------
 
 # RMV-NOTIFY (added two columns)
@@ -565,4 +565,4 @@ CREATE TABLE users (
   KEY email (email),
   KEY uiduname (uid,uname),
   KEY unamepass (uname,pass)
-) TYPE=MyISAM;
+) ENGINE=InnoDB;
