@@ -41,7 +41,7 @@
 
 ### 1. Clone Repository
 ```bash
-git clone https://github.com/your-org/evoopz.git
+git clone https://github.com/Evoopz/evoopz.git
 cd evoopz
 ```
 
